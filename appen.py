@@ -152,11 +152,62 @@ border-radius:999px;padding:9px 16px;font-size:15px}
 .rb .zon i.minus{background:var(--down);right:50%}
 .rb .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
 .rb.bas{opacity:.8}
+.pengar{background:var(--paper);border-radius:14px;padding:6px 16px;margin:14px 0 4px}
+.pengar .rad{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
+.pengar .rad:last-child{border-bottom:0}
+.pengar .rad b{font:800 19px/1.2 "Bricolage Grotesque",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pengar .rad.summa{border-top:2px solid var(--ink);border-bottom:0}
+.pengar small{display:block;color:var(--soft);font-size:13.5px}
+.klartext{background:color-mix(in srgb,var(--acc) 10%,var(--paper));border-radius:12px;padding:12px 14px;margin:12px 0 4px;font-size:16px}
+.klartext p{margin:0 0 6px}.klartext p:last-child{margin:0}
+ol.steg{margin:10px 0 0;padding-left:22px;font-size:15.5px}
+ol.steg li{margin:6px 0}
+.vad{margin:8px 0 0;background:transparent;padding:0}
+.vad summary{font-weight:600;font-size:14.5px;color:var(--acc)}
+.vad summary::before{content:"ⓘ "!important}
+.vad p{font-size:14.5px}
 """
 
 
 def kr(x):
     return f"{x:,.0f} kr".replace(",", " ")
+
+
+def krt(x):
+    """Kronor med tecken: +1 200 kr / −300 kr."""
+    return ("+" if x >= 0 else "−") + kr(abs(x))
+
+
+def _pc(p):
+    """Procent i klartext – en decimal för små chanser så 1,4 % och 2,1 % inte båda blir '1–2 %'."""
+    return (f"{p*100:.1f}".replace(".", ",") if p < 0.1 else f"{p*100:.0f}") + " %"
+
+
+def vad(fraga, svar):
+    """Liten hopfällbar förklaring: ⓘ Vad betyder det?"""
+    return f'<details class="vad"><summary>{fraga}</summary><p>{svar}</p></details>'
+
+
+def _pengar_html(r, rubrik="Sedan start"):
+    """Satsat, tillbaka och vinst/förlust i klartext. r = avgjorda spel."""
+    ins = float(r.insats.sum()) if len(r) else 0.0
+    tillb = float(r.utbetalning.sum()) if len(r) else 0.0
+    netto = tillb - ins
+    vunna = int((r.status == "vunnen").sum()) if len(r) else 0
+    hundra = tillb / ins * 100 if ins else 0
+    html = (f'<div class="pengar"><p class="kicker" style="margin:10px 0 0">{rubrik}</p>'
+            f'<div class="rad"><span>Satsat<small>{len(r)} avgjorda spel</small></span><b>{kr(ins)}</b></div>'
+            f'<div class="rad"><span>Fått tillbaka<small>{vunna} av {len(r)} spel vann</small></span><b>{kr(tillb)}</b></div>'
+            f'<div class="rad summa"><span><b style="font:inherit;font-weight:700">{"Vinst" if netto >= 0 else "Förlust"}</b></span>'
+            f'<b class="{"up" if netto >= 0 else "down"}">{krt(netto)}</b></div></div>')
+    if ins:
+        html += (f'<div class="klartext"><p>💡 För varje <b>100 kr</b> boten satsat har den fått tillbaka '
+                 f'<b class="{"up" if hundra >= 100 else "down"}">{hundra:.0f} kr</b>.</p>'
+                 + (f'<p>Boten vinner sällan ({vunna / len(r) * 100:.0f} % av spelen) men när den vinner betalar det mycket – '
+                    'mest Trio med höga odds. Därför går kassan i hopp: många små förluster och några stora vinster.</p>'
+                    if len(r) and vunna / len(r) < 0.2 else "")
+                 + '</div>')
+    return html
 
 
 def _kurva(df):
@@ -240,8 +291,9 @@ def _lopp_kort(an):
     spel = "".join(
         f'<div class="bet"><p class="plain">{"🔀 " if "-pool" in s["typ"] else ""}Satsar <b>{s["insats"]} kr</b> på '
         f'{_klartext(s["typ"], s["val"], s["hast"])}.</p>'
-        f'<span class="note">Rätt ger {kr(s["insats"] * s["odds"])} tillbaka · botens chans {s["chans"]*100:.0f} % · '
-        f'det är värt <b>{s["overvarde"]*100:+.0f} %</b> mer än det kostar</span></div>'
+        f'<span class="note">Går det in får boten <b>{kr(s["insats"] * s["odds"])}</b> tillbaka (odds {s["odds"]:.2f}). '
+        f'Boten tror att chansen är <b>{_pc(s["chans"])}</b>, oddset räknar med bara {_pc(1 / s["odds"])}. '
+        f'Har boten rätt blir varje satsad 100 kr i snitt <b>{100 * (1 + s["overvarde"]):.0f} kr</b>.</span></div>'
         for s in an["spel"][:5]) or ('<p class="note" style="margin-top:8px">Inget spel här – oddsen är inte '
                                      'tillräckligt bra. Att avstå är också ett beslut.</p>')
     return f'<div class="card">{huvud}{rader}{spel}<p class="note" style="margin:8px 0 0">Analyserad {an.get("analyserad","")}</p></div>'
@@ -270,7 +322,12 @@ def _system_kort(an):
             f'Siffrorna är startnummer, en grupp per avdelning:</p>'
             f'<div class="sys">{escape(sy["val"].replace("/", " / "))}</div>'
             f'<p class="note">Värdeindex <b class="{"up" if bra else "down"}">{sy["vardeindex"]:.2f}</b> '
-            f'(behövs ~{an["kravs"]:.2f}) · chans alla rätt {sy["traffchans"]*100:.2f} %</p>'
+            f'(behövs ~{an["kravs"]:.2f}) · chans alla rätt {sy["traffchans"]*100:.2f} %. '
+            + ("Systemet är <b>bättre</b> än vanliga spelares – värt att spela." if bra else
+               "Systemet är <b>inte tillräckligt</b> mycket bättre än vanliga spelares.") + '</p>'
+            + vad("Vad är värdeindex?", "Hur mycket bättre botens system är än en vanlig spelares. 1,0 = lika bra. ATG behåller "
+                  "35 % av potten, så det behövs runt 1,5 för att gå plus i längden.")
+            + ''
             f'<p class="note" style="margin-top:10px">Grön stapel = botens chans. Gult streck = hur många som spelat hästen. '
             f'Går den gröna stapeln förbi det gula strecket är hästen <b>understreckad</b> – där finns värdet.</p>'
             f'{avd}<div class="legend"><span><i></i>Botens chans</span><span><u></u>Streck (vad folket tror)</span></div></div>')
@@ -495,17 +552,20 @@ def _starter_html(h, lopp_klart):
 def _tankar(pr):
     fav = next(h for h in pr["hastar"] if h["nr"] == pr["favorit"])
     mfav = next(h for h in pr["hastar"] if h["nr"] == pr["marknadsfavorit"])
-    t = f'Boten tror mest på <b>{fav["nr"]} {escape(fav["hast"])}</b> ({fav["p"]*100:.0f} %).'
+    steg = [f'<b>Boten</b> tror mest på <b>{fav["nr"]} {escape(fav["hast"])}</b>: {fav["p"]*100:.0f} % chans att vinna.']
     if fav["nr"] != mfav["nr"]:
-        t += f' Oddsen pekar i stället ut {mfav["nr"]} {escape(mfav["hast"])} ({mfav["pm"]*100:.0f} %).'
+        steg.append(f'<b>Oddsen</b> (alla andra spelare) tror i stället mest på {mfav["nr"]} {escape(mfav["hast"])} '
+                    f'({mfav["pm"]*100:.0f} %). Här tycker boten och folket olika.')
     else:
-        t += f' Oddsen håller med ({fav["pm"]*100:.0f} %).'
+        steg.append(f'<b>Oddsen</b> (alla andra spelare) håller med: {fav["pm"]*100:.0f} %.')
     varde = [h for h in pr["hastar"] if h["nr"] in pr.get("varde", [])]
     if varde:
-        t += " Värde: " + ", ".join(f'{h["nr"]} {escape(h["hast"])} (odds {h["odds"]:.1f}, chans {h["p"]*100:.0f} %)' for h in varde) + "."
+        steg.append("<b>Beslut:</b> " + ", ".join(
+            f'{h["nr"]} {escape(h["hast"])} har för högt odds ({h["odds"]:.1f}). Boten tror på {h["p"]*100:.0f} %, '
+            f'oddset bara {100 / h["odds"]:.0f} %' for h in varde) + " – därför finns ett värdespel.")
     else:
-        t += " Inget spelvärde just nu – oddsen stämmer ungefär."
-    return t
+        steg.append("<b>Beslut:</b> inget spel. Oddsen stämmer ungefär med botens chanser, så det lönar sig inte.")
+    return '<ol class="steg">' + "".join(f"<li>{s}</li>" for s in steg) + "</ol>"
 
 
 def sida_lopp(program, uppdaterad):
@@ -535,7 +595,7 @@ def sida_lopp(program, uppdaterad):
                      f'<p class="note" style="margin:2px 0 0">{pr["distans"]} m {pr["startmetod"]} · {pr["antal"]} hästar</p>'
                      f'<p class="plain" style="margin-top:4px">{rad}</p></summary><div class="rbody">'
                      f'<p class="note" style="margin-top:10px">{escape(pr.get("namn",""))}</p>'
-                     f'<p class="plain">💭 {_tankar(pr)}</p>'
+                     f'<p class="plain">💭 <b>Så tänker boten om loppet</b></p>{_tankar(pr)}'
                      + "".join(_starter_html(h, klart) for h in sorted(pr["hastar"], key=lambda h: h["nr"]))
                      + '</div></details>')
     return skal("Dagens lopp", "lopp.html", uppdaterad, html + "</section>")
@@ -585,6 +645,30 @@ def sida_utveckling(df, data_dir, rapport, uppdaterad):
     html = ('<section><h2>Botens utveckling</h2><p class="note">Här ser du om boten blir bättre. Allt bygger på '
             'låtsaspengar och på lopp som avgjorts efter att boten bestämt sig.</p>')
     r = df[df.status.isin(["vunnen", "förlorad"])].copy() if not df.empty else df
+    # 0. Kort sagt: pengarna och vecka för vecka
+    if len(r):
+        html += _pengar_html(r, "Totalt sedan start")
+        rv = r.assign(vecka=pd.to_datetime(r.skapad).dt.strftime("v%V"), netto=r.utbetalning - r.insats)
+        g = rv.groupby("vecka").agg(spel=("insats", "size"), satsat=("insats", "sum"), tillbaka=("utbetalning", "sum"),
+                                    netto=("netto", "sum"), vunna=("status", lambda s: int((s == "vunnen").sum())))
+        tab = "".join(f'<tr><td>{v}</td><td>{x.spel:.0f}</td><td>{x.satsat:.0f}</td><td>{x.tillbaka:.0f}</td>'
+                      f'<td class="{"up" if x.netto >= 0 else "down"}">{x.netto:+.0f}</td><td>{x.vunna:.0f}</td></tr>'
+                      for v, x in g.iterrows())
+        html += figur("Vecka för vecka", "Vinst eller förlust varje vecka i kronor. Grönt = plusvecka, rött = minusvecka.",
+                      stapeldiagram(list(g.index), list(g.netto), fmt=lambda v: f"{v:+.0f}"))
+        html += (f'<table><tr><th>Vecka</th><th>Spel</th><th>Satsat</th><th>Tillbaka</th><th>Vinst</th><th>Vann</th></tr>'
+                 f'{tab}</table>')
+        if len(g) >= 2:
+            a, b = g.iloc[-2], g.iloc[-1]
+            ra, rb = a.tillbaka / a.satsat * 100, b.tillbaka / b.satsat * 100
+            html += (f'<div class="klartext"><p>📊 <b>Blir boten bättre?</b> Förra veckan blev 100 kr {ra:.0f} kr, den här '
+                     f'veckan {rb:.0f} kr. ' + ("Det går åt rätt håll." if rb > ra else "Det går lite sämre, men fortfarande plus." if rb >= 100 else "Det går sämre.")
+                     + f' Men med {len(r)} spel är det fortfarande mycket slump – en enda stor Trio-vinst kan vända en '
+                       'hel vecka. Först efter några hundra spel går det att säga säkert.</p></div>')
+        else:
+            html += ('<div class="klartext"><p>📊 <b>Blir boten bättre?</b> Det går att jämföra när boten har spelat i '
+                     'minst två veckor.</p></div>')
+
     # 1. Kassan
     if len(r) >= 2:
         r["netto"] = r.utbetalning - r.insats
@@ -603,12 +687,17 @@ def sida_utveckling(df, data_dir, rapport, uppdaterad):
         # per speltyp
         g = r.groupby("typ").agg(insats=("insats", "sum"), tillbaka=("utbetalning", "sum"), antal=("insats", "size"))
         g["roi"] = (g.tillbaka - g.insats) / g.insats * 100
-        tab = "".join(f'<tr><td>{escape(TYPNAMN.get(t, t))}</td><td>{x.antal:.0f}</td><td>{x.roi:+.0f} %</td></tr>'
-                      for t, x in g.iterrows())
-        html += figur("Avkastning per speltyp", "Hur mycket varje spelform gett tillbaka per satsad krona.",
-                      stapeldiagram([TYPNAMN.get(t, t).replace(" (korspool)", "*") for t in g.index], list(g.roi),
-                                    fmt=lambda v: f"{v:+.0f} %"),
-                      f'<table><tr><th>Spel</th><th>Antal</th><th>Avkastning</th></tr>{tab}</table>')
+        g["netto"] = g.tillbaka - g.insats
+        tab = "".join(f'<tr><td>{escape(TYPNAMN.get(t, t))}</td><td>{x.antal:.0f}</td><td>{x.insats:.0f}</td>'
+                      f'<td class="{"up" if x.netto >= 0 else "down"}">{x.netto:+.0f}</td></tr>'
+                      for t, x in g.sort_values("netto", ascending=False).iterrows())
+        html += figur("Vilken spelform går bäst?", "Vinst eller förlust i kronor för varje spelform. * = korspool.",
+                      stapeldiagram([TYPNAMN.get(t, t).replace(" (korspool)", "*") for t in g.index], list(g.netto),
+                                    fmt=lambda v: f"{v:+.0f}"))
+        html += (f'<table><tr><th>Spel</th><th>Antal</th><th>Satsat kr</th><th>Vinst kr</th></tr>{tab}</table>'
+                 + vad("Varför går vissa spelformer bara minus?", "Spelformer med få spel har oftast inte hunnit träffa än. "
+                       "Trio vinner kanske 1 gång på 20–50 spel, men betalar då 50–500 gånger insatsen. Det behövs många "
+                       "spel innan siffrorna betyder något."))
     else:
         html += '<div class="figur"><h3>Kassan dag för dag</h3><p class="empty">Graferna över kassan dyker upp när boten har avgjorda spel.</p></div>'
 
@@ -661,7 +750,8 @@ def sida_utveckling(df, data_dir, rapport, uppdaterad):
         ford = [(math.exp(h["loglik_bot"] - h["loglik_marknad"]) - 1) * 100 for h in hist]
         tab = "".join(f'<tr><td>{e}</td><td>{h["antal_lopp"]}</td><td>{f:+.2f} %</td></tr>' for e, h, f in zip(etik, hist, ford))
         html += figur("Försprång mot oddsen vid varje träning",
-                      "Varje måndag tränar boten om och testas på lopp den aldrig sett. Över noll = bättre än oddsen.",
+                      "Varje måndag tränar boten om och testas på lopp den aldrig sett. Över noll = boten gissar vinnarna "
+                      "bättre än oddsen, under noll = sämre. +2 % betyder att boten gav vinnarna i snitt 2 % högre chans än oddsen gjorde.",
                       linjediagram(etik, [("Försprång", ford, "--s1", False)], fmt=lambda v: f"{v:+.1f} %", nollinje=0),
                       f'<table><tr><th>Datum</th><th>Lopp</th><th>Försprång</th></tr>{tab}</table>')
 
@@ -670,7 +760,8 @@ def sida_utveckling(df, data_dir, rapport, uppdaterad):
         vikter = sorted(rapport.get("vikter", {}).items(), key=lambda t: -abs(t[1]))[:10]
         vrad = "".join(f'<li><span>{escape(ETIKETT.get(k, k))}</span><span class="r {"up" if w > 0 else "down"}">'
                        f'{"ökar" if w > 0 else "minskar"} chansen</span></li>' for k, w in vikter)
-        html += f'<div class="figur"><h3>Det boten tittar mest på</h3><ul class="list">{vrad}</ul></div>'
+        html += (f'<div class="figur"><h3>Det boten tittar mest på</h3><p class="note">De tio saker som påverkar botens '
+                 f'chanser mest, viktigast först.</p><ul class="list">{vrad}</ul></div>')
 
     # 5. AI-forskaren
     bokfil, planfil = Path(data_dir) / "labbdagbok.json", Path(data_dir) / "forskning_plan.json"
@@ -683,8 +774,9 @@ def sida_utveckling(df, data_dir, rapport, uppdaterad):
         forsk += (f'<li><span>{escape(b["text"])}<br><span class="note">{escape(b["datum"])} · bättre {b["battre_manader"]} av '
                   f'{len(b["manader"])} månader</span></span><span class="r"><span class="chip {"vunnen" if b["infors"] else "förlorad"}">'
                   f'{"infört" if b["infors"] else "förkastat"}</span></span></li>')
-    html += ('<div class="figur"><h3>AI-forskaren</h3><p class="note">Varje måndag testas en idé. Reglerna laddas upp innan '
-             f'testet körs, så slumpen inte kan lura boten.</p>{f"<ul class=list>{forsk}</ul>" if forsk else "<p class=empty>Första testet körs på måndag förmiddag.</p>"}</div>')
+    html += ('<div class="figur"><h3>AI-forskaren</h3><p class="note">Varje måndag testas en idé för att göra boten bättre. '
+             'Idén provas på gamla månader: blir boten bättre i de flesta månaderna förs den in (”infört”), annars '
+             f'slängs den (”förkastat”). Reglerna bestäms innan testet körs, så slumpen inte kan lura boten.</p>{f"<ul class=list>{forsk}</ul>" if forsk else "<p class=empty>Första testet körs på måndag förmiddag.</p>"}</div>')
     return skal("Utveckling", "utveckling.html", uppdaterad, html + "</section>")
 
 
@@ -708,7 +800,9 @@ def _lardomar_html(data_dir):
     if u["lardomar"]:
         html += "<ul class=list>" + "".join(
             f'<li><span>{escape(l["text"])}</span><span class="r"><span class="chip {"förlorad" if l["z"] < 0 else "vunnen"}">'
-            f'z {l["z"]:+.1f}</span></span></li>' for l in u["lardomar"][:8]) + "</ul>"
+            f'{"mycket säker" if abs(l["z"]) >= 3 else "säker"}</span></span></li>' for l in u["lardomar"][:8]) + "</ul>"
+        html += vad("Vad betyder säker?", "Boten räknar ut hur stor skillnaden är jämfört med vad slumpen brukar ge. "
+                       "”Säker” = så stor att det nästan aldrig händer av ren tur. ”Mycket säker” = ännu tydligare.")
     else:
         html += ('<p><b>Inga säkra lärdomar ännu.</b> Alla skillnader ryms fortfarande inom slumpen. Det är bra: '
                  'boten lär sig inte in brus.</p>')
@@ -716,7 +810,7 @@ def _lardomar_html(data_dir):
     if fs:
         html += "<p class=kicker style='margin-top:14px'>Försiktighet i spelen just nu</p><ul class=list>" + "".join(
             f'<li><span>{escape(TYPNAMN.get(t, t))}<br><span class="note">{v["traffar"]} träffar på {v["spel"]} spel, '
-            f'väntade {v["forvantat"]:.1f}</span></span><span class="r">chansen × {v["faktor"]:.2f}</span></li>'
+            f'väntade {v["forvantat"]:.1f}</span></span><span class="r">chansen sänks {(1 - v["faktor"]) * 100:.0f} %</span></li>'
             for t, v in fs.items()) + "</ul>"
     html += ('<p class="note" style="margin-top:10px">Träffar boten mer sällan än den tror i en speltyp sänks dess '
              'chans där automatiskt (aldrig under hälften). Det går bara åt det försiktiga hållet.</p></div>')
@@ -874,6 +968,28 @@ def sida_arena(df, gissn, uppdaterad):
 # ---------------- Sida: Hjälp ----------------
 def sida_hjalp(uppdaterad):
     fragor = [
+        ("💰 Satsat, tillbaka och vinst", "Satsat = alla kronor boten lagt på spel. Tillbaka = det den fått utbetalt på "
+         "spelen som gick in. Vinst = tillbaka minus satsat. Är vinsten minus har boten förlorat pengar."),
+        ("💰 Låtsaskassan", f"Boten började med {kr(config.BANKRULLE_START)} i låtsaspengar. Kassan är startpengarna plus "
+         "all vinst eller minus all förlust. Inga riktiga pengar används."),
+        ("💰 \"100 kr blev …\" och avkastning", "Ett enkelt sätt att se om boten går plus. Har 100 kr blivit 130 kr har boten "
+         "tjänat 30 kr per 100 kr = +30 % avkastning. Blir 100 kr bara 85 kr är det −15 %, ungefär vad man får om man "
+         "spelar på måfå (ATG behåller resten)."),
+        ("💰 Varför vinner boten så sällan?", "Boten spelar mycket Trio, där man måste pricka tre hästar i rätt ordning. "
+         "Det går in sällan, men betalar ofta 50–500 gånger insatsen. Därför är det normalt att bara några procent av "
+         "spelen vinner – det viktiga är om pengarna tillbaka blir fler än pengarna in."),
+        ("🧠 Hur bestämmer sig boten?", "1) Den räknar ut varje hästs chans. 2) Den jämför med oddset, som visar vad alla "
+         "andra spelare tror. 3) Tror boten tydligt mer på hästen än oddset gör, är hästen \"för billig\" och boten spelar. "
+         "4) Efter loppet rättar den sig själv och varje måndag lär den om sig."),
+        ("🧠 Varför tror boten olika mot oddsen?", "Oddsen är folkets gissning. Boten tittar på samma saker men väger dem "
+         "på sitt eget sätt (se ✓ och ✗ vid varje häst). Ibland ser den något folket missar – där finns vinsten. Ibland "
+         "har folket rätt – då förlorar boten."),
+        ("📈 Försprång mot oddsen", "Hur mycket bättre boten är än oddsen på att peka ut vinnare, testat på lopp den inte "
+         "tränats på. Över 0 % = bättre än oddsen. Det är svårt – de flesta modeller hamnar strax under 0."),
+        ("📈 Slumpens spelrum (±)", "Med få spel kan resultatet bero på tur. ± visar hur mycket siffran kan svänga bara av "
+         "slump. Är en bot +5 % ± 20 % är den inte bevisat bra än."),
+        ("📈 Slog boten slutoddset?", "Om oddset sjunker efter att boten spelat har fler spelare satsat på samma häst efteråt. "
+         "Då höll marknaden med boten – ett tidigt tecken på att den är smart, innan vinsterna hunnit visa det."),
         ("Vad gör boten?", f"Tre gånger om dagen (09:40, 14:10, 18:40) startar den ett vaktpass. Från 30 minuter före varje "
          f"svenskt travlopp kollar den oddsen varje minut. {config.SPELA_FORE_MIN} minuter före start räknar den ut varje hästs chans "
          "och spelar med låtsaspengar om oddset är för bra för att stämma. Efter loppet rättar den sig själv."),
@@ -950,6 +1066,20 @@ def sida_oversikt(df, bank, status, program, nu, uppdaterad):
         n = idag_r.utbetalning.sum() - idag_r.insats.sum()
         nu_text += f' Idag: <b class="{"up" if n >= 0 else "down"}">{n:+,.0f} kr</b>.'.replace(",", " ")
 
+    # Den här veckan mot förra
+    vecka_html = ""
+    if len(rattade):
+        v = pd.to_datetime(rattade.skapad).dt.strftime("%G-%V")
+        denna, forra = nu.strftime("%G-%V"), (nu - pd.Timedelta(days=7)).strftime("%G-%V")
+        def rad(namn, x):
+            if not len(x):
+                return f'<li><span>{namn}</span><span class="r note">inga spel</span></li>'
+            n = x.utbetalning.sum() - x.insats.sum()
+            return (f'<li><span>{namn}<br><span class="note">{len(x)} spel · satsat {kr(x.insats.sum())}</span></span>'
+                    f'<span class="r"><b class="{"up" if n >= 0 else "down"}">{krt(n)}</b></span></li>')
+        vecka_html = ('<ul class="list">' + rad("Den här veckan", rattade[v == denna])
+                      + rad("Förra veckan", rattade[v == forra]) + "</ul>")
+
     # Snart start
     def kommande(an):
         try:
@@ -967,8 +1097,10 @@ def sida_oversikt(df, bank, status, program, nu, uppdaterad):
     if len(idag_df):
         for _, r in idag_df.sort_values("skapad", ascending=False).iterrows():
             hast = r.kommentar if isinstance(r.kommentar, str) and "värdeindex" not in r.kommentar else ""
-            res = (f'+{kr(r.utbetalning)}' if r.status == "vunnen" else
-                   (f'−{kr(r.insats)}' if r.status == "förlorad" else kr(r.insats)))
+            res = (f'<b class="up">{krt(r.utbetalning - r.insats)}</b><br><span class="note">fick {kr(r.utbetalning)}</span>'
+                   if r.status == "vunnen" else
+                   (f'<b class="down">{krt(-r.insats)}</b>' if r.status == "förlorad"
+                    else '<span class="note">väntar</span>'))
             dagens += (f'<li><span>{kr(r.insats)} på {_klartext(r.typ, r.val, hast)}<br><span class="note">'
                        f'{escape(TYPNAMN.get(str(r.typ), str(r.typ)))} · {escape(_plats_text(r))} · {str(r.skapad)[11:16]}</span></span>'
                        f'<span class="r"><span class="chip {r.status}">{r.status}</span><br>{res}</span></li>')
@@ -987,19 +1119,25 @@ def sida_oversikt(df, bank, status, program, nu, uppdaterad):
 <div class="nu">{nu_text}</div>
 <p class="kicker" style="margin-top:18px">Låtsaskassan · startade med {kr(config.BANKRULLE_START)}</p>
 <h1>{kr(bank)}</h1>
-<p class="lede"><b class="{"up" if diff >= 0 else "down"}">{diff:+,.0f} kr</b> sedan start</p>
-<div class="stats"><div class="stat"><b class="{"up" if roi >= 0 else "down"}">{roi:+.0f} %</b><span>Avkastning</span></div>
-<div class="stat"><b>{len(rattade)}</b><span>Avgjorda spel</span></div>
-<div class="stat"><b>{traff:.0f} %</b><span>Andel vinster</span></div></div>
+<p class="lede"><b class="{"up" if diff >= 0 else "down"}">{krt(diff)}</b> sedan start</p>
+{f'<p class="note">{kr(df[df.status == "öppen"].insats.sum())} ligger i spel som väntar på resultat och räknas in när de är klara.</p>' if oppna else ''}
+{_pengar_html(rattade)}
+{vecka_html}
 {_kurva(df) if not df.empty else ''}
 {favtext}
+<div class="figur"><h3>Så tänker boten – i fyra steg</h3><ol class="steg">
+<li><b>Räknar chans:</b> för varje häst räknar boten ut hur stor chans den har att vinna, utifrån form, kusk, spår, tider m.m.</li>
+<li><b>Jämför med oddset:</b> oddset visar vad alla andra spelare tror. Odds 5,00 betyder att folket tror på ungefär 20 %.</li>
+<li><b>Letar fel i oddset:</b> tror boten mer på hästen än oddset gör – minst {config.MIN_OVERVARDE*100:.0f} % mer värt – är hästen för billig. Då spelar den.</li>
+<li><b>Rättar sig själv:</b> efter loppet räknar den vinst och förlust, och varje måndag lär den om sig på veckans lopp.</li>
+</ol></div>
 <a class="knapp" href="utveckling.html">Se hela utvecklingen →</a>
 </section>
 <section><h2>Snart start</h2>
 <p class="note">Botens nästa beslut. Den spelar bara när ATG:s odds är minst {config.MIN_OVERVARDE*100:.0f} % bättre än chansen motiverar.</p>
 <div class="cards">{lopp_html}{sys_html}</div>
 <a class="knapp" href="lopp.html">Alla lopp idag med startlistor →</a></section>
-<section><h2>Dagens spel</h2>{dagens}</section>
+<section><h2>Dagens spel</h2><p class="note">Grön siffra = vinst efter att insatsen dragits av. Röd = insatsen som förlorades.</p>{dagens}</section>
 <section><p class="note">Allt är låtsaspengar. Först efter ca 200 avgjorda spel går det att säga om boten är bra.</p></section>""".replace(",", ",")
     return skal("ATG-boten", "index.html", uppdaterad, html)
 
