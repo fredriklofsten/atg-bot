@@ -60,5 +60,36 @@
   "snitt_forbattring": -6.277312427509507e-05,
   "battre_manader": 2,
   "infors": false
+ },
+ {
+  "id": "utan_form",
+  "datum": "2026-11-30",
+  "planerad": "2026-11-30",
+  "text": "Formdatan från senaste starterna tillför inget (ta bort den)",
+  "regel": "Införs bara om snittet förbättras med minst 0.002 OCH idén är bättre i minst 4 av de 5 senaste månaderna.",
+  "manader": [
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11"
+  ],
+  "fore": [
+   -1.7211471139250507,
+   -1.675621698420881,
+   -1.6567325621704243,
+   -1.6697878543213465,
+   -1.735860278084843
+  ],
+  "efter": [
+   -1.7196005959937044,
+   -1.6756117531921604,
+   -1.6558806794753806,
+   -1.6685764454157195,
+   -1.7375279669833659
+  ],
+  "snitt_forbattring": 0.00039041317244290494,
+  "battre_manader": 4,
+  "infors": false
  }
 ]
