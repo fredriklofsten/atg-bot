@@ -1,50 +1,50 @@
 {
- "spel": 1561,
+ "spel": 1570,
  "lardomar": [
   {
    "kalla": "arena:egen",
    "rubrik": "Oddsrörelse före spelet",
    "grupp": "uppspelad",
-   "spel": 104,
+   "spel": 105,
    "traffar": 2,
-   "forvantat": 11.88,
-   "z": -3.18,
-   "roi": 0.0768,
-   "clv": -0.0891,
-   "clv_n": 103,
-   "text": "Arenans bot 'egen' överskattar sina chanser för oddsrörelse före spelet = uppspelad: 2 träffar på 104 spel, men den räknade med 11.9."
+   "forvantat": 11.93,
+   "z": -3.19,
+   "roi": 0.0666,
+   "clv": -0.0902,
+   "clv_n": 104,
+   "text": "Arenans bot 'egen' överskattar sina chanser för oddsrörelse före spelet = uppspelad: 2 träffar på 105 spel, men den räknade med 11.9."
   },
   {
    "kalla": "arena:egen",
    "rubrik": "Speltyp",
    "grupp": "Vinnare",
-   "spel": 210,
+   "spel": 211,
    "traffar": 20,
-   "forvantat": 35.23,
-   "z": -3.05,
-   "roi": 0.4288,
-   "clv": -0.0376,
-   "clv_n": 209,
-   "text": "Arenans bot 'egen' överskattar sina chanser för speltyp = Vinnare: 20 träffar på 210 spel, men den räknade med 35.2."
+   "forvantat": 35.28,
+   "z": -3.06,
+   "roi": 0.422,
+   "clv": -0.0384,
+   "clv_n": 210,
+   "text": "Arenans bot 'egen' överskattar sina chanser för speltyp = Vinnare: 20 träffar på 211 spel, men den räknade med 35.3."
   },
   {
    "kalla": "arena:egen",
    "rubrik": "Hur mycket boten trodde mer än marknaden",
    "grupp": "tror extremt mycket mer (>2,5×)",
-   "spel": 136,
+   "spel": 137,
    "traffar": 10,
-   "forvantat": 20.23,
-   "z": -2.62,
-   "roi": 0.707,
-   "clv": -0.0505,
-   "clv_n": 136,
-   "text": "Arenans bot 'egen' överskattar sina chanser för hur mycket boten trodde mer än marknaden = tror extremt mycket mer (>2,5×): 10 träffar på 136 spel, men den räknade med 20.2."
+   "forvantat": 20.28,
+   "z": -2.63,
+   "roi": 0.6945,
+   "clv": -0.0516,
+   "clv_n": 137,
+   "text": "Arenans bot 'egen' överskattar sina chanser för hur mycket boten trodde mer än marknaden = tror extremt mycket mer (>2,5×): 10 träffar på 137 spel, men den räknade med 20.3."
   }
  ],
  "testade_grupper": 94,
  "orsaker": {
   "arena:egen": {
-   "Galopp eller diskad": 83,
+   "Galopp eller diskad": 84,
    "Mitt i fältet": 42,
    "Nära (precis utanför)": 29,
    "Marknaden trodde mindre efter spelet": 17,
@@ -74,7 +74,7 @@
    "En skräll vann": 1
   },
   "arena:huvud": {
-   "Galopp eller diskad": 25,
+   "Galopp eller diskad": 26,
    "Mitt i fältet": 17,
    "Nära (precis utanför)": 14,
    "Långt efter": 3,
@@ -82,7 +82,7 @@
    "Marknaden trodde mindre efter spelet": 1
   },
   "arena:rad": {
-   "Galopp eller diskad": 13,
+   "Galopp eller diskad": 14,
    "Mitt i fältet": 12,
    "Nära (precis utanför)": 10,
    "Långt efter": 3,
@@ -92,14 +92,14 @@
   "arena:slumpen": {
    "Galopp eller diskad": 80,
    "Mitt i fältet": 38,
-   "Marknaden trodde mindre efter spelet": 36,
+   "Marknaden trodde mindre efter spelet": 37,
    "Nära (precis utanför)": 30,
    "Långt efter": 22,
    "En skräll vann": 3,
    "Struken": 1
   },
   "arena:smarta": {
-   "Galopp eller diskad": 62,
+   "Galopp eller diskad": 63,
    "Mitt i fältet": 59,
    "Nära (precis utanför)": 44,
    "Långt efter": 12,
@@ -108,7 +108,7 @@
    "Struken": 2
   },
   "arena:stram": {
-   "Galopp eller diskad": 25,
+   "Galopp eller diskad": 26,
    "Mitt i fältet": 18,
    "Nära (precis utanför)": 15,
    "Långt efter": 3,
@@ -116,7 +116,7 @@
    "Marknaden trodde mindre efter spelet": 1
   },
   "huvud": {
-   "Nära (precis utanför)": 116,
+   "Nära (precis utanför)": 117,
    "Mitt i fältet": 98,
    "Långt efter": 22,
    "Galopp eller diskad": 21,
@@ -148,22 +148,22 @@
    "clv_n": 0
   },
   "Trio": {
-   "faktor": 0.92,
-   "spel": 218,
+   "faktor": 0.917,
+   "spel": 219,
    "traffar": 3,
-   "forvantat": 3.52,
-   "z": -0.28,
-   "roi": -0.1199,
+   "forvantat": 3.54,
+   "z": -0.29,
+   "roi": -0.1239,
    "clv": null,
    "clv_n": 0
   }
  },
  "clv": {
   "arena:egen": {
-   "spel": 209,
-   "snitt": -0.0376,
+   "spel": 210,
+   "snitt": -0.0384,
    "se": 0.0141,
-   "andel_battre": 0.364
+   "andel_battre": 0.362
   },
   "arena:farsk": {
    "spel": 35,
@@ -172,10 +172,10 @@
    "andel_battre": 0.743
   },
   "arena:favoriten": {
-   "spel": 230,
-   "snitt": 0.0252,
+   "spel": 231,
+   "snitt": 0.0261,
    "se": 0.0073,
-   "andel_battre": 0.6
+   "andel_battre": 0.602
   },
   "arena:flexibel": {
    "spel": 37,
@@ -184,40 +184,40 @@
    "andel_battre": 0.703
   },
   "arena:huvud": {
-   "spel": 96,
-   "snitt": 0.0731,
-   "se": 0.0146,
-   "andel_battre": 0.698
+   "spel": 97,
+   "snitt": 0.0743,
+   "se": 0.0145,
+   "andel_battre": 0.701
   },
   "arena:rad": {
-   "spel": 63,
-   "snitt": 0.0563,
-   "se": 0.016,
-   "andel_battre": 0.683
+   "spel": 64,
+   "snitt": 0.0583,
+   "se": 0.0159,
+   "andel_battre": 0.688
   },
   "arena:slumpen": {
-   "spel": 229,
-   "snitt": -0.0943,
+   "spel": 230,
+   "snitt": -0.0952,
    "se": 0.015,
-   "andel_battre": 0.319
+   "andel_battre": 0.317
   },
   "arena:smarta": {
-   "spel": 253,
-   "snitt": 0.0521,
+   "spel": 255,
+   "snitt": 0.0532,
    "se": 0.0093,
-   "andel_battre": 0.625
+   "andel_battre": 0.627
   },
   "arena:stram": {
-   "spel": 100,
-   "snitt": 0.0692,
-   "se": 0.0141,
-   "andel_battre": 0.68
+   "spel": 101,
+   "snitt": 0.0703,
+   "se": 0.014,
+   "andel_battre": 0.683
   }
  },
  "kalibrering": [
   {
    "grupp": "0–3 %",
-   "spel": 219,
+   "spel": 220,
    "trodde": 0.0149,
    "blev": 0.0091
   },
@@ -247,6 +247,16 @@
   }
  ],
  "senaste_forluster": [
+  {
+   "skapad": "2026-11-30T19:02",
+   "typ": "Trio",
+   "val": "7-9-5",
+   "odds": 62.94,
+   "chans": 0.01992,
+   "placering": null,
+   "vinnare": 9,
+   "orsak": "Nära (precis utanför)"
+  },
   {
    "skapad": "2026-11-30T18:39",
    "typ": "Trio",
@@ -356,16 +366,6 @@
    "placering": null,
    "vinnare": 2,
    "orsak": "Nära (precis utanför)"
-  },
-  {
-   "skapad": "2026-11-29T15:19",
-   "typ": "Trio",
-   "val": "3-2-6",
-   "odds": 85.44,
-   "chans": 0.01636,
-   "placering": null,
-   "vinnare": 3,
-   "orsak": "Mitt i fältet"
   }
  ]
 }
