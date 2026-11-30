@@ -1,5 +1,5 @@
 {
- "spel": 1524,
+ "spel": 1526,
  "lardomar": [
   {
    "kalla": "arena:egen",
@@ -90,7 +90,7 @@
    "Marknaden trodde mindre efter spelet": 1
   },
   "arena:slumpen": {
-   "Galopp eller diskad": 75,
+   "Galopp eller diskad": 76,
    "Mitt i fältet": 38,
    "Marknaden trodde mindre efter spelet": 36,
    "Nära (precis utanför)": 29,
@@ -172,10 +172,10 @@
    "andel_battre": 0.743
   },
   "arena:favoriten": {
-   "spel": 224,
-   "snitt": 0.0244,
+   "spel": 225,
+   "snitt": 0.0239,
    "se": 0.0074,
-   "andel_battre": 0.598
+   "andel_battre": 0.596
   },
   "arena:flexibel": {
    "spel": 36,
@@ -196,10 +196,10 @@
    "andel_battre": 0.677
   },
   "arena:slumpen": {
-   "spel": 223,
-   "snitt": -0.0952,
-   "se": 0.0154,
-   "andel_battre": 0.318
+   "spel": 224,
+   "snitt": -0.0951,
+   "se": 0.0153,
+   "andel_battre": 0.317
   },
   "arena:smarta": {
    "spel": 245,
