@@ -1,4 +1,26 @@
 {
- "lopp": {},
+ "lopp": {
+  "2026-12-02_5_9": {
+   "bana": "Solvalla",
+   "nr": 9,
+   "start": "2026-12-02T21:26:00",
+   "forhand": [],
+   "forhand_tid": null,
+   "svar": null,
+   "beslut": "spela",
+   "slut": [
+    {
+     "form": "Trio",
+     "val": "5-1-7",
+     "hast": "",
+     "insats": 10,
+     "odds": 133.11,
+     "lagsta_odds": 107.01,
+     "overvarde": 0.368
+    }
+   ],
+   "slut_tid": "21:23"
+  }
+ },
  "budgetnotis": []
 }
