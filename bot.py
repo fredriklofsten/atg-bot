@@ -10,6 +10,7 @@ ATG-boten – styr allt härifrån.
   python bot.py utforska V85_2026-11-14_14_5   titta i rådata för ett spel
   python bot.py automat               (GitHub) en runda: rätta, spela lopp som snart startar, bygg appen
   python bot.py vakt --timmar 4.5     (GitHub) vaktar i flera timmar: odds varje minut, spel 1–3 min före start
+  python bot.py kupong-ova            skicka en övningskupong till mobilen (kräver NTFY_AMNE)
   python bot.py app                   bygg webbappen docs/index.html
   python bot.py arena                 ställningen mellan arenans bottar
   python bot.py arena-trana           träna arenans modellvarianter
@@ -225,6 +226,7 @@ def cmd_vakt(a):
     import appen
     from features import las_loggar
     import arena
+    import kupong
     modell = Modell.ladda(MODELL_FIL)
     arena_modeller = arena.ladda_modeller(huvud=modell)
     klient = ATGKlient(DATA)
@@ -241,6 +243,7 @@ def cmd_vakt(a):
     loggfil.parent.mkdir(parents=True, exist_ok=True)
     logg = json.loads(loggfil.read_text(encoding="utf-8")) if loggfil.exists() else {}
     kal, t_kal, t_bygg, t_analys, t_prog, t_vecka = None, 0.0, 0.0, {}, 0.0, 0.0
+    kup, t_forhand, t_svar = kupong.Kupong(DATA), {}, 0.0
     progfil, veckfil = Path(DATA) / "program.json", Path(DATA) / "vecka.json"
     program = json.loads(progfil.read_text(encoding="utf-8")) if progfil.exists() else {}
     if program.get("datum") != idag:
@@ -296,6 +299,7 @@ def cmd_vakt(a):
         except Exception as e:
             print(f"  (förlustanalysen misslyckades: {e})")
         progfil.write_text(json.dumps(program, ensure_ascii=False), encoding="utf-8")
+        kup.spara()
         status["senast"] = motor.nu().strftime("%Y-%m-%d %H:%M")
         statusfil.write_text(json.dumps(status, ensure_ascii=False), encoding="utf-8")
         loggfil.write_text(json.dumps(logg), encoding="utf-8")
@@ -317,6 +321,10 @@ def cmd_vakt(a):
             break
         bank = kassa.bankrulle()
         rorelse_alla, ai_alla = las_loggar(DATA)
+        if t0 - t_svar > 55:   # dina knapptryck i notiserna (Godkänn / Nej / Lagt)
+            if kup.las_svar():
+                t_bygg = 0
+            t_svar = t0
         # Dagens program (alla lopp, för appen) var 20:e minut
         if t0 - t_prog > 1200:
             # max 6 lopp per minut (närmast start först) så att vaktandet aldrig blir efter
@@ -367,12 +375,31 @@ def cmd_vakt(a):
                 status["ai_klart"].append(lid)
             ror = motor.rorelse_fran_logg(logg.get(lid), lid)
             rorelse_alla.update(ror)
-            # 3) spela strax före start, annars analysera för appen var 5:e minut
+            # 3) snabbkupongen: förhandsförslag ~15 min före start (försök varannan minut tills potten räcker)
+            if (config.KUPONG_LAGE != "av" and lid not in kup.lopp and t0 - t_forhand.get(lid, 0) > 110
+                    and config.SPELA_FORE_MIN + 2 < m <= config.FORSLAG_FORE_MIN):
+                t_forhand[lid] = t0
+                try:
+                    an_f = motor.analysera_lopp(klient, modell, l, bank, ror, ai_alla, spel=spel,
+                                                min_omsattning=config.FORSLAG_MIN_OMSATTNING)
+                    if kup.forhand(l, an_f):
+                        print(f"  {l['bana']} {l['nr']}: förhandsförslag skickat")
+                        t_bygg = 0
+                except Exception as e:
+                    print(f"  (förhandsförslag {lid}: {e})")
+            # 4) spela strax före start, annars analysera för appen var 5:e minut
             spela = m <= config.SPELA_FORE_MIN and lid not in status["spelat_lopp"]
             if not spela and t0 - t_analys.get(lid, 0) < 300:
                 continue
             an = motor.analysera_lopp(klient, modell, l, bank, ror, ai_alla, spel=spel)
             t_analys[lid] = t0
+            if spela:
+                try:   # snabbkupongen: SPELA NU eller STRYK
+                    beslut = kup.slutbesked(l, an)
+                    if beslut:
+                        print(f"  {l['bana']} {l['nr']}: kupong – {beslut}")
+                except Exception as e:
+                    print(f"  (kupong {lid}: {e})")
             if not an:
                 continue
             an["analyserad"] = motor.nu().strftime("%H:%M")
@@ -441,6 +468,16 @@ def cmd_vakt(a):
             netto = r.utbetalning.sum() - r.insats.sum()
             motor.notis("ATG-boten – dagens resultat",
                         f"{len(r)} spel, netto {netto:+.0f} kr. Kassan: {kassa.bankrulle():.0f} kr.")
+
+
+def cmd_kupong_ova(a):
+    """Skickar ett påhittat förslag + SPELA NU till mobilen så att du kan öva (kräver NTFY_AMNE)."""
+    import os
+    import kupong
+    if not os.environ.get("NTFY_AMNE"):
+        print("Sätt NTFY_AMNE först, t.ex.  set NTFY_AMNE=ditt-hemliga-ord  (Windows)")
+        return
+    kupong.ovning()
 
 
 def cmd_veckotraning(a):
@@ -568,6 +605,7 @@ def main():
     s = sub.add_parser("arena"); s.set_defaults(f=cmd_arena)
     s = sub.add_parser("arena-trana"); s.set_defaults(f=cmd_arena_trana)
     s = sub.add_parser("forska"); s.add_argument("steg", choices=["planera", "kor"]); s.set_defaults(f=cmd_forska)
+    s = sub.add_parser("kupong-ova"); s.set_defaults(f=cmd_kupong_ova)
     s = sub.add_parser("vakt"); s.add_argument("--timmar", type=float, default=4.5); s.set_defaults(f=cmd_vakt)
     a = p.parse_args()
     a.f(a)

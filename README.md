@@ -22,6 +22,7 @@ GitHub kör boten i tre vaktpass per dag: 09:40, 14:10 och 18:40, 4,5 timmar var
 - **Korspool:** spel där ATG:s potter är oense med varandra, oberoende av botens egen spådom.
 - **V-spel bara på jackpott:** jackpotten sänker kravet på värdeindex. Utan jackpott visas systemen bara.
 - **Notiser:** starka spel (+30 %) och dagens resultat skickas till mobilen via appen ntfy. Kräver hemligheten `NTFY_AMNE`.
+- **Snabbkupongen (fliken Kupong):** hjälper dig lägga botens spel själv på ATG. ~15 min före start kommer ett förslag med knapparna *Godkänn* / *Nej* direkt i notisen. 3 min före start kommer **SPELA NU** (larmar om du godkänt) eller **STRYK**. Hela kupongen står i notisen, och ett tryck öppnar den stort med nedräkning, *Kopiera* och *Öppna ATG*. Tryck *Lagt ✓* när du spelat. Boten lägger **aldrig** riktiga spel själv. Börjar i övningsläge (`KUPONG_LAGE = "ova"` i config.py). Fliken visar också en mätare *Redo för riktiga spel?* och en veckobudget (`KUPONG_VECKOBUDGET`). Öva: Actions → *Kupong-övning* → *Run workflow*.
 - **Lärdomar från förlorade spel:** varje avgjort spel analyseras (var hästen kom, varför den förlorade, om oddset sjönk efter spelet). Bara statistiskt säkra mönster lärs in, och de kan bara göra boten försiktigare. Syns under Utveckling i appen.
 - **Måndagar:** boten hämtar förra veckans lopp och tränar om. AI-forskaren skriver ner veckans hypotes och regler, laddar upp dem och testar sedan. Ändringar förs bara in om de vinner enligt de förregistrerade reglerna.
 

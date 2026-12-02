@@ -1,0 +1,20 @@
+name: Kupong-övning
+# Tryck "Run workflow" (GitHub-appen eller webben → Actions → Kupong-övning) så skickas
+# ett påhittat förslag och efter 30 sekunder ett SPELA NU till mobilen. Öva och ta tid!
+on:
+  workflow_dispatch:
+jobs:
+  ova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TZ: Europe/Stockholm
+      NTFY_AMNE: ${{ secrets.NTFY_AMNE }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python bot.py kupong-ova

@@ -27,6 +27,19 @@ MAX_KOMBO_PER_LOPP = 1          # högst så många Trio- (och Tvilling-) spel p
 NOTIS_OVERVARDE = 0.30          # skicka mobilnotis när ett spel har minst +30 % övervärde
 AI_MODELL = "claude-haiku-5-5"  # billig och snabb modell för att läsa ATG:s kommentarer
 
+# ---- Snabbkupongen: hjälper DIG lägga botens spel själv (boten lägger aldrig riktiga spel) ----
+KUPONG_LAGE = "ova"             # "ova" = övning: notiserna märks ÖVNING, lägg inget riktigt spel.
+                                # "skarp" = när pappersspelet gått plus över flera hundra spel och du vill spela på riktigt.
+                                # "av" = inga kupong-notiser alls.
+APP_URL = "https://fredriklofsten.github.io/atg-bot"
+FORSLAG_FORE_MIN = 15           # förhandsförslag så här många minuter före start (Godkänn / Nej i notisen)
+FORSLAG_MIN_OMSATTNING = 15000  # vid förhandsförslaget är potten mindre – boten nöjer sig med så här mycket
+KUPONG_MIN_OVERVARDE = 0.20     # bara spel med minst +20 % övervärde hamnar på kupongen
+KUPONG_MAX_RADER = 3            # högst så många spel per lopp på kupongen (färre = hinns med på 3 min)
+KUPONG_SPELFORMER = ["Vinnare", "Plats", "Trio", "Tvilling"]
+KUPONG_MAX_INSATS = 50          # kr per spel på kupongen
+KUPONG_VECKOBUDGET = 300        # kr per vecka (mån–sön). När godkända spel når hit skickas inga fler SPELA NU.
+
 # ---- Vinstavdrag (den del ATG/staten behåller) ----
 AVDRAG = {
     "vinnare": 0.15, "plats": 0.15,         # 85 % återbetalning

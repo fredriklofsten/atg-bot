@@ -89,7 +89,7 @@ body{padding-bottom:84px}
 @media (prefers-color-scheme:dark){:root{--s1:#2e9a66;--s2:#b9852a;--s3:#5b95e8;--s4:#c77ddc;--s5:#97a39c}}
 .bottom{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--paper);border-top:1px solid var(--line);
 padding-bottom:env(safe-area-inset-bottom)}
-.bottom div{max-width:680px;margin:auto;display:grid;grid-template-columns:repeat(6,1fr)}
+.bottom div{max-width:680px;margin:auto;display:grid;grid-template-columns:repeat(7,1fr)}
 .bottom a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 0 10px;text-decoration:none;
 color:var(--soft);font-size:11px;font-weight:600;min-width:0;overflow:hidden}
 .bottom a span{font-size:21px;line-height:1}
@@ -145,10 +145,27 @@ ol.steg li{margin:6px 0}
 .vad summary{font-weight:600;font-size:14.5px;color:var(--acc)}
 .vad summary::before{content:"ⓘ "!important}
 .vad p{font-size:14.5px}
+.kup{border-radius:16px;padding:16px;margin:16px 0 6px;background:var(--paper);border:3px solid var(--line)}
+.kup.spela{border-color:var(--up)}.kup.stryk{border-color:var(--down)}.kup.forhand{border-color:var(--gold)}
+.kup .banner{font:800 26px/1.1 "Bricolage Grotesque",sans-serif;margin:0 0 4px}
+.kup .spela-t{color:var(--up)}.kup .stryk-t{color:var(--down)}.kup .forhand-t{color:var(--gold)}
+.kup .ned{font:800 44px/1 "Bricolage Grotesque",sans-serif;font-variant-numeric:tabular-nums;margin:6px 0 2px}
+.krad{background:var(--chip);border-radius:12px;padding:12px 14px;margin:10px 0;display:grid;grid-template-columns:1fr auto;gap:4px 10px}
+.krad .f{font:800 22px/1.15 "Bricolage Grotesque",sans-serif}
+.krad .i{font:800 22px/1.15 "Bricolage Grotesque",sans-serif;text-align:right;white-space:nowrap}
+.krad .h{font-size:16px}.krad .o{font-size:14px;color:var(--soft);text-align:right;white-space:nowrap}
+.knappar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.knappar button,.knappar a{font:700 17px/1 "Figtree",sans-serif;border:0;border-radius:12px;padding:15px 10px;text-align:center;
+text-decoration:none;background:var(--chip);color:var(--ink);cursor:pointer}
+.knappar .ja{background:var(--up);color:#fff}.knappar .nej{background:var(--down);color:#fff}.knappar .atg{background:var(--acc);color:#fff}
+.knappar .hel{grid-column:1/-1}
+.ova{display:inline-block;background:var(--gold);color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.matare{height:14px;background:var(--track);border-radius:7px;overflow:hidden;margin:8px 0 4px}
+.matare i{display:block;height:100%;background:var(--acc);border-radius:7px}
 </style></head><body>
 <div class="top"><div class="top-in"><span class="brand">ATG-boten</span><small>Uppdaterad 2026-12-02 17:44</small></div></div>
 <main><section>
-<div class="nu">🟢 <b>Boten vaktar just nu</b> och kollar oddsen varje minut. Nästa lopp: <b>Solvalla lopp 1 kl 18:15</b>. Den bestämmer sig 3 min före start.</div>
+<div class="nu">😴 <b>Boten vilar.</b> Nästa vaktpass startar kl 18:40.</div>
 <p class="kicker" style="margin-top:18px">Låtsaskassan · startade med 1 000 kr</p>
 <h1>12 235 kr</h1>
 <p class="lede"><b class="up">+11 235 kr</b> sedan start</p>
@@ -171,5 +188,5 @@ ol.steg li{margin:6px 0}
 <a class="knapp" href="lopp.html">Alla lopp idag med startlistor →</a></section>
 <section><h2>Dagens spel</h2><p class="note">Grön siffra = vinst efter att insatsen dragits av. Röd = insatsen som förlorades.</p><p class="empty">Inga spel ännu idag.</p></section>
 <section><p class="note">Allt är låtsaspengar. Först efter ca 200 avgjorda spel går det att säga om boten är bra.</p></section></main>
-<nav class="bottom"><div><a href="index.html" class="aktiv"><span>🏠</span>Översikt</a><a href="lopp.html" class=""><span>🏇</span>Lopp</a><a href="vecka.html" class=""><span>📅</span>Veckan</a><a href="arena.html" class=""><span>🏁</span>Arenan</a><a href="utveckling.html" class=""><span>📈</span>Utveckling</a><a href="hjalp.html" class=""><span>❓</span>Hjälp</a></div></nav>
+<nav class="bottom"><div><a href="index.html" class="aktiv"><span>🏠</span>Översikt</a><a href="kupong.html" class=""><span>🎟️</span>Kupong</a><a href="lopp.html" class=""><span>🏇</span>Lopp</a><a href="vecka.html" class=""><span>📅</span>Veckan</a><a href="arena.html" class=""><span>🏁</span>Arenan</a><a href="utveckling.html" class=""><span>📈</span>Utveckling</a><a href="hjalp.html" class=""><span>❓</span>Hjälp</a></div></nav>
 </body></html>

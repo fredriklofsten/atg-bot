@@ -96,7 +96,7 @@ def analysera_system(klient, modell, g, budget, rorelse=None, ai=None):
             "avdelningar": visning, "system": system}
 
 
-def analysera_lopp(klient, modell, l, bank, rorelse=None, ai=None, spel=None, data_dir="data"):
+def analysera_lopp(klient, modell, l, bank, rorelse=None, ai=None, spel=None, data_dir="data", min_omsattning=None):
     """Ett lopp -> dict med favoriter och värdespel (Vinnare, Plats, Trio, Tvilling + korspool)."""
     spel = spel or klient.spel(f"vinnare_{l['lopp_id']}", farsk=True)
     df = df_for_spel(spel, "vinnare", klient, rorelse, ai)
@@ -104,7 +104,7 @@ def analysera_lopp(klient, modell, l, bank, rorelse=None, ai=None, spel=None, da
         return None
     ut = {"lopp_id": l["lopp_id"], "bana": l["bana"], "nr": l["nr"], "start": l["starttid"],
           "omsattning": float(df["omsattning"].max() or 0), "for_lite_pengar": False, "favoriter": [], "spel": []}
-    if ut["omsattning"] < config.MIN_OMSATTNING:
+    if ut["omsattning"] < (config.MIN_OMSATTNING if min_omsattning is None else min_omsattning):
         ut["for_lite_pengar"] = True
         return ut
     p = modell.p_slutlig(df)
@@ -235,16 +235,25 @@ def tolka_ai_svar(text):
 
 
 # ---------------- Notis till mobilen (ntfy.sh) ----------------
-def notis(titel, text, prio="default"):
-    """Skickar en notis till appen ntfy om NTFY_AMNE är satt (gratis, ingen inloggning)."""
+def notis(titel, text, prio="default", knappar=None, klick=None, taggar=("horse",)):
+    """Skickar en notis till appen ntfy om NTFY_AMNE är satt (gratis, ingen inloggning).
+    knappar: ntfy-actions, t.ex. [{"action": "view", "label": "Öppna", "url": "..."}] (max 3).
+    klick: adress som öppnas när man trycker på själva notisen."""
     amne = os.environ.get("NTFY_AMNE")
     if not amne:
-        return
+        return False
+    prio_nr = {"min": 1, "low": 2, "default": 3, "high": 4, "urgent": 5, "max": 5}.get(str(prio), prio)
+    data = {"topic": amne, "title": titel, "message": text, "priority": prio_nr, "tags": list(taggar)}
+    if knappar:
+        data["actions"] = knappar[:3]
+    if klick:
+        data["click"] = klick
     try:
-        requests.post(f"https://ntfy.sh/{amne}", data=text.encode("utf-8"), timeout=10,
-                      headers={"Title": titel.encode("utf-8"), "Priority": prio, "Tags": "horse"})
+        requests.post("https://ntfy.sh/", json=data, timeout=10)
+        return True
     except requests.RequestException as e:
         print(f"  (notis misslyckades: {e})")
+        return False
 
 
 # ---------------- Program och veckans V-spel (för appen) ----------------
