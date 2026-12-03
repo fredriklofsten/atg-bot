@@ -246,6 +246,26 @@
    "svar": null,
    "beslut": null,
    "slut": []
+  },
+  "2026-12-03_18_1": {
+   "bana": "Halmstad",
+   "nr": 1,
+   "start": "2026-12-03T18:30:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "5-12-10",
+     "hast": "",
+     "insats": 10,
+     "odds": 109.89,
+     "lagsta_odds": 94.07,
+     "overvarde": 0.285
+    }
+   ],
+   "forhand_tid": "18:15",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
