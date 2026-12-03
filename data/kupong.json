@@ -452,9 +452,10 @@
     }
    ],
    "forhand_tid": "19:59",
-   "svar": null,
+   "svar": "ok",
    "beslut": null,
-   "slut": []
+   "slut": [],
+   "svar_tid": "19:59"
   }
  },
  "budgetnotis": []
