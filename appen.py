@@ -183,6 +183,39 @@ text-decoration:none;background:var(--chip);color:var(--ink);cursor:pointer}
 .ova{display:inline-block;background:var(--gold);color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:3px 10px;margin-bottom:8px}
 .matare{height:14px;background:var(--track);border-radius:7px;overflow:hidden;margin:8px 0 4px}
 .matare i{display:block;height:100%;background:var(--acc);border-radius:7px}
+/* Vinst/förlust per spel */
+.summa-dag{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 4px}
+.summa-dag div{background:var(--paper);border-radius:12px;padding:10px 12px;text-align:center}
+.summa-dag b{display:block;font:800 22px/1.1 "Bricolage Grotesque",sans-serif;font-variant-numeric:tabular-nums}
+.summa-dag span{font-size:13px;color:var(--soft)}
+.netto-dag{border-radius:14px;padding:14px 16px;margin:8px 0 4px;font-size:17px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.netto-dag b{font:800 26px/1 "Bricolage Grotesque",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.netto-dag.vann{background:color-mix(in srgb,var(--up) 14%,var(--paper))}
+.netto-dag.forlust{background:color-mix(in srgb,var(--down) 12%,var(--paper))}
+.list li.spel{border-left:6px solid var(--line);padding:10px 10px 10px 12px;border-radius:4px}
+.list li.spel>span:first-child{min-width:0}
+.list li.spel.vann{border-left-color:var(--up);background:color-mix(in srgb,var(--up) 8%,transparent)}
+.list li.spel.forlust{border-left-color:var(--down)}
+.list li.spel.vantar{border-left-color:var(--gold)}
+.res-stor{font:800 20px/1.1 "Bricolage Grotesque",sans-serif;font-variant-numeric:tabular-nums}
+.res-etikett{display:block;font-size:12px;font-weight:800;letter-spacing:.04em}
+.bet.vann{border-left-color:var(--up)}.bet.forlust{border-left-color:var(--down)}
+.bet .res{display:block;font-weight:800;margin-top:4px}
+/* Övningsläge på/av */
+.vaxel{display:flex;justify-content:space-between;align-items:center;gap:14px;background:var(--paper);border-radius:14px;padding:14px 16px;margin:10px 0}
+.vaxel b{font-size:17px}.vaxel small{display:block;color:var(--soft);font-size:14px}
+.brytare{flex:none;width:64px;height:36px;border-radius:18px;border:0;background:var(--track);position:relative;cursor:pointer;padding:0}
+.brytare::after{content:"";position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:#fff;
+box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .15s}
+.brytare[aria-checked=true]{background:var(--gold)}.brytare[aria-checked=true]::after{left:32px}
+.brytare.gron[aria-checked=true]{background:var(--acc)}
+.lagebanner{border-radius:12px;padding:12px 14px;margin-top:10px;font-weight:700}
+.lagebanner.ova{background:color-mix(in srgb,var(--gold) 18%,var(--paper))}
+.lagebanner.skarp{background:color-mix(in srgb,var(--down) 14%,var(--paper))}
+.lagebanner.av{background:var(--chip)}
+.bekrafta{background:color-mix(in srgb,var(--down) 12%,var(--paper));border-radius:12px;padding:12px 14px;margin-top:10px}
+.bekrafta button{border:0;border-radius:999px;padding:9px 16px;font:700 15px "Figtree",sans-serif;margin:8px 8px 0 0;cursor:pointer}
+.bekrafta .ja{background:var(--down);color:#fff}.bekrafta .nej{background:var(--chip);color:var(--ink)}
 """
 
 
@@ -225,6 +258,44 @@ def _pengar_html(r, rubrik="Sedan start"):
                     if len(r) and vunna / len(r) < 0.2 else "")
                  + '</div>')
     return html
+
+
+def _resultat(insats, status, utbetalning, kronor=None):
+    """Tydligt resultat för ett spel: (klass, etikett, belopp-html, detalj).
+    kronor = räkna om till en annan insats (t.ex. kupongens) med samma utdelning per krona."""
+    kronor = insats if kronor is None else kronor
+    if status == "vunnen":
+        fick = utbetalning / insats * kronor if insats else 0.0
+        return "vann", "VANN", krt(fick - kronor), f"satsade {kr(kronor)} · fick {kr(fick)}"
+    if status == "förlorad":
+        return "forlust", "FÖRLUST", krt(-kronor), f"satsade {kr(kronor)} · fick 0 kr"
+    return "vantar", "VÄNTAR", "", f"satsat {kr(kronor)} · resultat efter loppet"
+
+
+def _summa_html(avg, oppna, rubrik):
+    """Översikt: vunna / förlorade / väntar + netto i stor text."""
+    vunna = int((avg.status == "vunnen").sum()) if len(avg) else 0
+    netto = float(avg.utbetalning.sum() - avg.insats.sum()) if len(avg) else 0.0
+    html = ('<div class="summa-dag">'
+            f'<div><b class="up">{vunna}</b><span>vann</span></div>'
+            f'<div><b class="down">{len(avg) - vunna}</b><span>förlorade</span></div>'
+            f'<div><b>{oppna}</b><span>väntar</span></div></div>')
+    if len(avg):
+        html += (f'<div class="netto-dag {"vann" if netto >= 0 else "forlust"}"><span>{rubrik}: '
+                 f'{"vinst" if netto >= 0 else "förlust"}</span><b class="{"up" if netto >= 0 else "down"}">{krt(netto)}</b></div>')
+    return html
+
+
+def _spel_rad(r, med_datum=False):
+    klass, etikett, belopp, detalj = _resultat(float(r.insats), r.status, float(r.utbetalning or 0))
+    hast = r.kommentar if isinstance(r.kommentar, str) and "värdeindex" not in r.kommentar else ""
+    tid = str(r.skapad)[5:10].replace("-", "/") + " " if med_datum else ""
+    farg = {"vann": "up", "forlust": "down"}.get(klass, "")
+    return (f'<li class="spel {klass}"><span>{kr(r.insats)} på {_klartext(r.typ, r.val, hast)}<br><span class="note">'
+            f'{escape(TYPNAMN.get(str(r.typ), str(r.typ)))} · {escape(_plats_text(r))} · {tid}{str(r.skapad)[11:16]}<br>'
+            f'{detalj}</span></span>'
+            f'<span class="r"><span class="res-etikett {farg}">{etikett}</span>'
+            f'<span class="res-stor {farg}">{belopp or "⏳"}</span></span></li>')
 
 
 def _kurva(df):
@@ -527,6 +598,80 @@ def skal(titel, aktiv, uppdaterad, innehall, uppdatera=True):
 
 
 # ---------------- Sida: Kupong (hjälper dig lägga spelen själv) ----------------
+LAGE_TEXT = {
+    "ova": ("ova", "🎓 Övningsläge PÅ – notiserna märks ÖVNING. Lägg inga riktiga spel."),
+    "skarp": ("skarp", "💰 Övningsläge AV – notiserna är skarpa. Spela bara för pengar du har råd att förlora."),
+    "av": ("av", "⏸ Kupongen är avstängd – inga förslag eller SPELA NU skickas."),
+}
+
+
+def _lage_html(lage, redo):
+    klass, text = LAGE_TEXT.get(lage, LAGE_TEXT["ova"])
+    return (f'<section id="lage" data-lage="{lage}" data-redo="{1 if redo else 0}"><h2>Övningsläge</h2>'
+            '<div class="vaxel"><span><b>Övningsläge</b><small>På = öva utan riktiga pengar</small></span>'
+            f'<button class="brytare" id="b-ova" role="switch" aria-checked="{"true" if lage != "skarp" else "false"}" '
+            'aria-label="Övningsläge"></button></div>'
+            '<div class="vaxel"><span><b>Kupong-notiser</b><small>Av = boten skickar inga förslag alls</small></span>'
+            f'<button class="brytare gron" id="b-notis" role="switch" aria-checked="{"false" if lage == "av" else "true"}" '
+            'aria-label="Kupong-notiser"></button></div>'
+            f'<p class="lagebanner {klass}" id="lage-text">{text}</p>'
+            '<div id="lage-bekrafta" hidden></div><p class="note" id="lage-kvitto"></p>'
+            + vad("Hur fungerar knapparna?", "Appen skickar ditt val till boten via samma notis-kanal som Godkänn och Lagt. "
+                  "Boten byter läge inom en minut när den vaktar, annars när nästa vaktpass startar, och skickar en notis "
+                  "när bytet är klart. Första gången behöver du ha öppnat en kupong från en notis (Visa kupong), "
+                  "så att appen vet vart den ska skicka.")
+            + '</section>')
+
+
+LAGE_JS = r"""
+(function(){
+  var sek = document.getElementById('lage'); if(!sek) return;
+  var riktig = sek.getAttribute('data-lage'), redo = sek.getAttribute('data-redo') === '1';
+  var bOva = document.getElementById('b-ova'), bNotis = document.getElementById('b-notis');
+  var txt = document.getElementById('lage-text'), kv = document.getElementById('lage-kvitto'),
+      bek = document.getElementById('lage-bekrafta');
+  var TEXT = {ova: ['ova', '🎓 Övningsläge PÅ – notiserna märks ÖVNING. Lägg inga riktiga spel.'],
+              skarp: ['skarp', '💰 Övningsläge AV – notiserna är skarpa. Spela bara för pengar du har råd att förlora.'],
+              av: ['av', '⏸ Kupongen är avstängd – inga förslag eller SPELA NU skickas.']};
+  function ls(k, v){ try { if (v === undefined) return localStorage.getItem(k);
+    if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch(e) { return null; } }
+  function visa(l, vantar){
+    bOva.setAttribute('aria-checked', l !== 'skarp' ? 'true' : 'false');
+    bNotis.setAttribute('aria-checked', l !== 'av' ? 'true' : 'false');
+    txt.className = 'lagebanner ' + TEXT[l][0]; txt.textContent = TEXT[l][1];
+    kv.textContent = vantar ? '⏳ Skickat kl ' + vantar + '. Boten byter läge inom en minut när den vaktar (annars vid nästa vaktpass) och skickar en notis.' : '';
+  }
+  var v = null; try { v = JSON.parse(ls('atg_lage_vantar') || 'null'); } catch(e) {}
+  if (v && (v.lage === riktig || Date.now() - v.t > 12 * 3600 * 1000)) { ls('atg_lage_vantar', null); v = null; }
+  visa(v ? v.lage : riktig, v ? v.kl : '');
+  function skicka(l){
+    bek.hidden = true;
+    var amne = ls('atg_svar');
+    if (!amne) { kv.textContent = 'Appen är inte ihopkopplad med boten än. Tryck "Visa kupong" i en kupong-notis en gång, sedan fungerar knapparna.'; return; }
+    kv.textContent = 'Skickar …';
+    fetch('https://ntfy.sh/' + encodeURIComponent(amne), {method: 'POST', body: 'lage ' + l}).then(function(){
+      var kl = new Date().toTimeString().slice(0, 5);
+      ls('atg_lage_vantar', JSON.stringify({lage: l, t: Date.now(), kl: kl}));
+      visa(l, kl);
+    }, function(){ kv.textContent = 'Kunde inte skicka – kolla nätet och försök igen.'; });
+  }
+  function nu(){ return bNotis.getAttribute('aria-checked') !== 'true' ? 'av' : (bOva.getAttribute('aria-checked') === 'true' ? 'ova' : 'skarp'); }
+  bOva.onclick = function(){
+    if (nu() === 'av') { kv.textContent = 'Kupong-notiserna är avstängda. Slå på dem först.'; return; }
+    if (bOva.getAttribute('aria-checked') !== 'true') { skicka('ova'); return; }
+    bek.hidden = false;
+    bek.innerHTML = '<div class="bekrafta"><b>Stänga av övningsläget?</b><p class="note" style="margin:6px 0 0">' +
+      (redo ? 'Mätaren är grön, men spela ändå bara för pengar du har råd att förlora.'
+            : '🔴 Mätaren är inte grön än – kupongspelen har inte gått plus över tillräckligt många spel. Boten rekommenderar att du fortsätter öva.') +
+      '</p><button class="ja" id="lj">Ja, stäng av övningsläget</button><button class="nej" id="ln">Avbryt</button></div>';
+    document.getElementById('lj').onclick = function(){ skicka('skarp'); };
+    document.getElementById('ln').onclick = function(){ bek.hidden = true; };
+  };
+  bNotis.onclick = function(){
+    skicka(bNotis.getAttribute('aria-checked') === 'true' ? 'av' : 'ova');
+  };
+})();
+"""
 KUPONG_JS = r"""
 (function(){
   var h = location.hash.slice(1); if(!h) return;
@@ -586,13 +731,10 @@ KUPONG_JS = r"""
 
 def sida_kupong(df, kup, nu, uppdaterad):
     import kupong as _k
-    lage = config.KUPONG_LAGE
-    html = '<div id="live" hidden></div><section><h2>Snabbkupongen</h2>'
-    if lage == "av":
-        html += '<p class="warn">Kupongen är avstängd (<code>KUPONG_LAGE = "av"</code> i config.py).</p>'
-    elif lage != "skarp":
-        html += ('<p class="warn"><b>Övningsläge.</b> Notiserna märks ÖVNING. Lägg inga riktiga spel än – öva på flödet '
-                 'och ta tid. Byt till <code>KUPONG_LAGE = "skarp"</code> i config.py när mätaren nedan är grön.</p>')
+    lage = (kup or {}).get("lage")
+    _k._LAGE = lage if lage in _k.LAGEN else None
+    lage = _k.aktuellt_lage()
+    html = '<div id="live" hidden></div>@@LAGE@@<section><h2>Snabbkupongen</h2>'
     html += (f'<ol class="steg"><li><b>~{config.FORSLAG_FORE_MIN} min före start:</b> förslag i mobilen. Tryck '
              '<b>Godkänn</b> eller <b>Nej</b> direkt i notisen.</li>'
              f'<li><b>{config.SPELA_FORE_MIN} min före start:</b> <b>SPELA NU</b> (larmar) eller <b>STRYK</b>. Hela '
@@ -627,6 +769,7 @@ def sida_kupong(df, kup, nu, uppdaterad):
         html += '<p class="plain">🔴 <b>Inte än.</b> Kupongspelen går minus (eller bara plus tack vare en enda stor träff). Fortsätt öva.</p>'
     else:
         html += f'<p class="plain">🟡 <b>Inte än.</b> {mal - n} spel kvar innan resultatet säger något.</p>'
+    html = html.replace("@@LAGE@@", _lage_html(lage, redo))
     html += vad("Varför 300 spel och \"utan största vinsten\"?", "Med få spel kan vinst eller förlust bero på ren tur. "
                 "Och om en enda stor träff står för hela vinsten är det också tur. Grönt kräver båda: många spel och plus "
                 "även när den största vinsten räknas bort.")
@@ -648,6 +791,44 @@ def sida_kupong(df, kup, nu, uppdaterad):
     html += '<section><h2>Dagens kuponger</h2>'
     if not dagens:
         html += '<p class="empty">Inga förslag än idag. De kommer när boten hittar starka spel.</p>'
+    # Resultatet för varje kupongrad (samma spel finns som pappersspel)
+    facit = {}
+    if not df.empty:
+        for _, r in df.iterrows():
+            facit[(str(r.lopp_id), str(r.typ).replace("-pool", ""), str(r.val))] = (float(r.insats), r.status, float(r.utbetalning or 0))
+    dag_spela, dag_lagt = [], []
+    rad_html = {}
+    for lid, p in dagens:
+        rr = p.get("slut") or p.get("forhand") or []
+        delar = []
+        for r in rr:
+            f = facit.get((lid, r["form"], str(r["val"])))
+            if not f:
+                delar.append(f'<div class="bet">{escape(_k.rad_text(r))}</div>')
+                continue
+            klass, etikett, belopp, _d = _resultat(f[0], f[1], f[2], kronor=r["insats"])
+            if p.get("beslut") == "spela" and f[1] in ("vunnen", "förlorad"):
+                v = (f[2] / f[0] * r["insats"] if f[0] else 0) - r["insats"]
+                dag_spela.append(v)
+                if p.get("svar") == "lagt":
+                    dag_lagt.append(v)
+            if klass == "vantar":
+                res = '⏳ Väntar på resultat'
+            else:
+                om = "" if p.get("beslut") == "spela" else "Hade gett: "
+                res = (f'{"✅" if klass == "vann" else "❌"} {om}{etikett} {belopp}'
+                       + (" (du lade spelet)" if p.get("svar") == "lagt" and p.get("beslut") == "spela" else ""))
+            delar.append(f'<div class="bet {klass}">{escape(_k.rad_text(r))}'
+                         f'<span class="res {"up" if klass == "vann" else "down" if klass == "forlust" else ""}">{res}</span></div>')
+        rad_html[lid] = "".join(delar)
+    if dag_spela:
+        n_spela = sum(dag_spela)
+        html += (f'<div class="netto-dag {"vann" if n_spela >= 0 else "forlust"}"><span>Om du spelat alla SPELA idag '
+                 f'({len(dag_spela)} spel)</span><b class="{"up" if n_spela >= 0 else "down"}">{krt(n_spela)}</b></div>')
+    if dag_lagt:
+        n_lagt = sum(dag_lagt)
+        html += (f'<div class="netto-dag {"vann" if n_lagt >= 0 else "forlust"}"><span>Spelen du lade idag '
+                 f'({len(dag_lagt)} st)</span><b class="{"up" if n_lagt >= 0 else "down"}">{krt(n_lagt)}</b></div>')
     beslut_text = {"spela": ("SPELA", "vunnen"), "stryk": ("STRUKET", "förlorad"), "nej": ("NEJ", ""),
                    "budget": ("BUDGET NÅDD", "förlorad"), None: ("väntar", "öppen")}
     svar_text = {"ok": "du godkände", "nej": "du sa nej", "lagt": "du lade spelet ✓", None: "inget svar"}
@@ -657,14 +838,13 @@ def sida_kupong(df, kup, nu, uppdaterad):
         html += (f'<div class="card"><div class="card-head"><h3>{escape(p["bana"])} lopp {p["nr"]}</h3>'
                  f'<span class="time">{p["start"][11:16]}</span></div>'
                  f'<p class="note"><span class="chip {bk}">{bt}</span> · {svar_text.get(p.get("svar"), "")}</p>')
-        for r in rr:
-            html += f'<div class="bet">{escape(_k.rad_text(r))}</div>'
+        html += rad_html.get(lid, "")
         if rr and p.get("beslut") != "stryk":
             steg = "slut" if p.get("slut") else "forhand"
             html += f'<a class="knapp" href="{escape(_k.kupong_lank(lid, p, steg, med_svar=False))}">Visa kupongen</a>'
         html += '</div>'
     html += '</section>'
-    return skal("Kupong", "kupong.html", uppdaterad, html + f"<script>{KUPONG_JS}</script>")
+    return skal("Kupong", "kupong.html", uppdaterad, html + f"<script>{KUPONG_JS}</script><script>{LAGE_JS}</script>")
 
 
 # ---------------- Sida: Lopp (dagens program) ----------------
@@ -1251,18 +1431,19 @@ def sida_oversikt(df, bank, status, program, nu, uppdaterad):
     sys_html = "".join(_system_kort(a) for a in system[:2])
 
     # Dagens spel
-    dagens = ""
     if len(idag_df):
-        for _, r in idag_df.sort_values("skapad", ascending=False).iterrows():
-            hast = r.kommentar if isinstance(r.kommentar, str) and "värdeindex" not in r.kommentar else ""
-            res = (f'<b class="up">{krt(r.utbetalning - r.insats)}</b><br><span class="note">fick {kr(r.utbetalning)}</span>'
-                   if r.status == "vunnen" else
-                   (f'<b class="down">{krt(-r.insats)}</b>' if r.status == "förlorad"
-                    else '<span class="note">väntar</span>'))
-            dagens += (f'<li><span>{kr(r.insats)} på {_klartext(r.typ, r.val, hast)}<br><span class="note">'
-                       f'{escape(TYPNAMN.get(str(r.typ), str(r.typ)))} · {escape(_plats_text(r))} · {str(r.skapad)[11:16]}</span></span>'
-                       f'<span class="r"><span class="chip {r.status}">{r.status}</span><br>{res}</span></li>')
-    dagens = f'<ul class="list">{dagens}</ul>' if dagens else '<p class="empty">Inga spel ännu idag.</p>'
+        # Vinsterna först, sedan väntande och sist förlusterna – så syns det som gick bra direkt
+        ordn = {"vunnen": 0, "öppen": 1, "förlorad": 2}
+        idag_s = idag_df.assign(_o=idag_df.status.map(ordn).fillna(1)).sort_values(["_o", "skapad"], ascending=[True, False])
+        dagens = (_summa_html(idag_r, int((idag_df.status == "öppen").sum()), "Idag")
+                  + '<ul class="list">' + "".join(_spel_rad(r) for _, r in idag_s.iterrows()) + '</ul>')
+    else:
+        senaste = rattade.sort_values("skapad", ascending=False).head(15) if len(rattade) else rattade
+        dagens = '<p class="empty">Inga spel ännu idag.</p>'
+        if len(senaste):
+            dagens += ('<p class="kicker" style="margin-top:14px">Senast avgjorda spel</p>'
+                       + _summa_html(senaste, 0, f"Senaste {len(senaste)} spelen")
+                       + '<ul class="list">' + "".join(_spel_rad(r, med_datum=True) for _, r in senaste.iterrows()) + '</ul>')
 
     # Hur gick botens favoriter idag?
     favtext = ""
@@ -1295,7 +1476,7 @@ def sida_oversikt(df, bank, status, program, nu, uppdaterad):
 <p class="note">Botens nästa beslut. Den spelar bara när ATG:s odds är minst {config.MIN_OVERVARDE*100:.0f} % bättre än chansen motiverar.</p>
 <div class="cards">{lopp_html}{sys_html}</div>
 <a class="knapp" href="lopp.html">Alla lopp idag med startlistor →</a></section>
-<section><h2>Dagens spel</h2><p class="note">Grön siffra = vinst efter att insatsen dragits av. Röd = insatsen som förlorades.</p>{dagens}</section>
+<section><h2>Dagens spel – vinst och förlust</h2><p class="note">Varje spel visar vad boten vann eller förlorade. VANN = vinsten efter att insatsen dragits av. FÖRLUST = insatsen som gick förlorad.</p>{dagens}</section>
 <section><p class="note">Allt är låtsaspengar. Först efter ca 200 avgjorda spel går det att säga om boten är bra.</p></section>""".replace(",", ",")
     return skal("ATG-boten", "index.html", uppdaterad, html)
 

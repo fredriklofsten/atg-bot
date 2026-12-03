@@ -23,6 +23,13 @@ import config
 import motor
 
 FIL = "kupong.json"
+LAGEN = ("ova", "skarp", "av")
+_LAGE = None   # läget du valt i appen (sparas i kupong.json). None = config.KUPONG_LAGE
+
+
+def aktuellt_lage():
+    """Övning / skarp / av. Det du valt i appen gäller före config.py."""
+    return _LAGE if _LAGE in LAGEN else config.KUPONG_LAGE
 
 
 def _svar_amne():
@@ -79,7 +86,7 @@ def kupong_lank(lid, post, steg, med_svar=True):
     med_svar=False i den publika appen: ditt hemliga ntfy-ämne får aldrig hamna på webbsidan."""
     data = {"id": lid, "steg": steg, "bana": post["bana"], "nr": post["nr"], "start": post["start"],
             "rader": post.get("slut") if steg != "forhand" else post.get("forhand"),
-            "svar": _svar_amne() if med_svar else None, "ova": config.KUPONG_LAGE != "skarp", "atg": atg_lank(post)}
+            "svar": _svar_amne() if med_svar else None, "ova": aktuellt_lage() != "skarp", "atg": atg_lank(post)}
     return f"{config.APP_URL}/kupong.html#" + quote(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
 
 
@@ -92,6 +99,12 @@ class Kupong:
             self.d = {}
         self.d.setdefault("lopp", {})
         self.d.setdefault("budgetnotis", [])
+        global _LAGE
+        _LAGE = self.d.get("lage")
+
+    @property
+    def lage(self):
+        return aktuellt_lage()
 
     @property
     def lopp(self):
@@ -113,9 +126,11 @@ class Kupong:
 
     # ---------- svaren från notiserna ----------
     def las_svar(self):
-        """Hämtar dina knapptryck (ok / nej / lagt) från ntfy. Returnerar antal nya svar."""
+        """Hämtar dina knapptryck (ok / nej / lagt) och lägesbyten (lage ova / skarp / av) från ntfy.
+        Returnerar antal nya svar."""
+        global _LAGE
         amne = _svar_amne()
-        if not amne or not any(p.get("svar") is None or p.get("beslut") == "spela" for p in self.lopp.values()):
+        if not amne:
             return 0
         try:
             r = requests.get(f"https://ntfy.sh/{amne}/json", params={"poll": "1", "since": "12h"}, timeout=10)
@@ -123,10 +138,20 @@ class Kupong:
         except (requests.RequestException, ValueError) as e:
             print(f"  (kunde inte läsa svaren: {e})")
             return 0
-        nya = 0
+        nya, nytt_lage = 0, None
         rang = {None: 0, "nej": 1, "ok": 1, "lagt": 2}
-        for m in rader_:
+        for m in sorted(rader_, key=lambda m: m.get("time", 0)):
             delar = str(m.get("message", "")).strip().split()
+            # Övningsläget på/av från appen: "lage ova", "lage skarp" eller "lage av"
+            if len(delar) == 2 and delar[0] == "lage" and delar[1] in LAGEN:
+                if m.get("time", 0) > self.d.get("lage_tid", 0):
+                    self.d["lage_tid"] = m.get("time", 0)
+                    if self.d.get("lage") != delar[1]:
+                        self.d["lage"] = _LAGE = delar[1]
+                        print(f"  Kupongläget bytt till '{delar[1]}' från appen.")
+                        nytt_lage = delar[1]
+                        nya += 1
+                continue
             if len(delar) != 2 or delar[0] not in ("ok", "nej", "lagt") or delar[1] not in self.lopp:
                 continue
             post = self.lopp[delar[1]]
@@ -134,6 +159,13 @@ class Kupong:
                 post["svar"] = delar[0]
                 post["svar_tid"] = datetime.fromtimestamp(m.get("time", 0)).strftime("%H:%M")
                 nya += 1
+        if nytt_lage:   # en bekräftelse i mobilen, för det senaste valet
+            motor.notis("Kupongläge: " + {"ova": "ÖVNING PÅ", "skarp": "ÖVNING AV – skarpt läge",
+                                          "av": "kupongen avstängd"}[nytt_lage],
+                        {"ova": "Notiserna märks ÖVNING. Lägg inga riktiga spel.",
+                         "skarp": "Notiserna är skarpa från och med nu. Spela bara för pengar du har råd att förlora.",
+                         "av": "Inga kupong-notiser skickas förrän du slår på dem igen i appen."}[nytt_lage],
+                        prio="default", taggar=("gear",))
         return nya
 
     # ---------- notiserna ----------
@@ -150,12 +182,12 @@ class Kupong:
         return kupong_lank(lid, post, steg)
 
     def _rubrik(self, text):
-        return ("ÖVNING – " if config.KUPONG_LAGE != "skarp" else "") + text
+        return ("ÖVNING – " if self.lage != "skarp" else "") + text
 
     def forhand(self, l, an):
         """Förhandsförslag ~15 min före start. Returnerar True om ett förslag skickades/sparades."""
         lid = l["lopp_id"]
-        if config.KUPONG_LAGE == "av" or lid in self.lopp:
+        if self.lage == "av" or lid in self.lopp:
             return False
         rr = rader(an)
         if not rr:
@@ -174,7 +206,7 @@ class Kupong:
     def slutbesked(self, l, an):
         """Körs när boten bestämmer sig (3 min före start): SPELA NU eller STRYK."""
         lid = l["lopp_id"]
-        if config.KUPONG_LAGE == "av":
+        if self.lage == "av":
             return None
         self.las_svar()
         post = self.lopp.get(lid)

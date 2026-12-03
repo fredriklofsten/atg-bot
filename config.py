@@ -28,7 +28,7 @@ NOTIS_OVERVARDE = 0.30          # skicka mobilnotis när ett spel har minst +30 
 AI_MODELL = "claude-haiku-5-5"  # billig och snabb modell för att läsa ATG:s kommentarer
 
 # ---- Snabbkupongen: hjälper DIG lägga botens spel själv (boten lägger aldrig riktiga spel) ----
-KUPONG_LAGE = "ova"             # "ova" = övning: notiserna märks ÖVNING, lägg inget riktigt spel.
+KUPONG_LAGE = "ova"             # Startläge – byts enklast med knappen i appen (fliken Kupong). "ova" = övning: notiserna märks ÖVNING, lägg inget riktigt spel.
                                 # "skarp" = när pappersspelet gått plus över flera hundra spel och du vill spela på riktigt.
                                 # "av" = inga kupong-notiser alls.
 APP_URL = "https://fredriklofsten.github.io/atg-bot"

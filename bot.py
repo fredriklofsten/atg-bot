@@ -376,7 +376,7 @@ def cmd_vakt(a):
             ror = motor.rorelse_fran_logg(logg.get(lid), lid)
             rorelse_alla.update(ror)
             # 3) snabbkupongen: förhandsförslag ~15 min före start (försök varannan minut tills potten räcker)
-            if (config.KUPONG_LAGE != "av" and lid not in kup.lopp and t0 - t_forhand.get(lid, 0) > 110
+            if (kup.lage != "av" and lid not in kup.lopp and t0 - t_forhand.get(lid, 0) > 110
                     and config.SPELA_FORE_MIN + 2 < m <= config.FORSLAG_FORE_MIN):
                 t_forhand[lid] = t0
                 try:
