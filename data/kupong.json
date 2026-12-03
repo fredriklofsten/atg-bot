@@ -221,10 +221,11 @@
     }
    ],
    "forhand_tid": "14:34",
-   "svar": null,
+   "svar": "ok",
    "beslut": "stryk",
    "slut": [],
-   "slut_tid": "14:44"
+   "slut_tid": "14:44",
+   "svar_tid": "14:45"
   }
  },
  "budgetnotis": []
