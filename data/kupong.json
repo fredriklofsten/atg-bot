@@ -164,6 +164,26 @@
    "beslut": "stryk",
    "slut": [],
    "slut_tid": "13:24"
+  },
+  "2026-12-03_16_5": {
+   "bana": "Gävle",
+   "nr": 5,
+   "start": "2026-12-03T13:47:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "1-4-5",
+     "hast": "",
+     "insats": 10,
+     "odds": 84.54,
+     "lagsta_odds": 57.94,
+     "overvarde": 0.605
+    }
+   ],
+   "forhand_tid": "13:33",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
