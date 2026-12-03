@@ -204,6 +204,26 @@
     }
    ],
    "slut_tid": "13:45"
+  },
+  "2026-12-03_16_8": {
+   "bana": "Gävle",
+   "nr": 8,
+   "start": "2026-12-03T14:46:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "7-9-10",
+     "hast": "",
+     "insats": 10,
+     "odds": 90.45,
+     "lagsta_odds": 78.06,
+     "overvarde": 0.275
+    }
+   ],
+   "forhand_tid": "14:34",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
