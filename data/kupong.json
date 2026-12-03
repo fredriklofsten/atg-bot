@@ -372,6 +372,26 @@
    "beslut": "stryk",
    "slut": [],
    "slut_tid": "19:12"
+  },
+  "2026-12-03_32_4": {
+   "bana": "Örebro",
+   "nr": 4,
+   "start": "2026-12-03T19:30:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "7-5-1",
+     "hast": "",
+     "insats": 10,
+     "odds": 141.63,
+     "lagsta_odds": 127.47,
+     "overvarde": 0.222
+    }
+   ],
+   "forhand_tid": "19:15",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
