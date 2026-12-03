@@ -1,5 +1,5 @@
 {
- "spel": 1932,
+ "spel": 1933,
  "lardomar": [
   {
    "kalla": "arena:egen",
@@ -147,7 +147,7 @@
    "Långt efter": 26,
    "Galopp eller diskad": 24,
    "En skräll vann": 20,
-   "En avdelning fel": 10,
+   "En avdelning fel": 11,
    "Flera avdelningar fel": 7,
    "Struken": 1
   }
@@ -267,9 +267,9 @@
   },
   {
    "grupp": "30–100 %",
-   "spel": 24,
-   "trodde": 0.5081,
-   "blev": 0.625
+   "spel": 25,
+   "trodde": 0.5077,
+   "blev": 0.6
   }
  ],
  "senaste_forluster": [
@@ -292,6 +292,16 @@
    "placering": null,
    "vinnare": 8,
    "orsak": "Mitt i fältet"
+  },
+  {
+   "skapad": "2026-12-03T20:11",
+   "typ": "V4",
+   "val": "6/12,8,1,4/11,10,13,5,7,14/9,3,4,12,1,2,8,7",
+   "odds": null,
+   "chans": 0.49887,
+   "placering": null,
+   "vinnare": null,
+   "orsak": "En avdelning fel"
   },
   {
    "skapad": "2026-12-03T19:02",
@@ -381,16 +391,6 @@
    "chans": 0.0134,
    "placering": null,
    "vinnare": 8,
-   "orsak": "Mitt i fältet"
-  },
-  {
-   "skapad": "2026-12-03T12:18",
-   "typ": "Trio",
-   "val": "6-1-5",
-   "odds": 93.54,
-   "chans": 0.01567,
-   "placering": null,
-   "vinnare": 6,
    "orsak": "Mitt i fältet"
   }
  ]
