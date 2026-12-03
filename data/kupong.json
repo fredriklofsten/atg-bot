@@ -275,6 +275,37 @@
    ],
    "forhand_tid": "18:15",
    "svar": null,
+   "beslut": "spela",
+   "slut": [
+    {
+     "form": "Trio",
+     "val": "7-5-1",
+     "hast": "",
+     "insats": 10,
+     "odds": 105.22,
+     "lagsta_odds": 90.02,
+     "overvarde": 0.286
+    }
+   ],
+   "slut_tid": "18:27"
+  },
+  "2026-12-03_32_2": {
+   "bana": "Örebro",
+   "nr": 2,
+   "start": "2026-12-03T18:42:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "4-8-3",
+     "hast": "",
+     "insats": 10,
+     "odds": 74.31,
+     "lagsta_odds": 63.39,
+     "overvarde": 0.29
+    }
+   ],
+   "forhand_tid": "18:27",
+   "svar": null,
    "beslut": null,
    "slut": []
   }
