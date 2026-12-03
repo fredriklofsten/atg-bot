@@ -414,6 +414,26 @@
    "beslut": "stryk",
    "slut": [],
    "slut_tid": "19:35"
+  },
+  "2026-12-03_18_5": {
+   "bana": "Halmstad",
+   "nr": 5,
+   "start": "2026-12-03T20:00:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "8-11-9",
+     "hast": "",
+     "insats": 10,
+     "odds": 88.83,
+     "lagsta_odds": 72.08,
+     "overvarde": 0.356
+    }
+   ],
+   "forhand_tid": "19:53",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
