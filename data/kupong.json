@@ -452,7 +452,7 @@
     }
    ],
    "forhand_tid": "19:59",
-   "svar": "ok",
+   "svar": "lagt",
    "beslut": "spela",
    "slut": [
     {
@@ -465,8 +465,28 @@
      "overvarde": 0.437
     }
    ],
-   "svar_tid": "19:59",
+   "svar_tid": "20:12",
    "slut_tid": "20:11"
+  },
+  "2026-12-03_18_6": {
+   "bana": "Halmstad",
+   "nr": 6,
+   "start": "2026-12-03T20:22:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "2-7-4",
+     "hast": "",
+     "insats": 10,
+     "odds": 151.56,
+     "lagsta_odds": 117.13,
+     "overvarde": 0.423
+    }
+   ],
+   "forhand_tid": "20:13",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
