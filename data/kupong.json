@@ -390,8 +390,9 @@
    ],
    "forhand_tid": "19:15",
    "svar": null,
-   "beslut": null,
-   "slut": []
+   "beslut": "stryk",
+   "slut": [],
+   "slut_tid": "19:27"
   },
   "2026-12-03_18_4": {
    "bana": "Halmstad",
