@@ -308,6 +308,26 @@
    "svar": null,
    "beslut": null,
    "slut": []
+  },
+  "2026-12-03_18_2": {
+   "bana": "Halmstad",
+   "nr": 2,
+   "start": "2026-12-03T18:53:00",
+   "forhand": [
+    {
+     "form": "Plats",
+     "val": "11",
+     "hast": "Come Along",
+     "insats": 50,
+     "odds": 40.24,
+     "lagsta_odds": 27.21,
+     "overvarde": 0.627
+    }
+   ],
+   "forhand_tid": "18:38",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
