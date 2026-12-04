@@ -583,6 +583,16 @@ def cmd_utforska(a):
                   f"  plac {(s.get('result') or {}).get('place')}{'  STRUKEN' if s.get('scratched') else ''}")
 
 
+def cmd_register(a):
+    import hastregister
+    from atg_api import ATGKlient
+    r = hastregister.uppdatera(DATA, klient=ATGKlient(DATA) if a.hamta else None, hamta=a.hamta)
+    print(f"Hästregistret: {r['hastar']} hästar, {r['andrade']} uppdaterade, {r['hamtade']} resultatlistor hämtade, "
+          f"{r['startar_snart']} startar snart.")
+    import appen
+    appen.bygg(DATA)
+
+
 def main():
     p = argparse.ArgumentParser(description="ATG-bot (pappersspel)")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -606,6 +616,7 @@ def main():
     s = sub.add_parser("arena-trana"); s.set_defaults(f=cmd_arena_trana)
     s = sub.add_parser("forska"); s.add_argument("steg", choices=["planera", "kor"]); s.set_defaults(f=cmd_forska)
     s = sub.add_parser("kupong-ova"); s.set_defaults(f=cmd_kupong_ova)
+    s = sub.add_parser("register"); s.add_argument("--hamta", type=int, default=0); s.set_defaults(f=cmd_register)
     s = sub.add_parser("vakt"); s.add_argument("--timmar", type=float, default=4.5); s.set_defaults(f=cmd_vakt)
     a = p.parse_args()
     a.f(a)

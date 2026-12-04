@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hästar · ATG-boten</title>
+
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="ikon.png"><link rel="icon" href="ikon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#16261d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f4ef;--paper:#fff;--ink:#16261d;--soft:#4f6157;--line:#d8e0d6;--up:#2b8a3e;--down:#c92a2a;
+--acc:#1f7a4d;--gold:#d08c00;--track:#e4ebe2;--chip:#eef3ec}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1712;--paper:#16231b;--ink:#e6efe8;--soft:#a6b8ac;--line:#28392e;
+--up:#51cf66;--down:#ff8787;--acc:#4cc38a;--gold:#f2b84b;--track:#223228;--chip:#1d2c23}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Figtree",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.top{background:var(--ink);color:var(--bg);padding:14px 20px}
+@media (prefers-color-scheme:dark){.top{background:#07100b;color:var(--ink)}}
+.top-in{max-width:680px;margin:auto;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.brand{font:800 20px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.01em}
+.top small{opacity:.75;font-size:14px}
+main{max-width:680px;margin:auto;padding:8px 20px 60px}
+section{padding:28px 0;border-bottom:1px solid var(--line)}
+section:last-child{border-bottom:0}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.1;margin:0 0 10px}
+h1{font-size:clamp(40px,11vw,58px);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+h2{font-size:24px;font-weight:800}
+h3{font-size:17px;font-weight:700;margin:0}
+p{margin:0 0 12px;max-width:62ch}
+.kicker{color:var(--soft);font-size:15px;margin-bottom:6px}
+.lede{font-size:18px;color:var(--soft)}
+.note{font-size:15px;color:var(--soft)}
+.up{color:var(--up)}.down{color:var(--down)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 6px}
+.stat{background:var(--paper);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font:800 22px/1.1 "Bricolage Grotesque",sans-serif;font-variant-numeric:tabular-nums}
+.stat span{font-size:14px;color:var(--soft)}
+.chart{background:var(--paper);border-radius:14px;padding:14px 10px 6px;margin-top:14px}
+.chart svg{display:block;width:100%;height:auto}
+.cards{display:grid;gap:14px;margin-top:16px}
+.card{background:var(--paper);border-radius:14px;padding:14px 16px}
+.card-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
+.time{font:800 20px/1 "Bricolage Grotesque",sans-serif;color:var(--acc);font-variant-numeric:tabular-nums}
+.horse{display:grid;grid-template-columns:28px 1fr 56px;gap:8px;align-items:center;margin:7px 0;font-size:15px}
+.nr{font:800 15px/1 "Bricolage Grotesque",sans-serif;background:var(--chip);border-radius:7px;text-align:center;padding:5px 0}
+.bar{height:8px;background:var(--track);border-radius:4px;position:relative;margin-top:4px}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--acc)}
+.bar u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--gold);text-decoration:none}
+.pct{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.bet{border-left:5px solid var(--gold);background:var(--chip);border-radius:10px;padding:9px 12px;margin-top:10px;font-size:15px}
+.bet b{font-weight:700}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--chip);color:var(--soft)}
+.chip.vunnen{background:color-mix(in srgb,var(--up) 18%,transparent);color:var(--up)}
+.chip.förlorad{background:color-mix(in srgb,var(--down) 15%,transparent);color:var(--down)}
+.chip.öppen{background:color-mix(in srgb,var(--gold) 20%,transparent);color:var(--gold)}
+.list{list-style:none;padding:0;margin:14px 0 0}
+.list li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.list li:last-child{border-bottom:0}
+.list .r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sys{font:700 16px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--chip);border-radius:10px;padding:10px 12px;margin:8px 0;word-break:break-word}
+.legend{font-size:13px;color:var(--soft);display:flex;gap:14px;margin-top:6px}
+.legend i{display:inline-block;width:12px;height:8px;border-radius:3px;background:var(--acc);margin-right:5px}
+.legend u{display:inline-block;width:3px;height:12px;background:var(--gold);margin-right:5px;vertical-align:-2px}
+table.nw td,table.nw th{white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--soft);font-size:13px}
+.warn{background:color-mix(in srgb,var(--down) 12%,var(--paper));border-radius:12px;padding:12px 14px;margin-top:14px}
+.empty{color:var(--soft);font-style:italic}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs div{max-width:680px;margin:auto;display:flex;gap:6px;overflow-x:auto;padding:10px 20px;scrollbar-width:none}
+nav.tabs a{flex:none;text-decoration:none;color:var(--ink);background:var(--paper);border-radius:999px;padding:7px 14px;
+font-size:15px;font-weight:600}
+nav.tabs a:active{background:var(--chip)}
+section{scroll-margin-top:60px}
+.nu{background:var(--paper);border-radius:14px;padding:14px 16px;margin:18px 0 4px;font-size:16px}
+.nu b{font-weight:700}
+.plain{font-size:16px;margin:0 0 4px}
+.plain b{font-weight:700}
+details{background:var(--paper);border-radius:12px;padding:12px 14px;margin:8px 0}
+details summary{cursor:pointer;font-weight:700;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"＋ ";color:var(--acc)}
+details[open] summary::before{content:"－ "}
+details p{margin:8px 0 0;color:var(--soft);font-size:15px}
+body{padding-bottom:84px}
+:root{--s1:#1f7a4d;--s2:#c27c00;--s3:#2f6fd0;--s4:#a23bb8;--s5:#7a8580}
+@media (prefers-color-scheme:dark){:root{--s1:#2e9a66;--s2:#b9852a;--s3:#5b95e8;--s4:#c77ddc;--s5:#97a39c}}
+.bottom{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--paper);border-top:1px solid var(--line);
+padding-bottom:env(safe-area-inset-bottom)}
+.bottom div{max-width:680px;margin:auto;display:grid;grid-template-columns:repeat(8,1fr)}
+.bottom a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 0 10px;text-decoration:none;
+color:var(--soft);font-size:11px;font-weight:600;min-width:0;overflow:hidden}
+.bottom a span{font-size:21px;line-height:1}
+.bottom a.aktiv{color:var(--acc)}
+.knapp{display:inline-block;margin-top:12px;text-decoration:none;background:var(--acc);color:#fff;font-weight:700;
+border-radius:999px;padding:9px 16px;font-size:15px}
+.race{background:var(--paper);border-radius:14px;margin:10px 0;padding:0}
+.race>summary{padding:13px 16px;list-style:none;cursor:pointer}
+.race>summary::-webkit-details-marker{display:none}
+.race>summary::before,.race[open]>summary::before{content:none!important}
+.race[open]>summary{border-bottom:1px solid var(--line)}
+.rhead{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.rbody{padding:4px 16px 14px}
+.starter{border-bottom:1px solid var(--line);padding:11px 0}
+.starter:last-child{border-bottom:0}
+.srad{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:start}
+.sinfo{font-size:13.5px;color:var(--soft);line-height:1.45}
+.sinfo b{color:var(--ink);font-weight:600}
+.odds{text-align:right;font-variant-numeric:tabular-nums;font-size:14px;color:var(--soft);white-space:nowrap}
+.odds b{display:block;font:800 17px/1.2 "Bricolage Grotesque",sans-serif;color:var(--ink)}
+.skal{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px}
+.skal span{font-size:12.5px;padding:2px 8px;border-radius:999px;background:var(--chip)}
+.skal .plus{color:var(--up)}.skal .minus{color:var(--down)}
+.vinst{background:color-mix(in srgb,var(--up) 14%,var(--paper))}
+.dag{margin:22px 0 4px;font:800 18px/1.2 "Bricolage Grotesque",sans-serif}
+.figur{background:var(--paper);border-radius:14px;padding:14px 12px 10px;margin-top:14px}
+.figur h3{margin:0 4px 2px}
+.figur .note{margin:0 4px 6px}
+.figur svg{display:block;width:100%;height:auto;overflow:visible}
+.figur svg text{font:11px "Figtree",sans-serif;fill:var(--soft)}
+.figur svg .lbl{font-weight:700}
+.tag{font-size:12px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--chip);color:var(--soft);white-space:nowrap}
+.tag.up{color:var(--up)}.tag.down{color:var(--down)}
+.rb{display:grid;grid-template-columns:118px 1fr 64px;gap:8px;align-items:center;margin:9px 0;font-size:14.5px}
+.rb .zon{position:relative;height:18px;background:var(--track);border-radius:5px}
+.rb .zon:before{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:var(--soft);opacity:.6}
+.rb .zon i{position:absolute;top:2px;bottom:2px;border-radius:3px}
+.rb .zon i.plus{background:var(--up);left:50%}
+.rb .zon i.minus{background:var(--down);right:50%}
+.rb .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.rb.bas{opacity:.8}
+.pengar{background:var(--paper);border-radius:14px;padding:6px 16px;margin:14px 0 4px}
+.pengar .rad{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
+.pengar .rad:last-child{border-bottom:0}
+.pengar .rad b{font:800 19px/1.2 "Bricolage Grotesque",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pengar .rad.summa{border-top:2px solid var(--ink);border-bottom:0}
+.pengar small{display:block;color:var(--soft);font-size:13.5px}
+.klartext{background:color-mix(in srgb,var(--acc) 10%,var(--paper));border-radius:12px;padding:12px 14px;margin:12px 0 4px;font-size:16px}
+.klartext p{margin:0 0 6px}.klartext p:last-child{margin:0}
+ol.steg{margin:10px 0 0;padding-left:22px;font-size:15.5px}
+ol.steg li{margin:6px 0}
+.vad{margin:8px 0 0;background:transparent;padding:0}
+.vad summary{font-weight:600;font-size:14.5px;color:var(--acc)}
+.vad summary::before{content:"ⓘ "!important}
+.vad p{font-size:14.5px}
+.kup{border-radius:16px;padding:16px;margin:16px 0 6px;background:var(--paper);border:3px solid var(--line)}
+.kup.spela{border-color:var(--up)}.kup.stryk{border-color:var(--down)}.kup.forhand{border-color:var(--gold)}
+.kup .banner{font:800 26px/1.1 "Bricolage Grotesque",sans-serif;margin:0 0 4px}
+.kup .spela-t{color:var(--up)}.kup .stryk-t{color:var(--down)}.kup .forhand-t{color:var(--gold)}
+.kup .ned{font:800 44px/1 "Bricolage Grotesque",sans-serif;font-variant-numeric:tabular-nums;margin:6px 0 2px}
+.krad{background:var(--chip);border-radius:12px;padding:12px 14px;margin:10px 0;display:grid;grid-template-columns:1fr auto;gap:4px 10px}
+.krad .f{font:800 22px/1.15 "Bricolage Grotesque",sans-serif}
+.krad .i{font:800 22px/1.15 "Bricolage Grotesque",sans-serif;text-align:right;white-space:nowrap}
+.krad .h{font-size:16px}.krad .o{font-size:14px;color:var(--soft);text-align:right;white-space:nowrap}
+.knappar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.knappar button,.knappar a{font:700 17px/1 "Figtree",sans-serif;border:0;border-radius:12px;padding:15px 10px;text-align:center;
+text-decoration:none;background:var(--chip);color:var(--ink);cursor:pointer}
+.knappar .ja{background:var(--up);color:#fff}.knappar .nej{background:var(--down);color:#fff}.knappar .atg{background:var(--acc);color:#fff}
+.knappar .hel{grid-column:1/-1}
+.ova{display:inline-block;background:var(--gold);color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.matare{height:14px;background:var(--track);border-radius:7px;overflow:hidden;margin:8px 0 4px}
+.matare i{display:block;height:100%;background:var(--acc);border-radius:7px}
+/* Vinst/förlust per spel */
+.summa-dag{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 4px}
+.summa-dag div{background:var(--paper);border-radius:12px;padding:10px 12px;text-align:center}
+.summa-dag b{display:block;font:800 22px/1.1 "Bricolage Grotesque",sans-serif;font-variant-numeric:tabular-nums}
+.summa-dag span{font-size:13px;color:var(--soft)}
+.netto-dag{border-radius:14px;padding:14px 16px;margin:8px 0 4px;font-size:17px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.netto-dag b{font:800 26px/1 "Bricolage Grotesque",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.netto-dag.vann{background:color-mix(in srgb,var(--up) 14%,var(--paper))}
+.netto-dag.forlust{background:color-mix(in srgb,var(--down) 12%,var(--paper))}
+.list li.spel{border-left:6px solid var(--line);padding:10px 10px 10px 12px;border-radius:4px}
+.list li.spel>span:first-child{min-width:0}
+.list li.spel.vann{border-left-color:var(--up);background:color-mix(in srgb,var(--up) 8%,transparent)}
+.list li.spel.forlust{border-left-color:var(--down)}
+.list li.spel.vantar{border-left-color:var(--gold)}
+.res-stor{font:800 20px/1.1 "Bricolage Grotesque",sans-serif;font-variant-numeric:tabular-nums}
+.res-etikett{display:block;font-size:12px;font-weight:800;letter-spacing:.04em}
+.bet.vann{border-left-color:var(--up)}.bet.forlust{border-left-color:var(--down)}
+.bet .res{display:block;font-weight:800;margin-top:4px}
+/* Övningsläge på/av */
+.vaxel{display:flex;justify-content:space-between;align-items:center;gap:14px;background:var(--paper);border-radius:14px;padding:14px 16px;margin:10px 0}
+.vaxel b{font-size:17px}.vaxel small{display:block;color:var(--soft);font-size:14px}
+.brytare{flex:none;width:64px;height:36px;border-radius:18px;border:0;background:var(--track);position:relative;cursor:pointer;padding:0}
+.brytare::after{content:"";position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:#fff;
+box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .15s}
+.brytare[aria-checked=true]{background:var(--gold)}.brytare[aria-checked=true]::after{left:32px}
+.brytare.gron[aria-checked=true]{background:var(--acc)}
+.lagebanner{border-radius:12px;padding:12px 14px;margin-top:10px;font-weight:700}
+.lagebanner.ova{background:color-mix(in srgb,var(--gold) 18%,var(--paper))}
+.lagebanner.skarp{background:color-mix(in srgb,var(--down) 14%,var(--paper))}
+.lagebanner.av{background:var(--chip)}
+.bekrafta{background:color-mix(in srgb,var(--down) 12%,var(--paper));border-radius:12px;padding:12px 14px;margin-top:10px}
+.bekrafta button{border:0;border-radius:999px;padding:9px 16px;font:700 15px "Figtree",sans-serif;margin:8px 8px 0 0;cursor:pointer}
+.bekrafta .ja{background:var(--down);color:#fff}.bekrafta .nej{background:var(--chip);color:var(--ink)}
+</style></head><body>
+<div class="top"><div class="top-in"><span class="brand">Hästar</span><small>Uppdaterad 2026-12-04 21:36</small></div></div>
+<main><section><h2>Hästregistret</h2><p class="note">Alla <b id="antal">…</b> hästar boten har sett, med starter, form, km-tider, stamtavla och vad boten trodde inför loppen. Fylls på efter varje körning.</p><div id="soket"><input id="sok" type="search" autocomplete="off" placeholder="Sök häst, t.ex. Hulte Rebecca" style="width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);margin-top:10px"><div id="lista"></div></div><div id="hast" style="display:none"></div></section><script>
+const $ = s => document.querySelector(s);
+let INDEX = [], FILER = {};
+const km = s => s ? `${Math.floor(s/60)}.${String(Math.floor(s%60)).padStart(2,'0')},${Math.round((s*10)%10)}` : '–';
+const pc = p => p == null ? '–' : (p*100 < 1 ? '<1' : Math.round(p*100)) + ' %';
+const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const datum = d => d ? d.slice(8,10).replace(/^0/,'') + '/' + d.slice(5,7).replace(/^0/,'') : '';
+const KON = {s:'sto', v:'valack', h:'hingst'};
+const plac = s => s[8] ? (s[7] ? s[7] + 'g' : 'g') : (s[7] === 0 ? '0' : (s[7] ?? '–'));
+
+function rad(h) {
+  const snart = h[5] ? `<span class="chip öppen">startar ${datum(h[5])} ${h[5].slice(11,16)}</span>` : '';
+  return `<li><a href="#${h[0]}" style="color:inherit;text-decoration:none;flex:1"><b>${esc(h[1])}</b><br>
+    <span class="note">${h[2] ? h[2] + ' år' : ''} ${KON[h[3]] || ''} · ${h[6]} starter, ${h[7]} segrar</span></a>
+    <span class="r">${snart}</span></li>`;
+}
+
+function visaLista() {
+  const q = $('#sok').value.trim().toLowerCase();
+  let ut, rubrik;
+  if (q.length < 2) {
+    const d = new Date(Date.now() - 5*60000), z = n => String(n).padStart(2,'0');
+    const nu = `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`;
+    ut = INDEX.filter(h => h[5] && h[5] >= nu).sort((a,b) => a[5].localeCompare(b[5])).slice(0, 80);
+    rubrik = ut.length ? `Startar snart (${ut.length})` : 'Skriv minst två bokstäver för att söka';
+  } else {
+    const borjar = INDEX.filter(h => h[1].toLowerCase().startsWith(q));
+    const inne = INDEX.filter(h => !h[1].toLowerCase().startsWith(q) && h[1].toLowerCase().includes(q));
+    ut = borjar.concat(inne).slice(0, 60);
+    rubrik = ut.length ? `${borjar.length + inne.length} träffar` : 'Ingen häst med det namnet ännu';
+  }
+  $('#lista').innerHTML = `<p class="kicker" style="margin-top:14px">${rubrik}</p><ul class="list">${ut.map(rad).join('')}</ul>`;
+}
+
+function formkurva(st) {
+  const s = st.filter(x => x[7] != null).slice(0, 15).reverse();
+  if (s.length < 2) return '';
+  const W = 320, H = 130, x = i => 24 + i * (W - 40) / (s.length - 1);
+  const y = p => 12 + ((p >= 1 && p <= 8 ? p : 9) - 1) * (H - 30) / 8;
+  const pts = s.map((v,i) => `${x(i)},${y(v[7])}`).join(' ');
+  const prick = s.map((v,i) => `<circle cx="${x(i)}" cy="${y(v[7])}" r="4.5" fill="${v[7]===1?'var(--up)':v[7]>=1&&v[7]<=3?'var(--acc)':'var(--soft)'}"/>`).join('');
+  const etik = [1,3,5,8].map(p => `<text x="2" y="${y(p)+4}">${p}</text>`).join('') + `<text x="2" y="${y(9)+4}">0</text>`;
+  return `<div class="figur"><h3>Formkurvan</h3><p class="note">Placering i de senaste ${s.length} starterna, äldst till vänster. Grön = vann, blå = topp 3, 0 = oplacerad eller galopp.</p>
+    <svg viewBox="0 0 ${W} ${H}">${etik}<polyline points="${pts}" fill="none" stroke="var(--line)" stroke-width="2"/>${prick}</svg></div>`;
+}
+
+function kmkurva(st) {
+  const s = st.filter(x => x[9]).slice(0, 15).reverse();
+  if (s.length < 2) return '';
+  const lo = Math.min(...s.map(v => v[9])), hi = Math.max(...s.map(v => v[9]));
+  const W = 320, H = 130, x = i => 34 + i * (W - 50) / (s.length - 1);
+  const y = v => 14 + (hi === lo ? 0.5 : (v - lo) / (hi - lo)) * (H - 34);
+  const pts = s.map((v,i) => `${x(i)},${y(v[9])}`).join(' ');
+  return `<div class="figur"><h3>Km-tider</h3><p class="note">Fart per kilometer i de senaste starterna. Högre upp = snabbare. Bästa ${km(lo)}.</p>
+    <svg viewBox="0 0 ${W} ${H}"><text x="0" y="${y(lo)+4}">${km(lo)}</text><text x="0" y="${y(hi)+4}">${km(hi)}</text>
+    <polyline points="${pts}" fill="none" stroke="var(--acc)" stroke-width="2.5"/>
+    ${s.map((v,i) => `<circle cx="${x(i)}" cy="${y(v[9])}" r="3.5" fill="var(--acc)"/>`).join('')}</svg></div>`;
+}
+
+async function visaHast(id) {
+  const fil = id % 32;
+  if (!FILER[fil]) FILER[fil] = await (await fetch(`hastar/${fil}.json`)).json();
+  const h = FILER[fil][String(id)];
+  if (!h) { $('#hast').innerHTML = '<p class="empty">Hittade inte hästen.</p>'; return; }
+  const sum = h.sum || {}, liv = h.liv || [];
+  const ped = h.far ? ` · e. ${esc(h.far)}${h.mor ? ' u. ' + esc(h.mor) : ''}${h.morfar ? ' (' + esc(h.morfar) + ')' : ''}` : '';
+  let html = `<p style="margin:14px 0 0"><a href="#" onclick="history.back();return false">← Tillbaka</a></p>
+    <h2 style="margin-top:10px">${esc(h.n)}</h2>
+    <p class="note">${h.a ? h.a + ' år' : ''} ${esc(h.k || '')}${ped}</p>
+    <p class="note">${[h.tr && 'Tränare ' + esc(h.tr), h.hem && 'Hemmabana ' + esc(h.hem), h.ag && 'Ägare ' + esc(h.ag), h.upp && 'Uppfödare ' + esc(h.upp)].filter(Boolean).join(' · ')}</p>`;
+  if (h.nasta) {
+    const np = h.nasta_p ? ` Boten ger den <b>${pc(h.nasta_p[0])}</b> vinstchans, oddsen ${pc(h.nasta_p[1])}.` : '';
+    html += `<div class="nu">🏇 <b>Nästa start:</b> ${datum(h.nasta[0])} kl ${h.nasta[0].slice(11,16)}, ${esc(h.nasta[1] || '')} lopp ${h.nasta[2].split('_').pop()}, nr ${h.nasta[3]}${h.nasta[4] ? ', kusk ' + esc(h.nasta[4]) : ''}.${np}</div>`;
+  }
+  const n = liv[0] ?? sum.starter, s1 = liv[1] ?? sum.seger, s3 = liv.length ? (liv[1]||0)+(liv[2]||0)+(liv[3]||0) : sum.topp3;
+  html += `<div class="stats">
+    <div class="stat"><b>${n ?? 0}</b><span>starter i livet</span></div>
+    <div class="stat"><b>${n ? Math.round(100*s1/n) : 0} %</b><span>segrar (${s1 ?? 0})</span></div>
+    <div class="stat"><b>${n ? Math.round(100*s3/n) : 0} %</b><span>topp 3</span></div>
+    <div class="stat"><b>${km(sum.basta_km)}</b><span>bästa km-tid här</span></div>
+    <div class="stat"><b>${esc(h.rek || '–')}</b><span>rekord</span></div>
+    <div class="stat"><b>${liv[4] != null ? Math.round(liv[4]).toLocaleString('sv-SE') + ' kr' : '–'}</b><span>intjänat</span></div></div>`;
+  const mo = sum.mot_odds || [0, 0, 0];
+  if (mo[2] >= 3) {
+    const dom = mo[0] > mo[1] * 1.3 + 0.5 ? 'vinner <b>oftare</b> än oddsen säger – spelarna har underskattat den'
+              : mo[0] < mo[1] * 0.7 - 0.5 ? 'vinner <b>mer sällan</b> än oddsen säger – spelarna har överskattat den'
+              : 'vinner ungefär så ofta som oddsen säger';
+    html += `<div class="klartext"><p>📊 <b>Mot oddsen:</b> ${mo[0]} segrar på ${mo[2]} starter med odds. Oddsen räknade med ${mo[1].toFixed(1).replace('.', ',')}. Hästen ${dom}.${mo[2] < 15 ? ' (Få starter – kan vara slump.)' : ''}</p></div>`;
+  }
+  const st = h.s || [];
+  html += formkurva(st) + kmkurva(st);
+  const bed = st.filter(x => x[11] != null && x[7] != null).slice(0, 10);
+  if (bed.length) {
+    html += `<div class="figur"><h3>Vad boten trodde</h3><p class="note">Botens vinstchans före loppet mot oddsens, och hur det gick.</p><ul class="list">` +
+      bed.map(x => `<li><span>${datum(x[0])} ${esc(x[1] || '')}<br><span class="note">Boten ${pc(x[11])} · oddsen ${pc(x[12])}</span></span>
+        <span class="r"><span class="chip ${x[7]===1?'vunnen':''}">${x[7]===1?'vann':'kom ' + plac(x)}</span></span></li>`).join('') + '</ul></div>';
+  }
+  if (st.length) {
+    html += `<div class="figur"><h3>Alla starter boten känner till</h3><table><tr><th>Datum</th><th>Bana</th><th>Distans</th><th>Kusk</th><th>Plac</th><th>Km</th><th>Odds</th></tr>` +
+      st.map(x => `<tr><td>${datum(x[0])}</td><td>${esc((x[1]||'').slice(0,10))}</td><td>${x[3] || ''}${x[4] || ''}${x[5] ? ':' + x[5] : ''}</td>
+        <td>${esc((x[6]||'').split(' ').pop())}</td><td>${plac(x)}</td><td>${km(x[9])}</td><td>${x[10] ? x[10].toFixed(1) : '–'}</td></tr>`).join('') +
+      `</table><p class="note" style="margin-top:8px">Distans: a = autostart, v = voltstart, :n = spår. Plac 0 = oplacerad eller diskad, g = galopp.</p></div>`;
+  }
+  $('#hast').innerHTML = html;
+  window.scrollTo(0, 0);
+}
+
+function route() {
+  const id = parseInt(location.hash.slice(1));
+  $('#soket').style.display = id ? 'none' : '';
+  $('#hast').style.display = id ? '' : 'none';
+  if (id) visaHast(id); else visaLista();
+}
+
+fetch('hastar/index.json').then(r => r.json()).then(d => {
+  INDEX = d.hastar;
+  $('#antal').textContent = INDEX.length.toLocaleString('sv-SE');
+  $('#sok').addEventListener('input', visaLista);
+  window.addEventListener('hashchange', route);
+  route();
+}).catch(() => { $('#lista').innerHTML = '<p class="empty">Registret byggs vid nästa körning.</p>'; });
+</script></main>
+<nav class="bottom"><div><a href="index.html" class=""><span>🏠</span>Översikt</a><a href="kupong.html" class=""><span>🎟️</span>Kupong</a><a href="lopp.html" class=""><span>🏇</span>Lopp</a><a href="vecka.html" class=""><span>📅</span>Veckan</a><a href="hastar.html" class="aktiv"><span>🐴</span>Hästar</a><a href="arena.html" class=""><span>🏁</span>Arenan</a><a href="utveckling.html" class=""><span>📈</span>Facit</a><a href="hjalp.html" class=""><span>❓</span>Hjälp</a></div></nav>
+</body></html>

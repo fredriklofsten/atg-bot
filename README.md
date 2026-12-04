@@ -100,3 +100,6 @@ Allt annat ställer du in i `config.py`: bankrulle, hur säker boten ska vara (`
 Marknaden (alla andra spelare) är mycket svår att slå, och ATG tar 15–35 % av varje krona. De flesta som spelar förlorar i längden, även med datorhjälp. Se boten som ett lärorikt projekt och ett sätt att *mäta* om du har ett försprång. Lita på den först när pappersspelet har gått plus över **flera hundra spel**.
 
 Spela ansvarsfullt. Stödlinjen: 020-81 91 00.
+
+## Hästregistret (fliken Hästar)
+Allt boten vet om varje häst: starter, formkurva, km-tider, stamtavla, tränare, ägare, nästa start och vad boten trodde inför loppen. Sparas i `docs/hastar/` och fylls på en gång per dag (kvällspasset). Då hämtas också resultatlistan för upp till 600 hästar till, först de som startar snart. Kör själv: `python bot.py register --hamta 200`.

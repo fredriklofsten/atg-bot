@@ -45,6 +45,13 @@ jobs:
           fi
       - name: Vakta loppen
         run: python bot.py vakt --timmar 4.5
+      - name: Hästregistret – spara allt om hästarna och hämta fler hästars resultat
+        if: always()
+        run: |
+          # en gång per dag (kvällspasset), så att git-historiken inte växer i onödan
+          if [ "$(date +%H)" -ge 17 ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python bot.py register --hamta 600 || true
+          fi
       - name: Spara resultat
         if: always()
         run: |

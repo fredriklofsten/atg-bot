@@ -110,7 +110,7 @@ body{padding-bottom:84px}
 @media (prefers-color-scheme:dark){:root{--s1:#2e9a66;--s2:#b9852a;--s3:#5b95e8;--s4:#c77ddc;--s5:#97a39c}}
 .bottom{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--paper);border-top:1px solid var(--line);
 padding-bottom:env(safe-area-inset-bottom)}
-.bottom div{max-width:680px;margin:auto;display:grid;grid-template-columns:repeat(7,1fr)}
+.bottom div{max-width:680px;margin:auto;display:grid;grid-template-columns:repeat(8,1fr)}
 .bottom a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 0 10px;text-decoration:none;
 color:var(--soft);font-size:11px;font-weight:600;min-width:0;overflow:hidden}
 .bottom a span{font-size:21px;line-height:1}
@@ -576,7 +576,8 @@ def kalibrering(punkter):
 
 # ---------------- Sidskal ----------------
 SIDOR = [("index.html", "🏠", "Översikt"), ("kupong.html", "🎟️", "Kupong"), ("lopp.html", "🏇", "Lopp"), ("vecka.html", "📅", "Veckan"),
-         ("arena.html", "🏁", "Arenan"), ("utveckling.html", "📈", "Utveckling"), ("hjalp.html", "❓", "Hjälp")]
+         ("hastar.html", "🐴", "Hästar"), ("arena.html", "🏁", "Arenan"), ("utveckling.html", "📈", "Facit"),
+         ("hjalp.html", "❓", "Hjälp")]
 
 
 def skal(titel, aktiv, uppdaterad, innehall, uppdatera=True):
@@ -1364,6 +1365,142 @@ def sida_arena(df, gissn, uppdaterad):
 
 
 # ---------------- Sida: Hjälp ----------------
+# ---------------- Sida: Hästregistret ----------------
+REGISTER_JS = r"""
+const $ = s => document.querySelector(s);
+let INDEX = [], FILER = {};
+const km = s => s ? `${Math.floor(s/60)}.${String(Math.floor(s%60)).padStart(2,'0')},${Math.round((s*10)%10)}` : '–';
+const pc = p => p == null ? '–' : (p*100 < 1 ? '<1' : Math.round(p*100)) + ' %';
+const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const datum = d => d ? d.slice(8,10).replace(/^0/,'') + '/' + d.slice(5,7).replace(/^0/,'') : '';
+const KON = {s:'sto', v:'valack', h:'hingst'};
+const plac = s => s[8] ? (s[7] ? s[7] + 'g' : 'g') : (s[7] === 0 ? '0' : (s[7] ?? '–'));
+
+function rad(h) {
+  const snart = h[5] ? `<span class="chip öppen">startar ${datum(h[5])} ${h[5].slice(11,16)}</span>` : '';
+  return `<li><a href="#${h[0]}" style="color:inherit;text-decoration:none;flex:1"><b>${esc(h[1])}</b><br>
+    <span class="note">${h[2] ? h[2] + ' år' : ''} ${KON[h[3]] || ''} · ${h[6]} starter, ${h[7]} segrar</span></a>
+    <span class="r">${snart}</span></li>`;
+}
+
+function visaLista() {
+  const q = $('#sok').value.trim().toLowerCase();
+  let ut, rubrik;
+  if (q.length < 2) {
+    const d = new Date(Date.now() - 5*60000), z = n => String(n).padStart(2,'0');
+    const nu = `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`;
+    ut = INDEX.filter(h => h[5] && h[5] >= nu).sort((a,b) => a[5].localeCompare(b[5])).slice(0, 80);
+    rubrik = ut.length ? `Startar snart (${ut.length})` : 'Skriv minst två bokstäver för att söka';
+  } else {
+    const borjar = INDEX.filter(h => h[1].toLowerCase().startsWith(q));
+    const inne = INDEX.filter(h => !h[1].toLowerCase().startsWith(q) && h[1].toLowerCase().includes(q));
+    ut = borjar.concat(inne).slice(0, 60);
+    rubrik = ut.length ? `${borjar.length + inne.length} träffar` : 'Ingen häst med det namnet ännu';
+  }
+  $('#lista').innerHTML = `<p class="kicker" style="margin-top:14px">${rubrik}</p><ul class="list">${ut.map(rad).join('')}</ul>`;
+}
+
+function formkurva(st) {
+  const s = st.filter(x => x[7] != null).slice(0, 15).reverse();
+  if (s.length < 2) return '';
+  const W = 320, H = 130, x = i => 24 + i * (W - 40) / (s.length - 1);
+  const y = p => 12 + ((p >= 1 && p <= 8 ? p : 9) - 1) * (H - 30) / 8;
+  const pts = s.map((v,i) => `${x(i)},${y(v[7])}`).join(' ');
+  const prick = s.map((v,i) => `<circle cx="${x(i)}" cy="${y(v[7])}" r="4.5" fill="${v[7]===1?'var(--up)':v[7]>=1&&v[7]<=3?'var(--acc)':'var(--soft)'}"/>`).join('');
+  const etik = [1,3,5,8].map(p => `<text x="2" y="${y(p)+4}">${p}</text>`).join('') + `<text x="2" y="${y(9)+4}">0</text>`;
+  return `<div class="figur"><h3>Formkurvan</h3><p class="note">Placering i de senaste ${s.length} starterna, äldst till vänster. Grön = vann, blå = topp 3, 0 = oplacerad eller galopp.</p>
+    <svg viewBox="0 0 ${W} ${H}">${etik}<polyline points="${pts}" fill="none" stroke="var(--line)" stroke-width="2"/>${prick}</svg></div>`;
+}
+
+function kmkurva(st) {
+  const s = st.filter(x => x[9]).slice(0, 15).reverse();
+  if (s.length < 2) return '';
+  const lo = Math.min(...s.map(v => v[9])), hi = Math.max(...s.map(v => v[9]));
+  const W = 320, H = 130, x = i => 34 + i * (W - 50) / (s.length - 1);
+  const y = v => 14 + (hi === lo ? 0.5 : (v - lo) / (hi - lo)) * (H - 34);
+  const pts = s.map((v,i) => `${x(i)},${y(v[9])}`).join(' ');
+  return `<div class="figur"><h3>Km-tider</h3><p class="note">Fart per kilometer i de senaste starterna. Högre upp = snabbare. Bästa ${km(lo)}.</p>
+    <svg viewBox="0 0 ${W} ${H}"><text x="0" y="${y(lo)+4}">${km(lo)}</text><text x="0" y="${y(hi)+4}">${km(hi)}</text>
+    <polyline points="${pts}" fill="none" stroke="var(--acc)" stroke-width="2.5"/>
+    ${s.map((v,i) => `<circle cx="${x(i)}" cy="${y(v[9])}" r="3.5" fill="var(--acc)"/>`).join('')}</svg></div>`;
+}
+
+async function visaHast(id) {
+  const fil = id % 32;
+  if (!FILER[fil]) FILER[fil] = await (await fetch(`hastar/${fil}.json`)).json();
+  const h = FILER[fil][String(id)];
+  if (!h) { $('#hast').innerHTML = '<p class="empty">Hittade inte hästen.</p>'; return; }
+  const sum = h.sum || {}, liv = h.liv || [];
+  const ped = h.far ? ` · e. ${esc(h.far)}${h.mor ? ' u. ' + esc(h.mor) : ''}${h.morfar ? ' (' + esc(h.morfar) + ')' : ''}` : '';
+  let html = `<p style="margin:14px 0 0"><a href="#" onclick="history.back();return false">← Tillbaka</a></p>
+    <h2 style="margin-top:10px">${esc(h.n)}</h2>
+    <p class="note">${h.a ? h.a + ' år' : ''} ${esc(h.k || '')}${ped}</p>
+    <p class="note">${[h.tr && 'Tränare ' + esc(h.tr), h.hem && 'Hemmabana ' + esc(h.hem), h.ag && 'Ägare ' + esc(h.ag), h.upp && 'Uppfödare ' + esc(h.upp)].filter(Boolean).join(' · ')}</p>`;
+  if (h.nasta) {
+    const np = h.nasta_p ? ` Boten ger den <b>${pc(h.nasta_p[0])}</b> vinstchans, oddsen ${pc(h.nasta_p[1])}.` : '';
+    html += `<div class="nu">🏇 <b>Nästa start:</b> ${datum(h.nasta[0])} kl ${h.nasta[0].slice(11,16)}, ${esc(h.nasta[1] || '')} lopp ${h.nasta[2].split('_').pop()}, nr ${h.nasta[3]}${h.nasta[4] ? ', kusk ' + esc(h.nasta[4]) : ''}.${np}</div>`;
+  }
+  const n = liv[0] ?? sum.starter, s1 = liv[1] ?? sum.seger, s3 = liv.length ? (liv[1]||0)+(liv[2]||0)+(liv[3]||0) : sum.topp3;
+  html += `<div class="stats">
+    <div class="stat"><b>${n ?? 0}</b><span>starter i livet</span></div>
+    <div class="stat"><b>${n ? Math.round(100*s1/n) : 0} %</b><span>segrar (${s1 ?? 0})</span></div>
+    <div class="stat"><b>${n ? Math.round(100*s3/n) : 0} %</b><span>topp 3</span></div>
+    <div class="stat"><b>${km(sum.basta_km)}</b><span>bästa km-tid här</span></div>
+    <div class="stat"><b>${esc(h.rek || '–')}</b><span>rekord</span></div>
+    <div class="stat"><b>${liv[4] != null ? Math.round(liv[4]).toLocaleString('sv-SE') + ' kr' : '–'}</b><span>intjänat</span></div></div>`;
+  const mo = sum.mot_odds || [0, 0, 0];
+  if (mo[2] >= 3) {
+    const dom = mo[0] > mo[1] * 1.3 + 0.5 ? 'vinner <b>oftare</b> än oddsen säger – spelarna har underskattat den'
+              : mo[0] < mo[1] * 0.7 - 0.5 ? 'vinner <b>mer sällan</b> än oddsen säger – spelarna har överskattat den'
+              : 'vinner ungefär så ofta som oddsen säger';
+    html += `<div class="klartext"><p>📊 <b>Mot oddsen:</b> ${mo[0]} segrar på ${mo[2]} starter med odds. Oddsen räknade med ${mo[1].toFixed(1).replace('.', ',')}. Hästen ${dom}.${mo[2] < 15 ? ' (Få starter – kan vara slump.)' : ''}</p></div>`;
+  }
+  const st = h.s || [];
+  html += formkurva(st) + kmkurva(st);
+  const bed = st.filter(x => x[11] != null && x[7] != null).slice(0, 10);
+  if (bed.length) {
+    html += `<div class="figur"><h3>Vad boten trodde</h3><p class="note">Botens vinstchans före loppet mot oddsens, och hur det gick.</p><ul class="list">` +
+      bed.map(x => `<li><span>${datum(x[0])} ${esc(x[1] || '')}<br><span class="note">Boten ${pc(x[11])} · oddsen ${pc(x[12])}</span></span>
+        <span class="r"><span class="chip ${x[7]===1?'vunnen':''}">${x[7]===1?'vann':'kom ' + plac(x)}</span></span></li>`).join('') + '</ul></div>';
+  }
+  if (st.length) {
+    html += `<div class="figur"><h3>Alla starter boten känner till</h3><table><tr><th>Datum</th><th>Bana</th><th>Distans</th><th>Kusk</th><th>Plac</th><th>Km</th><th>Odds</th></tr>` +
+      st.map(x => `<tr><td>${datum(x[0])}</td><td>${esc((x[1]||'').slice(0,10))}</td><td>${x[3] || ''}${x[4] || ''}${x[5] ? ':' + x[5] : ''}</td>
+        <td>${esc((x[6]||'').split(' ').pop())}</td><td>${plac(x)}</td><td>${km(x[9])}</td><td>${x[10] ? x[10].toFixed(1) : '–'}</td></tr>`).join('') +
+      `</table><p class="note" style="margin-top:8px">Distans: a = autostart, v = voltstart, :n = spår. Plac 0 = oplacerad eller diskad, g = galopp.</p></div>`;
+  }
+  $('#hast').innerHTML = html;
+  window.scrollTo(0, 0);
+}
+
+function route() {
+  const id = parseInt(location.hash.slice(1));
+  $('#soket').style.display = id ? 'none' : '';
+  $('#hast').style.display = id ? '' : 'none';
+  if (id) visaHast(id); else visaLista();
+}
+
+fetch('hastar/index.json').then(r => r.json()).then(d => {
+  INDEX = d.hastar;
+  $('#antal').textContent = INDEX.length.toLocaleString('sv-SE');
+  $('#sok').addEventListener('input', visaLista);
+  window.addEventListener('hashchange', route);
+  route();
+}).catch(() => { $('#lista').innerHTML = '<p class="empty">Registret byggs vid nästa körning.</p>'; });
+"""
+
+
+def sida_register(uppdaterad):
+    html = ('<section><h2>Hästregistret</h2><p class="note">Alla <b id="antal">…</b> hästar boten har sett, med '
+            'starter, form, km-tider, stamtavla och vad boten trodde inför loppen. Fylls på efter varje körning.</p>'
+            '<div id="soket"><input id="sok" type="search" autocomplete="off" placeholder="Sök häst, t.ex. Hulte Rebecca" '
+            'style="width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:1px solid var(--line);'
+            'background:var(--paper);color:var(--ink);margin-top:10px"><div id="lista"></div></div>'
+            '<div id="hast" style="display:none"></div></section>'
+            f'<script>{REGISTER_JS}</script>')
+    return skal("Hästar", "hastar.html", uppdaterad, html, uppdatera=False)
+
+
 def sida_hjalp(uppdaterad):
     fragor = [
         ("💰 Satsat, tillbaka och vinst", "Satsat = alla kronor boten lagt på spel. Tillbaka = det den fått utbetalt på "
@@ -1564,6 +1701,7 @@ def bygg(data_dir="data", ut="docs/index.html"):
         "kupong.html": sida_kupong(df, las("kupong.json"), nu, uppd),
         "lopp.html": sida_lopp(program, uppd),
         "vecka.html": sida_vecka(vecka, vecka.get("skapad", uppd)),
+        "hastar.html": sida_register(uppd),
         "arena.html": sida_arena(arena_df, arena_gissn, uppd),
         "utveckling.html": sida_utveckling(df, data_dir, rapport, uppd),
         "hjalp.html": sida_hjalp(uppd),
