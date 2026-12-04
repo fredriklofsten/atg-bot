@@ -631,8 +631,37 @@
    ],
    "forhand_tid": "18:34",
    "svar": null,
-   "beslut": null,
-   "slut": []
+   "beslut": "spela",
+   "slut": [
+    {
+     "form": "Plats",
+     "val": "4",
+     "hast": "Katja",
+     "insats": 50,
+     "odds": 13.78,
+     "lagsta_odds": 9.7,
+     "overvarde": 0.563
+    },
+    {
+     "form": "Plats",
+     "val": "10",
+     "hast": "Stamford",
+     "insats": 50,
+     "odds": 11.69,
+     "lagsta_odds": 9.45,
+     "overvarde": 0.361
+    },
+    {
+     "form": "Trio",
+     "val": "9-5-1",
+     "hast": "",
+     "insats": 10,
+     "odds": 74.84,
+     "lagsta_odds": 62.33,
+     "overvarde": 0.321
+    }
+   ],
+   "slut_tid": "18:40"
   }
  },
  "budgetnotis": []
