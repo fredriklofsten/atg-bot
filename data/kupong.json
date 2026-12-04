@@ -855,6 +855,27 @@
    ],
    "forhand_tid": "20:29",
    "svar": null,
+   "beslut": "stryk",
+   "slut": [],
+   "slut_tid": "20:41"
+  },
+  "2026-12-04_19_8": {
+   "bana": "Kalmar",
+   "nr": 8,
+   "start": "2026-12-04T20:56:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "1-5-2",
+     "hast": "",
+     "insats": 10,
+     "odds": 137.9,
+     "lagsta_odds": 121.68,
+     "overvarde": 0.247
+    }
+   ],
+   "forhand_tid": "20:41",
+   "svar": null,
    "beslut": null,
    "slut": []
   }
