@@ -9,6 +9,10 @@ Förlustanalys och lärdomar: boten lär sig av sina avgjorda spel, särskilt de
              Allt annat är brus och lärs INTE in. Det skyddar boten från att lära sig fel saker.
 3. FÖRSIKTIGHET – träffar boten mer sällan än den tror i en speltyp sänks dess chans där
              automatiskt. Det går bara åt det försiktiga hållet och krymps mot 1 när datan är liten.
+4. KALIBRERING – boten lär sig per speltyp hur mycket den ska lita på sig själv när den tror mer än
+             marknaden: chans = marknadens chans × (botens kvot)^k. k = 1 litar fullt, k = 0 bara på marknaden.
+             Ju större skillnad mot marknaden, desto mer sänks chansen – där har boten oftast haft fel.
+             Spel där boten tror mer än MAX_KVOT_SPEL gånger marknaden spelas aldrig.
 
 Resultatet sparas i data/lardomar.json och visas i appen under Utveckling.
 """
@@ -29,6 +33,7 @@ MIN_SPEL_LARDOM = 30       # minst så många spel i gruppen
 MIN_SPEL_FORSIKTIG = 20    # försiktigheten börjar gälla efter så många spel i speltypen
 PRIOR_TRAFFAR = 3.0        # "låtsasträffar" som gör att några få förluster inte ändrar mycket
 MIN_FAKTOR = 0.5           # botens chans sänks aldrig mer än till hälften
+K_PRIOR_SD = 0.5           # kalibrering: hur säker boten är från början på att den inte överskattar sig (större = lär snabbare)
 
 KOLUMNER = ["nyckel", "kalla", "skapad", "spel_id", "lopp_id", "typ", "val", "insats", "odds", "chans",
             "status", "utbetalning", "marknadschans", "kvot", "placering", "antal", "vinnare", "vinnarodds",
@@ -345,6 +350,12 @@ def berakna(data_dir="data"):
             faktor = float(min(1.0, max(MIN_FAKTOR, faktor)))
             if faktor < 0.995:
                 ut["forsiktighet"][str(typ)] = {"faktor": round(faktor, 3), **m}
+        # Kalibrering: hur mycket ska boten lita på sig själv när den tror mer än marknaden?
+        ut["kalibrering_k"] = {}
+        for typ, g in h.groupby("typ"):
+            kk = anpassa_k(g)
+            if kk:
+                ut["kalibrering_k"][str(typ)] = kk
         # Kalibrering för huvudbotens spel: sa boten X %, hur ofta blev det rätt?
         hh = h.dropna(subset=["chans"])
         if len(hh) >= 20:
@@ -372,30 +383,66 @@ def las_lardomar(data_dir="data"):
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
 
 
+def anpassa_k(g):
+    """Hitta k i chans = mc · kvot^k som bäst förklarar träffarna (med förhandstro k = 1).
+    Returnerar dict med k och träffar före/efter, eller None."""
+    g = g.dropna(subset=["chans", "marknadschans"])
+    g = g[(g.marknadschans > 0) & (g.chans > 0)]
+    if len(g) < MIN_SPEL_FORSIKTIG:
+        return None
+    y = (g.status == "vunnen").values
+    mc = g.marknadschans.values
+    kv = g.chans.values / mc
+    bast = None
+    for k in np.round(np.arange(0, 1.0001, 0.05), 2):
+        p = np.clip(mc * kv ** k, 1e-4, 0.999)
+        nll = -np.sum(np.where(y, np.log(p), np.log(1 - p))) + 0.5 * ((k - 1) / K_PRIOR_SD) ** 2
+        if bast is None or nll < bast[0]:
+            bast = (nll, float(k), float(p.sum()))
+    return {"k": bast[1], "spel": int(len(g)), "traffar": int(y.sum()),
+            "forvantat": round(float(g.chans.sum()), 2), "forvantat_efter": round(bast[2], 2)}
+
+
 # ---------------- 3. försiktighet i spelbesluten ----------------
 def forsiktighet(data_dir="data"):
     """{speltyp: faktor} där faktor < 1 sänker botens chans (bara åt det försiktiga hållet)."""
     return {t: v["faktor"] for t, v in (las_lardomar(data_dir).get("forsiktighet") or {}).items()}
 
 
-def justera_spel(spel, faktorer, bank):
-    """Sänk chansen för speltyper där boten visat sig överskatta sig. Spel som inte längre har
-    tillräckligt övervärde tas bort; Vinnare/Plats får ny Kelly-insats."""
-    if not faktorer:
-        return spel
+def kalibrering_k(data_dir="data"):
+    """{speltyp: k} – hur mycket boten litar på sig själv när den tror mer än marknaden."""
+    return {t: v["k"] for t, v in (las_lardomar(data_dir).get("kalibrering_k") or {}).items()}
+
+
+def justera_spel(spel, faktorer, bank, kalib=None):
+    """Kalibrera spelen innan de läggs:
+    1. Spel där boten tror mer än MAX_KVOT_SPEL gånger marknaden stryks (oftast botens misstag).
+    2. Chansen krymps mot marknaden med den inlärda kalibreringen k för speltypen.
+    3. Annars: sänk chansen i speltyper där boten träffat mer sällan än den trott (försiktighet).
+    Spel som inte längre har tillräckligt övervärde tas bort; Vinnare/Plats får ny Kelly-insats."""
     import strategy
+    kalib = kalib or {}
+    tak = getattr(config, "MAX_KVOT_SPEL", None)
     ut = []
     for s in spel:
-        f = faktorer.get(s["typ"])
-        if f is None or f >= 1:
+        mc = marknadschans(s["typ"], s.get("odds"))
+        kvot = s["chans"] / mc if mc else None
+        if tak and kvot is not None and kvot > tak:
+            continue
+        k = kalib.get(s["typ"])
+        f = (faktorer or {}).get(s["typ"])
+        if k is not None and k < 1 and kvot is not None and kvot > 1:
+            chans, s = mc * kvot ** k, {**s, "kalibrering": k}
+        elif f is not None and f < 1:
+            chans, s = s["chans"] * f, {**s, "forsiktighet": f}
+        else:
             ut.append(s)
             continue
-        chans = s["chans"] * f
         ev = chans * s["odds"] - 1
         min_ev = config.KORSPOOL_OVERVARDE if s["typ"].endswith("-pool") else config.MIN_OVERVARDE
         if ev < min_ev:
             continue
-        s = {**s, "chans": chans, "overvarde": ev, "forsiktighet": f}
+        s = {**s, "chans": chans, "overvarde": ev}
         if s["typ"] in ("Vinnare", "Plats", "Plats-pool"):
             s["insats"] = strategy.kelly_insats(chans, s["odds"], bank)
             if s["insats"] <= 0:

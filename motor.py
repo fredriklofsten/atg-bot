@@ -53,7 +53,11 @@ def df_for_spel(spel, typ, klient=None, rorelse=None, ai=None):
     df = pd.DataFrame(rader_fran_spel(spel, typ, klient, rorelse, ai))
     if df.empty:
         return df
-    return df.sort_values(["lopp_nr", "nr"]).reset_index(drop=True)
+    # Avdelningarnas ordning enligt ATG. Sortera INTE på loppnummer: V-spel över två banor kan ha
+    # två lopp med samma nummer (t.ex. Solvalla 9 och Bergsåker 9), och då blandades hästarna ihop.
+    ordning = {r.get("id"): i for i, r in enumerate((spel or {}).get("races", []))}
+    df["avd"] = df["lopp_id"].map(ordning).fillna(df["lopp_nr"]).astype(int)
+    return df.sort_values(["avd", "nr"]).reset_index(drop=True)
 
 
 def analysera_system(klient, modell, g, budget, rorelse=None, ai=None):
@@ -70,7 +74,7 @@ def analysera_system(klient, modell, g, budget, rorelse=None, ai=None):
     avdrag = 1 - g["returnToPlayer"] / 100 if g.get("returnToPlayer") else config.AVDRAG.get(g["typ"], 0.35)
     radpris = config.RADPRIS.get(g["typ"], 1.0)
     avd, visning = [], []
-    for i, (_, l) in enumerate(df.groupby("lopp_nr", sort=True), 1):
+    for i, (_, l) in enumerate(df.groupby("avd", sort=True), 1):
         l = l.sort_values("p", ascending=False)
         s = pd.to_numeric(l["streck"], errors="coerce").fillna(l["p"] * 100).values / 100
         s = np.maximum(s, 0.01)                       # tidiga streck kan vara 0 %
@@ -120,7 +124,7 @@ def analysera_lopp(klient, modell, l, bank, rorelse=None, ai=None, spel=None, da
                              for r in lopp if not r["rorelse_saknas"] and abs(r["rorelse"]) >= 0.15],
                             key=lambda x: -x["rorelse"])[:3]
     pm = marknads_p(df).values
-    for f in strategy.vinnare_plats(lopp, p, bank):
+    for f in strategy.vinnare_plats(lopp, p, bank, getattr(modell, "plats_vikt", None)):
         if f["insats"] > 0:
             ut["spel"].append({"typ": f["typ"], "val": str(f["nr"]), "hast": f["hast"], "chans": float(f["chans"]),
                                "odds": float(f["odds"]), "overvarde": float(f["overvarde"]), "insats": f["insats"],
@@ -139,7 +143,7 @@ def analysera_lopp(klient, modell, l, bank, rorelse=None, ai=None, spel=None, da
                                    "hast": "", "chans": float(v["chans"]), "odds": float(v["odds"]),
                                    "overvarde": float(v["overvarde"]), "insats": 10,
                                    "spel_id": f"{typ}_{l['lopp_id']}"})
-    for f in strategy.vinnare_plats(lopp, pm, bank):
+    for f in strategy.vinnare_plats(lopp, pm, bank, getattr(modell, "plats_vikt", None)):
         if f["typ"] == "Plats" and f["insats"] > 0 and f["overvarde"] >= config.KORSPOOL_OVERVARDE:
             ut["spel"].append({"typ": "Plats-pool", "val": str(f["nr"]), "hast": f["hast"], "chans": float(f["chans"]),
                                "odds": float(f["odds"]), "overvarde": float(f["overvarde"]),
@@ -149,7 +153,7 @@ def analysera_lopp(klient, modell, l, bank, rorelse=None, ai=None, spel=None, da
     ut["spel"] = [s for s in ut["spel"] if "-pool" not in s["typ"] or (s["typ"][:-5], s["val"]) not in vanliga]
     # Lärdomar från förlorade spel: sänk chansen i speltyper där boten visat sig överskatta sig
     import analys
-    ut["spel"] = analys.justera_spel(ut["spel"], analys.forsiktighet(data_dir), bank)
+    ut["spel"] = analys.justera_spel(ut["spel"], analys.forsiktighet(data_dir), bank, analys.kalibrering_k(data_dir))
     return ut
 
 
@@ -327,10 +331,11 @@ def veckans_vspel(klient, modell, bank, dagar=7):
             if not df.empty:
                 df["p"] = modell.p_slutlig(df)
                 skal = modell.forklara(df)
-                extra = {(r.lopp_nr, r.nr): (r, s) for r, s in zip(df.itertuples(), skal)}
+                avd_nr = {v: i for i, v in enumerate(sorted(df["avd"].unique()), 1)}
+                extra = {(avd_nr[r.avd], r.nr): (r, s) for r, s in zip(df.itertuples(), skal)}
                 for a in an["avdelningar"]:
                     for h in a["hastar"]:
-                        r, s = extra.get((a["lopp_nr"], h["nr"]), (None, []))
+                        r, s = extra.get((a["avd"], h["nr"]), (None, []))
                         if r is not None:
                             h.update({"kusk": r.kusk, "form": getattr(r, "form_txt", ""), "skal": s,
                                       "tranare": getattr(r, "tranare", ""), "spar": int(getattr(r, "spar", 0) or 0)})

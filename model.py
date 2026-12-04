@@ -80,6 +80,7 @@ class Modell:
         self.antal_med = {}     # hur många lopp som har data för de nya egenskaperna
         self.l2 = config.L2_STRAFF
         self.avstangda = []     # egenskaper som AI-forskaren stängt av
+        self.plats_vikt = None  # hur egen platschans blandas med platspotten (lärs i trana)
 
     def _maskera(self, df):
         if not self.avstangda:
@@ -148,6 +149,7 @@ class Modell:
         pf2 = self.p_fundamental(del2)
         Z2 = np.c_[np.log(pf2), np.log(marknads_p(del2).values)]
         self.w2 = anpassa_logit(Z2, del2["vann"].values, _grupper(del2["lopp_id"].values), 0.01)
+        self.plats_vikt = anpassa_plats(_plats_tabell(del2, self.p_slutlig(del2))) or self.plats_vikt
 
         rapport = self.utvardera(test)
         # Träna om steg 1 på allt utom testet så att modellen är så färsk som möjligt
@@ -181,6 +183,7 @@ class Modell:
                                            "tillbaka": float(vinst),
                                            "roi": float((vinst - insats) / insats) if insats else 0.0}
         r.update(self._sim_spelodds(test))
+        r.update(utvardera_plats(_plats_tabell(test, ps), self.plats_vikt))
         return r
 
     def _sim_spelodds(self, test):
@@ -215,7 +218,8 @@ class Modell:
         Path(fil).write_text(json.dumps({
             "features": FEATURES, "w1": list(self.w1), "w2": list(self.w2),
             "medel": self.medel.to_dict(), "std": self.std.to_dict(), "antal_med": self.antal_med,
-            "l2": self.l2, "avstangda": self.avstangda},
+            "l2": self.l2, "avstangda": self.avstangda,
+            "plats_vikt": list(self.plats_vikt) if self.plats_vikt is not None else None},
             indent=1), encoding="utf-8")
 
     @classmethod
@@ -228,7 +232,66 @@ class Modell:
         m.medel, m.std = pd.Series(d["medel"]), pd.Series(d["std"])
         m.antal_med = d.get("antal_med", {})
         m.l2, m.avstangda = d.get("l2", config.L2_STRAFF), d.get("avstangda", [])
+        m.plats_vikt = tuple(d["plats_vikt"]) if d.get("plats_vikt") else None
         return m
+
+
+# ---------------- Plats: lär hur egen chans blandas med platspotten ----------------
+def _plats_tabell(df, p):
+    """En rad per häst: egen platschans (Harville), platspottens chans, platsodds och om hästen kom topp k."""
+    import strategy
+    delar = []
+    start = _grupper(df["lopp_id"].values)
+    slut = np.r_[start[1:], len(df)]
+    plac = pd.to_numeric(df.get("placering"), errors="coerce").values if "placering" in df else None
+    podds = pd.to_numeric(df.get("plats_odds"), errors="coerce").values if "plats_odds" in df else None
+    if plac is None or podds is None:
+        return pd.DataFrame()
+    for a, b in zip(start, slut):
+        k = config.plats_antal(b - a)
+        if k < 2:
+            continue
+        q = strategy.plats_marknad(list(podds[a:b]), k)
+        if q is None:
+            continue
+        v = plac[a:b]
+        delar.append(pd.DataFrame({"egen": strategy.topp_k(p[a:b], k), "pott": q, "odds": podds[a:b],
+                                   "topp": (v >= 1) & (v <= k)}))
+    return pd.concat(delar, ignore_index=True) if delar else pd.DataFrame()
+
+
+def anpassa_plats(t):
+    """Logistisk regression: logit(topp k) ~ egen + pott. Returnerar (a, b, c) eller None vid för lite data."""
+    if t.empty or len(t) < 2000:
+        return None
+    lg = lambda x: np.log(np.clip(x, 1e-4, 0.999) / (1 - np.clip(x, 1e-4, 0.999)))
+    X = np.c_[lg(t.egen.values), lg(t.pott.values), np.ones(len(t))]
+    y = t.topp.values.astype(float)
+
+    def kostnad(w):
+        z = X @ w
+        p = 1 / (1 + np.exp(-z))
+        return (-np.sum(y * np.log(p + 1e-12) + (1 - y) * np.log(1 - p + 1e-12)) + 0.5 * w @ w,
+                X.T @ (p - y) + w)
+    w = minimize(kostnad, np.array([0.5, 0.5, 0.0]), jac=True, method="L-BFGS-B").x
+    return tuple(float(x) for x in w)
+
+
+def utvardera_plats(t, vikt):
+    """Platsspel på testloppen: Harville ensam mot blandningen med platspotten (10 kr per spel, +10 %)."""
+    import strategy
+    if t.empty:
+        return {}
+    ut = {}
+    y = t.topp.values
+    for namn, p in (("plats_egen", t.egen.values), ("plats_blandad", strategy.plats_blanda(t.egen.values, t.pott.values, vikt))):
+        p = np.clip(p, 1e-4, 0.999)
+        spel = (p * t.odds.values - 1 >= config.MIN_OVERVARDE) & (p >= config.MIN_SANNOLIKHET) & np.isfinite(t.odds.values)
+        n = int(spel.sum())
+        tillbaka = float(10 * t.odds.values[spel & y].sum())
+        ut[namn] = {"loglik": float(np.mean(np.where(y, np.log(p), np.log(1 - p)))), "spel": n,
+                    "insats": 10.0 * n, "tillbaka": tillbaka, "roi": (tillbaka - 10 * n) / (10 * n) if n else 0.0}
+    return ut
 
 
 def skriv_rapport(r, m):
@@ -256,6 +319,11 @@ def skriv_rapport(r, m):
             s = r[k]
             print(f"  övervärde > {k[9:]:>2} %: {s['spel']:5d} spel, insats {s['insats']:8.0f} kr, "
                   f"tillbaka {s['tillbaka']:8.0f} kr, ROI {s['roi']*100:+.1f} %")
+    if "plats_blandad" in r:
+        print("\nPlats på testloppen (10 kr per spel med +10 % övervärde):")
+        for k, namn in (("plats_egen", "bara Harville"), ("plats_blandad", "blandad med platspotten")):
+            s = r[k]
+            print(f"  {namn:24s} {s['spel']:5d} spel, ROI {s['roi']*100:+.1f} %, loglik {s['loglik']:.4f}")
     print("\nVad modellen lärt sig (positivt = ökar vinstchansen):")
     vikter = sorted(zip(FEATURES, m.w1), key=lambda t: -abs(t[1]))
     for namn, w in vikter[:12]:

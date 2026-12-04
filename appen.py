@@ -986,6 +986,10 @@ def sida_utveckling(df, data_dir, rapport, uppdaterad):
     # 0. Kort sagt: pengarna och vecka för vecka
     if len(r):
         html += _pengar_html(r, "Totalt sedan start")
+        try:
+            html += _facit_html(r)
+        except Exception as e:      # appen ska alltid byggas
+            print(f"  (facit i appen: {e})")
         rv = r.assign(vecka=pd.to_datetime(r.skapad).dt.strftime("v%V"), netto=r.utbetalning - r.insats)
         g = rv.groupby("vecka").agg(spel=("insats", "size"), satsat=("insats", "sum"), tillbaka=("utbetalning", "sum"),
                                     netto=("netto", "sum"), vunna=("status", lambda s: int((s == "vunnen").sum())))
@@ -1118,6 +1122,53 @@ def sida_utveckling(df, data_dir, rapport, uppdaterad):
     return skal("Utveckling", "utveckling.html", uppdaterad, html + "</section>")
 
 
+# ---------------- Ärligt facit ----------------
+LOPPSPEL_TYPER = ("Vinnare", "Plats", "Trio", "Tvilling", "Plats-pool", "Trio-pool", "Tvilling-pool")
+
+
+def _facit_html(r):
+    """Resultat utan tur: utan V-spelen och utan den största vinsten, plus träffar mot väntat per speltyp.
+    r = avgjorda spel."""
+    if not len(r):
+        return ""
+    netto = lambda d: float(d.utbetalning.sum() - d.insats.sum()) if len(d) else 0.0
+    lopp = r[r.typ.isin(LOPPSPEL_TYPER)]
+    vsp = r[~r.typ.isin(LOPPSPEL_TYPER)]
+    vinst = r.utbetalning - r.insats
+    storsta = r.loc[vinst.idxmax()] if len(r) and vinst.max() > 0 else None
+    utan_storsta = netto(r) - (float(storsta.utbetalning - storsta.insats) if storsta is not None else 0.0)
+    kort = lambda rubrik, belopp, under: (f'<div class="stat"><b class="{"up" if belopp >= 0 else "down"}">{krt(belopp)}</b>'
+                                          f'<span>{rubrik}<br>{under}</span></div>')
+    html = ('<div class="figur"><h3>Ärligt facit</h3><p class="note">En enda stor V-vinst kan få kassan att se '
+            'fin ut fast boten egentligen gissar sämre än oddsen. Här syns resultatet utan turen.</p><div class="stats">'
+            + kort("Allt", netto(r), f"{len(r)} spel")
+            + kort("Utan V-spel", netto(lopp), f"{len(lopp)} loppspel")
+            + kort("Utan största vinsten", utan_storsta,
+                   f"{escape(TYPNAMN.get(storsta.typ, storsta.typ))} {krt(float(storsta.utbetalning - storsta.insats))}" if storsta is not None else "")
+            + '</div>')
+    # Träffar mot väntat (bara loppspel – där betyder botens chans "vinner spelet")
+    rader, sum_t, sum_v = "", 0, 0.0
+    for typ, g in lopp.groupby("typ"):
+        c = pd.to_numeric(g.chans, errors="coerce")
+        if c.isna().all():
+            continue
+        t, v = int((g.status == "vunnen").sum()), float(c.clip(0, 1).sum())
+        sum_t, sum_v = sum_t + t, sum_v + v
+        dom = ("som väntat" if abs(t - v) <= max(1.5, 2 * math.sqrt(max(v, 0.25)))
+               else "färre än väntat" if t < v else "fler än väntat")
+        rader += (f'<tr><td>{escape(TYPNAMN.get(typ, typ))}</td><td>{len(g)}</td><td>{t}</td><td>{v:.1f}</td>'
+                  f'<td class="{"down" if dom == "färre än väntat" else "up" if dom == "fler än väntat" else ""}">{dom}</td></tr>')
+    if rader:
+        html += ('<table><tr><th>Spel</th><th>Antal</th><th>Träffar</th><th>Väntat</th><th></th></tr>' + rader + '</table>')
+        if sum_v >= 1:
+            html += (f'<div class="klartext"><p>🎯 Boten träffade <b>{sum_t}</b> gånger i loppspelen och räknade själv med '
+                     f'<b>{sum_v:.1f}</b>. ' + ("Den överskattar sig fortfarande – kalibreringen sänker chanserna mer framöver."
+                                                 if sum_t < sum_v * 0.8 else "Den är ungefär ärlig om sina chanser."
+                                                 if sum_t <= sum_v * 1.25 else "Den underskattar sig en aning.")
+                     + '</p></div>')
+    return html + '</div>'
+
+
 # ---------------- Lärdomar från förlorade spel ----------------
 def _lardomar_html(data_dir):
     import analys
@@ -1150,8 +1201,17 @@ def _lardomar_html(data_dir):
             f'<li><span>{escape(TYPNAMN.get(t, t))}<br><span class="note">{v["traffar"]} träffar på {v["spel"]} spel, '
             f'väntade {v["forvantat"]:.1f}</span></span><span class="r">chansen sänks {(1 - v["faktor"]) * 100:.0f} %</span></li>'
             for t, v in fs.items()) + "</ul>"
-    html += ('<p class="note" style="margin-top:10px">Träffar boten mer sällan än den tror i en speltyp sänks dess '
-             'chans där automatiskt (aldrig under hälften). Det går bara åt det försiktiga hållet.</p></div>')
+    kk = u.get("kalibrering_k") or {}
+    if kk:
+        html += "<p class=kicker style='margin-top:14px'>Hur mycket boten litar på sig själv</p><ul class=list>" + "".join(
+            f'<li><span>{escape(TYPNAMN.get(t, t))}<br><span class="note">{v["traffar"]} träffar på {v["spel"]} spel, '
+            f'väntade {v["forvantat"]:.1f} (efter kalibrering {v["forvantat_efter"]:.1f})</span></span>'
+            f'<span class="r">{v["k"] * 100:.0f} %</span></li>' for t, v in kk.items()) + "</ul>"
+    html += ('<p class="note" style="margin-top:10px">100 % = boten litar fullt på sin egen analys när den tror mer än '
+             'oddsen. Lägre = den har haft fel för ofta och lutar sig mer mot oddsen. Tror boten mer än '
+             f'{config.MAX_KVOT_SPEL:.0f} gånger så mycket som oddsen spelar den aldrig – så stora skillnader har nästan '
+             'alltid varit botens misstag. Insatserna räknas alltid på startkassan, så en tursam vinst inte gör '
+             'spelen större.</p></div>')
     # Varför förlorade huvudboten?
     o = (u.get("orsaker") or {}).get("huvud") or {}
     if o:

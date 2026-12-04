@@ -14,6 +14,10 @@ MAX_SYSTEM_ANDEL = 0.05         # max 5 % av bankrullen per V-system i papperssp
 MIN_OVERVARDE = 0.10            # spela bara om förväntat värde är minst +10 % (p * odds - 1 >= 0.10)
 MIN_OMSATTNING = 50000          # kr i vinnarpoolen innan boten litar på oddsen (tidiga odds är brus)
 MIN_SANNOLIKHET = 0.04          # ignorera hästar som modellen ger under 4 % chans (för osäkert)
+MAX_KVOT_SPEL = 2.0             # spela aldrig när boten tror mer än 2 gånger marknadens chans. Så stora skillnader
+                                # har i test nästan alltid varit botens misstag, inte värde (träffade långt under väntat)
+FAST_INSATSBAS = True           # True = insatsen räknas på startkassan, aldrig på en kassa som växt av tur.
+                                # Då mäter pappersspelet botens skicklighet och inte hur stor kassan råkat bli
 
 # ---- Automatläget (GitHub) ----
 SPELFONSTER_MIN = 14            # pappersspela lopp som startar inom så många minuter

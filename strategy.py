@@ -51,9 +51,18 @@ def topp_k(p, k):
     return ut
 
 
+def insatsbas(bankrulle):
+    """Kassan som insatsen räknas på. Med FAST_INSATSBAS aldrig mer än startkassan:
+    en kassa som blåsts upp av en tursam V-vinst ska inte ge större insatser."""
+    if getattr(config, "FAST_INSATSBAS", False):
+        return min(bankrulle, config.BANKRULLE_START)
+    return bankrulle
+
+
 def kelly_insats(p, odds, bankrulle):
     if odds <= 1:
         return 0
+    bankrulle = insatsbas(bankrulle)
     f = (p * odds - 1) / (odds - 1)
     insats = bankrulle * max(f, 0) * config.KELLY_ANDEL
     insats = min(insats, bankrulle * config.MAX_INSATS_ANDEL)
@@ -62,12 +71,40 @@ def kelly_insats(p, odds, bankrulle):
     return int(insats // 5 * 5)
 
 
+# ---------- Plats: blanda med platspotten ----------
+# Harville räknar platschansen bara ur vinnarchanserna. Test på 1 100 lopp visade att den då
+# överskattar långskott kraftigt: hästar med platsodds 15–40 kom topp 3 i 2 % av fallen, Harville
+# trodde 7 %. Platspottens egna odds vet mer, så chansen blandas med dem (vikter lärs vid träningen).
+PLATS_VIKT_STANDARD = (0.38, 0.71, 0.07)   # (egen, platspott, konstant) i logit – används tills modellen lärt egna
+
+
+def plats_marknad(plats_odds, k):
+    """Platspottens chans per häst ur platsoddsen (summerar till k = antal betalda platser)."""
+    o = np.array([x if (x is not None and isinstance(x, (int, float)) and math.isfinite(x) and x > 1) else np.nan
+                  for x in plats_odds], dtype=float)
+    if np.isnan(o).mean() > 0.5:
+        return None
+    inv = np.where(np.isnan(o), np.nanmin(1 / o), 1 / o)
+    return np.clip(inv / inv.sum() * k, 1e-3, 0.999)
+
+
+def plats_blanda(egen, pool, vikt=None):
+    """Blandad platschans: logit(p) = a·logit(egen) + b·logit(pott) + c."""
+    if pool is None:
+        return np.asarray(egen)
+    a, b, c = vikt or PLATS_VIKT_STANDARD
+    lg = lambda x: np.log(np.clip(x, 1e-4, 0.999) / (1 - np.clip(x, 1e-4, 0.999)))
+    return 1 / (1 + np.exp(-(a * lg(np.asarray(egen)) + b * lg(pool) + c)))
+
+
 # ---------- Vinnare / Plats ----------
-def vinnare_plats(lopp, p, bankrulle):
+def vinnare_plats(lopp, p, bankrulle, plats_vikt=None):
     """lopp = lista med rader (dict) för ett lopp, p = botens vinstchanser i samma ordning."""
     forslag = []
     k = config.plats_antal(len(lopp))
     pp = topp_k(p, k) if k else np.zeros(len(p))
+    if k:
+        pp = plats_blanda(pp, plats_marknad([r.get("plats_odds") for r in lopp], k), plats_vikt)
     for r, pv, pt in zip(lopp, p, pp):
         for typ, chans, odds in (("Vinnare", pv, r.get("odds")), ("Plats", pt, r.get("plats_odds"))):
             if not odds or not math.isfinite(odds) or chans < config.MIN_SANNOLIKHET:
