@@ -907,6 +907,18 @@ def _tankar(pr):
     return '<ol class="steg">' + "".join(f"<li>{s}</li>" for s in steg) + "</ol>"
 
 
+def _vader_text(v):
+    """' · 🌡 −3 °C · 🌧 2 mm · 💨 5 m/s' från SMHI (tomt om vädret saknas)."""
+    if not v or v.get("temp") is None:
+        return ""
+    t = f' · {"❄️" if v["temp"] < 0 else "🌡"} {v["temp"]:.0f} °C'.replace("-", "−")
+    if v.get("regn24"):
+        t += f' · 🌧 {v["regn24"]:.0f} mm'
+    if v.get("vind") is not None and v["vind"] >= 6:
+        t += f' · 💨 {v["vind"]:.0f} m/s'
+    return t
+
+
 def sida_lopp(program, uppdaterad):
     lopp = sorted((program or {}).get("lopp", {}).values(), key=lambda p: str(p["start"]))
     if not lopp:
@@ -931,7 +943,7 @@ def sida_lopp(program, uppdaterad):
                     rad += ' · <span class="tag up">värdespel finns</span>'
             html += (f'<details class="race"><summary><div class="rhead"><h3>Lopp {pr["nr"]}</h3>'
                      f'<span class="time">{str(pr["start"])[11:16]}</span></div>'
-                     f'<p class="note" style="margin:2px 0 0">{pr["distans"]} m {pr["startmetod"]} · {pr["antal"]} hästar</p>'
+                     f'<p class="note" style="margin:2px 0 0">{pr["distans"]} m {pr["startmetod"]} · {pr["antal"]} hästar{_vader_text(pr.get("vader"))}</p>'
                      f'<p class="plain" style="margin-top:4px">{rad}</p></summary><div class="rbody">'
                      f'<p class="note" style="margin-top:10px">{escape(pr.get("namn",""))}</p>'
                      f'<p class="plain">💭 <b>Så tänker boten om loppet</b></p>{_tankar(pr)}'

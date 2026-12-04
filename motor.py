@@ -302,6 +302,7 @@ def program_lopp(klient, modell, l, spel=None, rorelse=None, ai=None):
     return {"lopp_id": l["lopp_id"], "bana": l["bana"], "nr": l["nr"], "start": l["starttid"],
             "status": l.get("status"), "namn": rad0.get("loppnamn", ""), "distans": int(rad0["distans"]),
             "startmetod": "autostart" if rad0["auto"] else "voltstart", "antal": len(hastar),
+            "vader": {k: _num(rad0.get(k)) for k in ("temp", "regn24", "vind")},
             "omsattning": float(df["omsattning"].max() or 0), "hastar": hastar,
             "favorit": fav["nr"], "marknadsfavorit": mfav["nr"], "varde": [h["nr"] for h in varde[:3]]}
 

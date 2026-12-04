@@ -6,6 +6,7 @@ Läs KUNSKAP.md för varför varje sak spelar roll.
 import math
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 import config
@@ -31,6 +32,9 @@ FEATURES = [
     "rorelse", "rorelse_saknas", "ai_poang", "ai_saknas",
 ]
 # Egenskaper som saknar historik från start. Tills modellen sett nog med lopp används en försiktig förhandsvikt.
+from vader import VADER_FEATURES, lagg_till_egenskaper as _vader_egenskaper
+FEATURES = FEATURES + VADER_FEATURES
+
 FORHANDSVIKT = {"rorelse": 0.3, "ai_poang": 0.08}
 
 
@@ -104,6 +108,24 @@ def stat_ar(stats, ar):
     return years.get(str(ar)) or {}
 
 
+_VADER = {}
+
+
+def _vader_for(lopp, klient):
+    """SMHI-vädret vid banan (bara när boten hämtar data på riktigt, alltså med klient)."""
+    tom = {"temp": None, "regn24": None, "vind": None}
+    if klient is None or getattr(klient, "offline", False):
+        return tom
+    try:
+        import vader
+        if "v" not in _VADER:
+            _VADER["v"] = vader.Vader(str(klient.raw.parent))
+        return _VADER["v"].for_lopp(g(lopp, "track", "name"), lopp.get("startTime"))
+    except Exception as e:          # vädret får aldrig stoppa boten
+        print(f"  (SMHI-väder: {e})")
+        return tom
+
+
 def rader_fran_spel(spel, speltyp=None, klient=None, rorelse=None, ai=None):
     """En rad per (lopp, häst) ur ett spel-JSON.
     klient: hämtar hästarnas formrader. rorelse/ai: {(lopp_id, nr): värde} från vaktläget."""
@@ -119,6 +141,7 @@ def rader_fran_spel(spel, speltyp=None, klient=None, rorelse=None, ai=None):
         auto = 1 if lopp.get("startMethod") == "auto" else 0
         distans = lopp.get("distance") or 2140
         starter = [s for s in lopp.get("starts", []) if not s.get("scratched")]
+        vd = _vader_for(lopp, klient)
         n = len(starter)
         for s in starter:
             hast = s.get("horse", {})
@@ -208,6 +231,7 @@ def rader_fran_spel(spel, speltyp=None, klient=None, rorelse=None, ai=None):
                              else "barfota fram" if g(hast, "shoes", "front", "hasShoe") is False
                              else "barfota bak" if g(hast, "shoes", "back", "hasShoe") is False else ""),
                 "loppnamn": lopp.get("name", ""),
+                "temp": vd["temp"], "regn24": vd["regn24"], "vind": vd["vind"],
                 "hast_id": hast.get("id"), "kusk_id": g(s, "driver", "id"), "bana_id": g(lopp, "track", "id"),
                 # --- marknad (vad spelarna tror) ---
                 "odds": vodds, "plats_odds": podds / 100 if podds else None,
@@ -237,6 +261,10 @@ def fyll_relativa(df):
 
 def forbered_X(df, medel=None, std=None):
     """Fyll saknade värden och standardisera. Returnerar X, medel, std."""
+    df = _vader_egenskaper(df.copy())
+    for c in FEATURES:
+        if c not in df:
+            df[c] = np.nan
     X = df[FEATURES].apply(pd.to_numeric, errors="coerce").astype(float)
     if medel is None:
         medel = X.mean().fillna(0.0)

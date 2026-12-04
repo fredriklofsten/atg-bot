@@ -22,5 +22,13 @@
   "loglik_marknad": -1.7163924884189128,
   "loglik_bot": -1.7130716604794622,
   "loglik_fundamental": -1.926715700849527
+ },
+ {
+  "datum": "2026-12-04",
+  "antal_lopp": 5736,
+  "testlopp": 1148,
+  "loglik_marknad": -1.7163924884189128,
+  "loglik_bot": -1.71307166046133,
+  "loglik_fundamental": -1.9267157006295546
  }
 ]

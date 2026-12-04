@@ -18,6 +18,7 @@ import pandas as pd
 
 from features import FEATURES
 from model import Modell, rena_lopp
+from vader import VADER_FEATURES
 
 PLANFIL = Path("data/forskning_plan.json")
 DAGBOK = Path("data/labbdagbok.json")
@@ -31,6 +32,7 @@ GRUPPER = {
     "bana": ["tung_bana", "vinterbana", "hemmabana"],
     "spar": ["spar_inner", "spar_ytter", "andra_led", "volt_spar_dalig"],
     "pengar": ["log_intjanat", "log_per_start", "startpoang"],
+    "vader": list(VADER_FEATURES),
 }
 
 # Idéerna testas i tur och ordning, en per vecka. Varje idé är en ändring mot nuvarande inställningar.
@@ -43,6 +45,9 @@ HYPOTESER = [
     {"id": "utan_bana", "text": "Banans skick och hemmabana tillför inget (ta bort dem)", "bort": "bana"},
     {"id": "utan_spar", "text": "Spåren tillför inget utöver oddsen (ta bort dem)", "bort": "spar"},
     {"id": "utan_pengar", "text": "Intjänade pengar tillför inget utöver oddsen (ta bort dem)", "bort": "pengar"},
+    # Testat 2026-12-04: sämre (november −0,042, bättre 3 av 5 månader). Kylan fanns inte i träningsdatan.
+    # Testas igen när en hel vinter med väder finns.
+    {"id": "med_vader", "text": "SMHI-vädret (kyla, regn, vind) gör boten bättre", "pa": "vader", "tidigast": "2027-03-02"},
 ]
 
 KRAV = {"min_forbattring": 0.002, "min_manader_battre": 4, "antal_manader": 5}
@@ -50,8 +55,12 @@ KRAV = {"min_forbattring": 0.002, "min_manader_battre": 4, "antal_manader": 5}
 
 def las_installningar():
     if INSTALLNINGAR.exists():
-        return json.loads(INSTALLNINGAR.read_text(encoding="utf-8"))
-    return {"l2": 1.0, "avstangda": []}
+        inst = json.loads(INSTALLNINGAR.read_text(encoding="utf-8"))
+    else:
+        inst = {"l2": 1.0, "avstangda": []}
+    if not inst.get("vader_pa"):       # vädret är avstängt tills AI-forskaren visat att det hjälper
+        inst["avstangda"] = sorted(set(inst.get("avstangda", [])) | set(VADER_FEATURES))
+    return inst
 
 
 def _dagbok():
@@ -61,7 +70,9 @@ def _dagbok():
 def planera():
     """Välj veckans hypotes och skriv ner reglerna innan något testas."""
     gjorda = {d["id"] for d in _dagbok()}
-    kvar = [h for h in HYPOTESER if h["id"] not in gjorda] or HYPOTESER   # alla gjorda -> börja om
+    idag = date.today().isoformat()
+    redo = [h for h in HYPOTESER if h.get("tidigast", "") <= idag]
+    kvar = [h for h in redo if h["id"] not in gjorda] or redo   # alla gjorda -> börja om
     h = kvar[0]
     plan = {"datum": date.today().isoformat(), **h, "matt": "snitt-loglik för vinnaren per lopp (botens slutliga chans)",
             "regel": (f"Införs bara om snittet förbättras med minst {KRAV['min_forbattring']} OCH idén är bättre "
@@ -78,6 +89,12 @@ def _variant(bas, h):
         v["l2"] = h["l2"]
     if "bort" in h:
         v["avstangda"] = sorted(set(v["avstangda"]) | set(GRUPPER[h["bort"]]))
+    if "pa" in h:
+        v["avstangda"] = sorted(set(v["avstangda"]) - set(GRUPPER[h["pa"]]))
+        if h["pa"] == "vader":
+            v["vader_pa"] = True
+    if bas.get("vader_pa"):
+        v["vader_pa"] = True
     return v
 
 

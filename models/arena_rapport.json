@@ -9,12 +9,12 @@
   "antal_lopp": 5736,
   "testlopp": 1148,
   "loglik_marknad": -1.7163924884189128,
-  "loglik_bot": -1.7130807500991527
+  "loglik_bot": -1.7130807500821277
  },
  "farsk": {
   "antal_lopp": 1491,
   "testlopp": 299,
-  "loglik_marknad": -1.7383694050892808,
-  "loglik_bot": -1.7280569797918033
+  "loglik_marknad": -1.7383694050892813,
+  "loglik_bot": -1.728056979791804
  }
 }

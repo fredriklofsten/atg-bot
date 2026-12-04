@@ -101,5 +101,8 @@ Marknaden (alla andra spelare) är mycket svår att slå, och ATG tar 15–35 % 
 
 Spela ansvarsfullt. Stödlinjen: 020-81 91 00.
 
+## Vädret (SMHI)
+Boten hämtar temperatur, regn senaste 24 h och vind från SMHI:s närmaste mätstation för varje lopp (gratis, `vader.py`). Vädret syns på fliken Lopp och sparas i datasetet. Det används **inte** i spådomarna ännu: testat 2026-12-04 blev boten sämre (november −0,042, bättre bara 3 av 5 månader), eftersom kyla aldrig fanns i träningsdatan. AI-forskaren testar igen tidigast 2 mars 2027, när en hel vinter finns. Vinner vädret då förs det in automatiskt.
+
 ## Hästregistret (fliken Hästar)
 Allt boten vet om varje häst: starter, formkurva, km-tider, stamtavla, tränare, ägare, nästa start och vad boten trodde inför loppen. Sparas i `docs/hastar/` och fylls på en gång per dag (kvällspasset). Då hämtas också resultatlistan för upp till 600 hästar till, först de som startar snart. Kör själv: `python bot.py register --hamta 200`.
