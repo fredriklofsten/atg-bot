@@ -390,5 +390,35 @@
    "vinnare": 2,
    "orsak": "Nära (precis utanför)"
   }
- ]
+ ],
+ "kalibrering_k": {
+  "Plats": {
+   "k": 0.7,
+   "spel": 25,
+   "traffar": 0,
+   "forvantat": 2.23,
+   "forvantat_efter": 1.91
+  },
+  "Plats-pool": {
+   "k": 0.85,
+   "spel": 28,
+   "traffar": 1,
+   "forvantat": 2.5,
+   "forvantat_efter": 2.33
+  },
+  "Trio": {
+   "k": 0.8,
+   "spel": 271,
+   "traffar": 3,
+   "forvantat": 4.32,
+   "forvantat_efter": 3.84
+  },
+  "Trio-pool": {
+   "k": 0.95,
+   "spel": 20,
+   "traffar": 0,
+   "forvantat": 0.25,
+   "forvantat_efter": 0.25
+  }
+ }
 }
