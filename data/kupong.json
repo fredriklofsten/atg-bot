@@ -662,6 +662,26 @@
     }
    ],
    "slut_tid": "18:40"
+  },
+  "2026-12-04_11_4": {
+   "bana": "Boden",
+   "nr": 4,
+   "start": "2026-12-04T18:53:00",
+   "forhand": [
+    {
+     "form": "Vinnare",
+     "val": "9",
+     "hast": "Eldbrand",
+     "insats": 50,
+     "odds": 3.58,
+     "lagsta_odds": 3.27,
+     "overvarde": 0.204
+    }
+   ],
+   "forhand_tid": "18:47",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
