@@ -604,6 +604,35 @@
    "beslut": "stryk",
    "slut": [],
    "slut_tid": "21:30"
+  },
+  "2026-12-04_19_2": {
+   "bana": "Kalmar",
+   "nr": 2,
+   "start": "2026-12-04T18:42:00",
+   "forhand": [
+    {
+     "form": "Plats",
+     "val": "4",
+     "hast": "Katja",
+     "insats": 50,
+     "odds": 13.33,
+     "lagsta_odds": 8.91,
+     "overvarde": 0.647
+    },
+    {
+     "form": "Plats",
+     "val": "10",
+     "hast": "Stamford",
+     "insats": 50,
+     "odds": 11.5,
+     "lagsta_odds": 8.67,
+     "overvarde": 0.459
+    }
+   ],
+   "forhand_tid": "18:34",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
