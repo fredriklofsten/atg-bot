@@ -900,6 +900,26 @@
     }
    ],
    "slut_tid": "21:12"
+  },
+  "2026-12-04_19_10": {
+   "bana": "Kalmar",
+   "nr": 10,
+   "start": "2026-12-04T21:33:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "9-8-10",
+     "hast": "",
+     "insats": 10,
+     "odds": 111.23,
+     "lagsta_odds": 93.42,
+     "overvarde": 0.31
+    }
+   ],
+   "forhand_tid": "21:24",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
