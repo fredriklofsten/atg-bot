@@ -305,6 +305,14 @@ def las_spelodds(data_dir="data", min_kvar=2.0, max_kvar=8.0):
     return ut
 
 
+def spara_dataset(df, fil):
+    """Spara med 5 decimaler – halverar filen (GitHub tar inte filer över 100 MB) utan att ändra något som spelar roll."""
+    flyt = df.select_dtypes("float").columns
+    df = df.copy()
+    df[flyt] = df[flyt].round(5)
+    df.to_csv(fil, index=False)
+
+
 def bygg_dataset(dagar, data_dir="data", offline=False, visa=True):
     """Hämtar alla färdiga lopp för angivna dagar och sparar data/dataset.csv."""
     klient = ATGKlient(data_dir, offline=offline)
@@ -326,5 +334,5 @@ def bygg_dataset(dagar, data_dir="data", offline=False, visa=True):
         gammal = pd.read_csv(ut)
         df = pd.concat([gammal, df]).drop_duplicates(["lopp_id", "nr"], keep="last")
     df = df.sort_values(["datum", "lopp_id", "nr"])
-    df.to_csv(ut, index=False)
+    spara_dataset(df, ut)
     return df

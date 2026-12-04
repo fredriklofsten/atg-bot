@@ -126,7 +126,7 @@ def kor(df=None):
         return None
     plan = json.loads(PLANFIL.read_text(encoding="utf-8"))
     if df is None:
-        df = pd.read_csv("data/dataset.csv")
+        df = pd.read_csv("data/dataset.csv", low_memory=False)
     df = rena_lopp(df)
     for c in FEATURES:
         if c not in df:

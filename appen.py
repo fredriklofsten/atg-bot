@@ -1,5 +1,5 @@
 """
-Bygger webbappen i docs/ av botens data: Översikt, Kupong, Lopp, Veckan, Arenan, Utveckling och Hjälp.
+Bygger webbappen i docs/ av botens data: Översikt, Kupong, Lopp, Veckan, Hästar, Arenan, Facit (utveckling) och Hjälp.
 Rena HTML-filer – GitHub Pages visar dem i mobilen.
 """
 import json
@@ -82,7 +82,9 @@ p{margin:0 0 12px;max-width:62ch}
 .legend{font-size:13px;color:var(--soft);display:flex;gap:14px;margin-top:6px}
 .legend i{display:inline-block;width:12px;height:8px;border-radius:3px;background:var(--acc);margin-right:5px}
 .legend u{display:inline-block;width:3px;height:12px;background:var(--gold);margin-right:5px;vertical-align:-2px}
-table.nw td,table.nw th{white-space:nowrap}
+table.nw td,table.nw th{white-space:nowrap;padding:8px 4px}
+table.nw{font-size:14px}
+.tabwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 table{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px;font-variant-numeric:tabular-nums}
 th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}
 th:first-child,td:first-child{text-align:left}
@@ -1331,7 +1333,7 @@ def sida_arena(df, gissn, uppdaterad):
                 f'<td>{roi}{spann}</td><td>{t["netto"]:+.0f}</td></tr>')
     html += ('<div class="figur"><h3>Ställning</h3><p class="note">Rättade spel, andel träffar och avkastning. '
              '± är slumpens spelrum: ligger botens avkastning inom det är skillnaden mot noll inte bevisad.</p>'
-             f'<table class="nw"><tr><th>Bot</th><th>Spel</th><th>Träff</th><th>Avkastning</th><th>Netto kr</th></tr>{tab}</table></div>')
+             f'<div class="tabwrap"><table class="nw"><tr><th>Bot</th><th>Spel</th><th>Träff</th><th>Avkastning</th><th>Netto</th></tr>{tab}</table></div></div>')
 
     # 3. Kassa dag för dag för de bästa och måttstockarna
     r = df[df.status.isin(["vunnen", "förlorad"])].copy()
@@ -1537,7 +1539,8 @@ def sida_hjalp(uppdaterad):
          "slump. Är en bot +5 % ± 20 % är den inte bevisat bra än."),
         ("📈 Slog boten slutoddset?", "Om oddset sjunker efter att boten spelat har fler spelare satsat på samma häst efteråt. "
          "Då höll marknaden med boten – ett tidigt tecken på att den är smart, innan vinsterna hunnit visa det."),
-        ("Vad gör boten?", f"Tre gånger om dagen (09:40, 14:10, 18:40) startar den ett vaktpass. Från 30 minuter före varje "
+        ("Vad gör boten?", f"Hela tävlingsdagen vaktar den loppen (GitHub väcker den var 20:e minut, så ett sent eller "
+         "missat pass tas igen direkt). Från 30 minuter före varje "
          f"svenskt travlopp kollar den oddsen varje minut. {config.SPELA_FORE_MIN} minuter före start räknar den ut varje hästs chans "
          "och spelar med låtsaspengar om oddset är för bra för att stämma. Efter loppet rättar den sig själv."),
         ("Hur läser jag startlistan?", "Varje häst visar kusk och tränare, kön och ålder, spår och distans, rekord (km-tid, "
@@ -1556,13 +1559,22 @@ def sida_hjalp(uppdaterad):
          "vinnaroddsen säger att den borde. Då spelar boten utan att behöva lita på sin egen spådom."),
         ("▲ Spelas ner", "Oddset har sjunkit de senaste minuterna, alltså strömmar pengar in på hästen. Sena pengar kommer ofta "
          "från folk som vet något. ▼ betyder tvärtom."),
-        ("AI-betyg", "Claude läser ATG:s korta kommentar om hästen och ger −2 till +2."),
+        ("AI-betyg", "Claude läser ATG:s korta kommentar om hästen och ger −2 till +2. Används med försiktig vikt tills "
+         "det finns 300 lopp med betyg – då lär sig boten själv hur mycket betyget är värt."),
         ("Streck och spikkandidat", "Streck = hur stor andel av V-spelarna som valt hästen. Har en häst högre chans än streck "
          "är den understreckad, och vinner den delar färre på potten. Spikkandidat = boten ger hästen minst 45 % chans."),
         ("Värdeindex och jackpott", "Hur mycket bättre botens V-system är än genomsnittsspelarens. ATG tar 35 % på V-spel, "
          "så det behövs ungefär 1,5 för att gå plus. På jackpottdagar finns extra pengar i potten och kravet blir lägre."),
         ("Grafen 'Stämmer botens chanser?'", "När boten säger 20 % ska ungefär var femte sådan häst vinna. Ligger prickarna "
          "nära den streckade linjen är boten ärlig om sina chanser."),
+        ("🎯 Kalibrering och tak", f"Boten lär sig per spelform hur mycket den kan lita på sig själv när den tror mer än "
+         f"oddsen. Tror den mer än {config.MAX_KVOT_SPEL:.0f} gånger oddsens chans spelar den aldrig – så stora skillnader "
+         "har nästan alltid varit botens misstag. Insatsen räknas alltid på startkassan, så tursamma vinster gör inte "
+         "spelen större."),
+        ("🐴 Hästregistret", "Allt boten vet om varje häst: starter, form, km-tider, stamtavla och vad boten trodde inför "
+         "loppen. Sök på namnet under Hästar. Fylls på varje kväll."),
+        ("🌦 Vädret", "Temperatur, regn senaste dygnet och vind från SMHI:s närmaste station visas vid varje lopp. Boten "
+         "använder det inte i sina chanser ännu – det testas igen i mars när en hel vinter med väder finns."),
         ("Varför spelar boten så sällan?", "De flesta lopp saknar värde. ATG tar 15–35 % av varje insats, så den som spelar "
          "på allt förlorar. Att avstå är en del av strategin."),
         ("Vad är Arenan?", "Flera bottar spelar Vinnare på exakt samma lopp med 10 kr per spel och låtsaspengar. De skiljer sig "

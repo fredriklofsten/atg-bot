@@ -264,16 +264,18 @@ def cmd_vakt(a):
         klara = set(pd.read_csv(rf).lopp_id) if rf.exists() else set()
         status_lopp = {l["lopp_id"]: l for l in lopp_i_kalender(kal)}
         nya = []
-        for lid in set(pd.read_csv(pf).lopp_id) - klara:
+        saknas = sorted(set(pd.read_csv(pf).lopp_id) - klara)
+        gamla = [lid for lid in saknas if lid[:10] < idag][:30]   # lopp som avgjordes efter att ett pass slutat
+        for lid in [x for x in saknas if x[:10] == idag] + gamla:
             l = status_lopp.get(lid)
-            if not l or l["status"] != "results":
+            if lid[:10] == idag and (not l or l["status"] != "results"):
                 continue
-            sp = klient.spel(f"vinnare_{lid}", farsk=True)
+            sp = klient.spel(f"vinnare_{lid}", farsk=lid[:10] == idag)
             vinn = [st["number"] for lp in (sp or {}).get("races", []) for st in lp.get("starts", [])
                     if (st.get("result") or {}).get("place") == 1]
             if vinn:
                 nya.append({"lopp_id": lid, "vinnare": vinn[0]})
-                if lid in program["lopp"]:
+                if l and lid in program["lopp"]:
                     try:
                         program["lopp"][lid] = motor.program_lopp(klient, modell, {**l}, spel=sp) or program["lopp"][lid]
                     except Exception as e:
@@ -461,7 +463,11 @@ def cmd_vakt(a):
             t_bygg = time.time()
         motor.sov(max(5, 60 - (time.time() - t0) * motor._fart()))
     spara_allt(f"Vakt {motor.nu():%F %H:%M}")
-    if not lopp_i_kalender(kal) or all(l["status"] == "results" for l in lopp_i_kalender(kal)):
+    klar = not lopp_i_kalender(kal) or all(l["status"] == "results" for l in lopp_i_kalender(kal))
+    if klar and not status.get("resultat_skickat"):   # bara en gång per dag, även om fler körningar startar
+        status["resultat_skickat"] = True
+        statusfil.write_text(json.dumps(status, ensure_ascii=False), encoding="utf-8")
+        _git_spara(f"Vakt {motor.nu():%F %H:%M} – dagen klar")
         idag_spel = kassa.df[kassa.df.skapad.astype(str).str.startswith(idag)]
         r = idag_spel[idag_spel.status != "öppen"]
         if len(r):
@@ -481,17 +487,18 @@ def cmd_kupong_ova(a):
 
 
 def cmd_veckotraning(a):
-    """Måndagar: hämta förra veckans lopp och träna om modellen."""
-    from datetime import datetime
-    rapport = Path("models/rapport.json")
-    if not a.tvinga and rapport.exists():
-        import json
-        senast = json.loads(rapport.read_text(encoding="utf-8")).get("datum", "2000-01-01")
-        if (date.today() - date.fromisoformat(senast)).days < 7:
-            print("Tränade senast", senast, "– hoppar över.")
-            return
-    a.dagar = 8
-    cmd_samla(a)
+    """Måndagar: hämta loppen sedan sist och träna om modellen.
+    Hur långt tillbaka styrs av datasetets senaste dag (inte av när modellen tränades), så att
+    inga dagar faller bort om boten tränats om mitt i veckan eller en måndag missats."""
+    fil = Path(DATA) / "dataset.csv"
+    senast = None
+    if fil.exists():
+        senast = pd.read_csv(fil, usecols=["datum"]).datum.max()
+    if senast and not a.tvinga and (date.today() - date.fromisoformat(str(senast)[:10])).days <= 2:
+        print("Datasetet är redan aktuellt till", senast, "– hoppar över insamlingen.")
+    else:
+        a.dagar = min(45, (date.today() - date.fromisoformat(str(senast)[:10])).days + 1) if senast else 8
+        cmd_samla(a)
     cmd_trana(a)
 
 

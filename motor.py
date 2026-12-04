@@ -213,9 +213,15 @@ def ai_betyg(klient, lopp_id, hastar):
     try:
         r = requests.post("https://api.anthropic.com/v1/messages", timeout=40, headers={
             "x-api-key": nyckel, "anthropic-version": "2023-06-01", "content-type": "application/json"},
-            json={"model": config.AI_MODELL, "max_tokens": 300, "messages": [{"role": "user", "content": fraga}]})
-        r.raise_for_status()
-        return tolka_ai_svar(r.json()["content"][0]["text"])
+            json={"model": config.AI_MODELL, "max_tokens": 1000, "messages": [{"role": "user", "content": fraga}]})
+        if r.status_code != 200:
+            print(f"  (AI-betyg: svar {r.status_code}: {r.text[:200]})")
+            return {}
+        # Svaret kan innehålla flera block (t.ex. tänkande först) – läs bara textblocken
+        text = "".join(b.get("text", "") for b in r.json().get("content", []) if b.get("type") == "text")
+        if not text:
+            print(f"  (AI-betyg: ingen text i svaret, block: {[b.get('type') for b in r.json().get('content', [])]})")
+        return tolka_ai_svar(text)
     except Exception as e:
         print(f"  (AI-betyg misslyckades: {e})")
         return {}

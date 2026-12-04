@@ -1,10 +1,12 @@
 name: ATG-boten
 on:
   schedule:
-    # Tre vaktpass per dag (svensk vintertid). Varje pass kollar odds varje minut i 4,5 timmar.
-    - cron: "40 8 * * *"    # 09:40
-    - cron: "10 13 * * *"   # 14:10
-    - cron: "40 17 * * *"   # 18:40
+    # GitHub startar schemalagda körningar ofta 1–4 timmar sent och hoppar ibland över dem helt.
+    # Därför väcks boten var 20:e minut 08:00–21:40 (svensk vintertid). Bara en körning åt gången:
+    # medan ett pass vaktar står högst en till i kö (äldre köade avbryts av GitHub – det är meningen).
+    # Ett pass vaktar tills dagens sista lopp är klart (max 5,5 h), sedan tar nästa i kön över direkt.
+    # Finns inga fler lopp idag avslutas körningen på någon minut.
+    - cron: "*/20 7-20 * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -15,16 +17,16 @@ concurrency:
 jobs:
   kor:
     runs-on: ubuntu-latest
-    timeout-minutes: 330
+    timeout-minutes: 350
     env:
       TZ: Europe/Stockholm
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       NTFY_AMNE: ${{ secrets.NTFY_AMNE }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main          # alltid senaste versionen, även om körningen stått i kö
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -35,8 +37,11 @@ jobs:
           git config user.name "atg-boten"
           git config user.email "atg-boten@users.noreply.github.com"
       - name: Måndag förmiddag – lär om och låt AI-forskaren testa veckans idé
+        # Ett fel här får aldrig stoppa vaktandet: steget får misslyckas, och det körs bara en gång per måndag
+        continue-on-error: true
         run: |
-          if [ "$(date +%u)" = "1" ] && [ "$(date +%H)" -lt 12 ]; then
+          if [ "$(date +%u)" = "1" ] && [ "$(date +%H)" -lt 12 ] && [ "$(cat data/senaste_mandag.txt 2>/dev/null)" != "$(date +%F)" ]; then
+            date +%F > data/senaste_mandag.txt
             python bot.py veckotraning
             python bot.py forska planera
             python bot.py forska kor
@@ -44,12 +49,12 @@ jobs:
             python bot.py arena-trana
           fi
       - name: Vakta loppen
-        run: python bot.py vakt --timmar 4.5
+        run: python bot.py vakt --timmar 5.5
       - name: Hästregistret – spara allt om hästarna och hämta fler hästars resultat
         if: always()
         run: |
           # en gång per dag (kvällspasset), så att git-historiken inte växer i onödan
-          if [ "$(date +%H)" -ge 17 ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          if [ "$(date +%H)" -ge 17 ] && ! grep -q "\"uppdaterad\":\"$(date +%F)\"" docs/hastar/index.json; then
             python bot.py register --hamta 600 || true
           fi
       - name: Spara resultat
@@ -61,7 +66,7 @@ jobs:
           git push -q
       - name: Larma om något gick fel
         if: failure()
-        uses: actions/github-script@v7
+        uses: actions/github-script@v8
         with:
           script: |
             const titel = `ATG-boten kraschade ${new Date().toISOString().slice(0, 10)}`;
