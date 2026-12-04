@@ -680,6 +680,37 @@
    ],
    "forhand_tid": "18:47",
    "svar": null,
+   "beslut": "spela",
+   "slut": [
+    {
+     "form": "Vinnare",
+     "val": "9",
+     "hast": "Eldbrand",
+     "insats": 50,
+     "odds": 3.33,
+     "lagsta_odds": 3.05,
+     "overvarde": 0.202
+    }
+   ],
+   "slut_tid": "18:51"
+  },
+  "2026-12-04_19_3": {
+   "bana": "Kalmar",
+   "nr": 3,
+   "start": "2026-12-04T19:05:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "5-2-6",
+     "hast": "",
+     "insats": 10,
+     "odds": 72.21,
+     "lagsta_odds": 45.15,
+     "overvarde": 0.759
+    }
+   ],
+   "forhand_tid": "18:51",
+   "svar": null,
    "beslut": null,
    "slut": []
   }
