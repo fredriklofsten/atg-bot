@@ -14,7 +14,7 @@ Boten spelar **bara med låtsaspengar** och rättar sig själv. Läs `KUNSKAP.md
 
 ## Appen (körs automatiskt på GitHub)
 
-GitHub väcker boten var 20:e minut 08:00–21:40 (GitHub startar ofta schemalagda körningar timmar för sent eller hoppar över dem, så täta väckningar gör att inget pass missas). Ett pass vaktar tills dagens sista lopp är klart, max 5,5 timmar, och bara ett pass körs åt gången. Under passen kollar boten varje minut:
+Boten väcker sig själv: sist i varje körning sover väckarklockan (`vackarklocka.py`) tills det är 30 minuter kvar till nästa svenska travlopp (måndag 2,5 timmar, så att omträningen hinner) och startar då nästa körning. GitHubs eget schema (var 20:e minut 08:00–21:40) finns kvar bara som reserv, eftersom det ofta startar timmar för sent eller inte alls. Ett pass vaktar tills dagens sista lopp är klart, max 5,5 timmar, och bara ett pass körs åt gången. Under passen kollar boten varje minut:
 
 - **Oddsrörelser:** från 30 min före start loggas vinnaroddsen varje minut. Hästar som spelas ner ("smarta pengar") syns i appen och påverkar chansen.
 - **AI-betyg:** Claude läser ATG:s kommentar om varje häst och ger −2 till +2. Kräver hemligheten `ANTHROPIC_API_KEY`.

@@ -1,21 +1,28 @@
 name: ATG-boten
 on:
+  # Boten väcker sig själv: sist i varje körning sover jobbet "vacka" tills det är 30 min kvar
+  # till nästa lopp (måndag 2,5 h för omträningen) och startar sedan nästa körning (vackarklocka.py).
+  # GitHubs eget schema nedan är bara reserv om kedjan någon gång bryts – det startar ofta timmar
+  # för sent eller inte alls. Bara en körning åt gången: högst en till står i kö, äldre köade
+  # avbryts av GitHub, så det blir aldrig fler än en kedja.
   schedule:
-    # GitHub startar schemalagda körningar ofta 1–4 timmar sent och hoppar ibland över dem helt.
-    # Därför väcks boten var 20:e minut 08:00–21:40 (svensk vintertid). Bara en körning åt gången:
-    # medan ett pass vaktar står högst en till i kö (äldre köade avbryts av GitHub – det är meningen).
-    # Ett pass vaktar tills dagens sista lopp är klart (max 5,5 h), sedan tar nästa i kön över direkt.
-    # Finns inga fler lopp idag avslutas körningen på någon minut.
     - cron: "*/20 7-20 * * *"
   workflow_dispatch:
+    inputs:
+      vanta:
+        description: "Bara sova vidare (sätts av väckarklockan – lämna avbockad)"
+        type: boolean
+        default: false
 permissions:
   contents: write
   issues: write
+  actions: write     # för att väckarklockan ska kunna starta nästa körning
 concurrency:
   group: atg-boten
   cancel-in-progress: false
 jobs:
   kor:
+    if: ${{ !inputs.vanta }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     env:
@@ -23,6 +30,8 @@ jobs:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       NTFY_AMNE: ${{ secrets.NTFY_AMNE }}
     steps:
+      - name: Starttid
+        run: echo "PASS_START=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v5
         with:
           ref: main          # alltid senaste versionen, även om körningen stått i kö
@@ -40,7 +49,7 @@ jobs:
         # Ett fel här får aldrig stoppa vaktandet: steget får misslyckas, och det körs bara en gång per måndag
         continue-on-error: true
         run: |
-          if [ "$(date +%u)" = "1" ] && [ "$(date +%H)" -lt 12 ] && [ "$(cat data/senaste_mandag.txt 2>/dev/null)" != "$(date +%F)" ]; then
+          if [ "$(date +%u)" = "1" ] && [ "$(cat data/senaste_mandag.txt 2>/dev/null)" != "$(date +%F)" ]; then
             date +%F > data/senaste_mandag.txt
             python bot.py veckotraning
             python bot.py forska planera
@@ -49,7 +58,10 @@ jobs:
             python bot.py arena-trana
           fi
       - name: Vakta loppen
-        run: python bot.py vakt --timmar 5.5
+        # max 5,5 h totalt för passet (jobbet stoppas efter 350 min), så måndagens omträning räknas av
+        run: |
+          TIMMAR=$(python -c "import time,os; print(round(max(0.5, 5.5 - (time.time()-int(os.environ['PASS_START']))/3600), 2))")
+          python bot.py vakt --timmar "$TIMMAR"
       - name: Hästregistret – spara allt om hästarna och hämta fler hästars resultat
         if: always()
         run: |
@@ -75,3 +87,28 @@ jobs:
             const url = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
             await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo, title: titel,
               body: `En körning misslyckades, så appen uppdaterades inte.\n\nSe felet här: ${url}\n\nSkicka länken till Claude så fixar vi det.`});
+
+  vacka:
+    # Väckarklockan: körs efter varje pass (även om det kraschade) och startar nästa i rätt tid
+    needs: kor
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      TZ: Europe/Stockholm
+      KOR_RESULTAT: ${{ needs.kor.result }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          sparse-checkout: |
+            vackarklocka.py
+            config.py
+            data/senaste_mandag.txt
+          sparse-checkout-cone-mode: false
+      - id: klocka
+        run: python vackarklocka.py
+      - name: Starta nästa körning
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run main.yml --ref main -R "${{ github.repository }}" -f vanta=${{ steps.klocka.outputs.vanta }}

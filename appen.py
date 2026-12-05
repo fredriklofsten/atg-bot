@@ -1539,8 +1539,8 @@ def sida_hjalp(uppdaterad):
          "slump. Är en bot +5 % ± 20 % är den inte bevisat bra än."),
         ("📈 Slog boten slutoddset?", "Om oddset sjunker efter att boten spelat har fler spelare satsat på samma häst efteråt. "
          "Då höll marknaden med boten – ett tidigt tecken på att den är smart, innan vinsterna hunnit visa det."),
-        ("Vad gör boten?", f"Hela tävlingsdagen vaktar den loppen (GitHub väcker den var 20:e minut, så ett sent eller "
-         "missat pass tas igen direkt). Från 30 minuter före varje "
+        ("Vad gör boten?", f"Hela tävlingsdagen vaktar den loppen. Den väcker sig själv: när ett pass "
+         "är klart sover den tills det är 30 minuter kvar till nästa lopp och startar då nästa pass, så inga lopp missas. Från 30 minuter före varje "
          f"svenskt travlopp kollar den oddsen varje minut. {config.SPELA_FORE_MIN} minuter före start räknar den ut varje hästs chans "
          "och spelar med låtsaspengar om oddset är för bra för att stämma. Efter loppet rättar den sig själv."),
         ("Hur läser jag startlistan?", "Varje häst visar kusk och tränare, kön och ålder, spår och distans, rekord (km-tid, "
