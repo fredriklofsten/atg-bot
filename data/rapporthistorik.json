@@ -30,5 +30,15 @@
   "loglik_marknad": -1.7163924884189128,
   "loglik_bot": -1.71307166046133,
   "loglik_fundamental": -1.9267157006295546
+ },
+ {
+  "datum": "2026-12-05",
+  "antal_lopp": 6066,
+  "testlopp": 1214,
+  "loglik_marknad": -1.7067166326337428,
+  "loglik_bot": -1.7017298391992237,
+  "loglik_fundamental": -1.9101313620902898,
+  "bytt": true,
+  "varfor": "lika bra som den gamla på 1214 osedda lopp – den färskare modellen används"
  }
 ]
