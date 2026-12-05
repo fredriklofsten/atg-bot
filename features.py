@@ -313,19 +313,45 @@ def spara_dataset(df, fil):
     df.to_csv(fil, index=False)
 
 
-def bygg_dataset(dagar, data_dir="data", offline=False, visa=True):
-    """Hämtar alla färdiga lopp för angivna dagar och sparar data/dataset.csv."""
-    klient = ATGKlient(data_dir, offline=offline)
+def rader_for_dagar(dagar, klient, data_dir="data", visa=True):
+    """Alla färdiga lopp för angivna dagar som rader (en per häst)."""
     alla = []
+    loggar = las_loggar(data_dir)
     for i, dag in enumerate(dagar, 1):
         kal = klient.kalender(dag)
         lopp = [l for l in lopp_i_kalender(kal) if l["status"] == "results"]
         for l in lopp:
             spel = klient.spel(f"vinnare_{l['lopp_id']}")
-            alla.extend(rader_fran_spel(spel, "vinnare", klient, *las_loggar(data_dir)))
+            alla.extend(rader_fran_spel(spel, "vinnare", klient, *loggar))
         if visa:
-            print(f"  {dag}: {len(lopp)} lopp  ({i}/{len(dagar)})")
-    df = pd.DataFrame(alla)
+            print(f"  {dag}: {len(lopp)} lopp  ({i}/{len(dagar)})", flush=True)
+    return alla
+
+
+def las_dataset(data_dir="data"):
+    """Allt boten kan lära sig av: dataset.csv (senaste månaderna, växer varje dag) plus den
+    packade historiken i data/historik/ (ett år-månad-arkiv per fil, hämtat en gång)."""
+    delar = []
+    hist = Path(data_dir) / "historik"
+    if hist.exists():
+        for f in sorted(hist.glob("*.csv.gz")):
+            try:
+                delar.append(pd.read_csv(f, low_memory=False))
+            except pd.errors.EmptyDataError:
+                pass
+    fil = Path(data_dir) / "dataset.csv"
+    if fil.exists():
+        delar.append(pd.read_csv(fil, low_memory=False))
+    if not delar:
+        return pd.DataFrame()
+    df = pd.concat(delar, ignore_index=True).drop_duplicates(["lopp_id", "nr"], keep="last")
+    return df.sort_values(["datum", "lopp_id", "nr"]).reset_index(drop=True)
+
+
+def bygg_dataset(dagar, data_dir="data", offline=False, visa=True):
+    """Hämtar alla färdiga lopp för angivna dagar och sparar data/dataset.csv."""
+    klient = ATGKlient(data_dir, offline=offline)
+    df = pd.DataFrame(rader_for_dagar(dagar, klient, data_dir, visa))
     if df.empty:
         return df
     df = df.drop_duplicates(["lopp_id", "nr"])

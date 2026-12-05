@@ -455,3 +455,35 @@ def kor(klient, data_dir="data"):
     """Uppdatera analysen och lärdomarna. Returnerar (nya rader, lärdomar)."""
     n = uppdatera(klient, data_dir)
     return n, berakna(data_dir)
+
+
+def snabbkvitto(data_dir="data", min_kvot=1.10):
+    """Snabbaste måttet på om boten lär sig: rör sig oddsen åt botens håll fram till start?
+
+    För varje häst boten gillar (chans minst 10 % över oddsens chans när den bestämmer sig) jämförs
+    oddset 3 min före start med slutoddset. Sjunker det kom fler pengar på hästen i sista stund –
+    marknaden höll med boten. Hästar med låga och höga odds rör sig olika av sig själva, så varje
+    häst jämförs med alla hästar i samma oddsnivå. Använder botens prognos för ALLA hästar i alla
+    lopp (inte bara spelen), så det ger hundratals mätningar i veckan i stället för några få vinster."""
+    pf, df_fil = Path(data_dir) / "prognoser.csv", Path(data_dir) / "dataset.csv"
+    if not pf.exists() or not df_fil.exists():
+        return None
+    p = pd.read_csv(pf).drop_duplicates(["lopp_id", "nr"], keep="last")
+    slut = pd.read_csv(df_fil, usecols=["lopp_id", "nr", "odds"], low_memory=False).rename(columns={"odds": "slut"})
+    m = p.merge(slut, on=["lopp_id", "nr"])
+    m = m[(m.odds > 1) & (m.slut > 1) & (m.pm > 0)].copy()
+    if len(m) < 200:
+        return None
+    m["clv"] = np.log(m.odds / m.slut)
+    m["band"] = pd.qcut(np.log(m.odds), 10, labels=False, duplicates="drop")
+    m["res"] = m.clv - m.groupby("band").clv.transform("mean")
+    g = m[m.p / m.pm >= min_kvot].copy()
+    if len(g) < 30:
+        return None
+    se = float(g.res.std(ddof=1) / math.sqrt(len(g)))
+    g["vecka"] = pd.to_datetime(g.datum).dt.strftime("%G-%V")
+    veckor = [{"vecka": v, "hastar": int(len(x)), "snitt": round(float(x.res.mean()), 4)}
+              for v, x in g.groupby("vecka") if len(x) >= 20]
+    return {"hastar": int(len(g)), "snitt": round(float(g.res.mean()), 4), "se": round(se, 4),
+            "z": round(float(g.res.mean()) / se, 2) if se else 0.0,
+            "fran": str(g.datum.min())[:10], "till": str(g.datum.max())[:10], "veckor": veckor}

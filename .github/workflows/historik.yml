@@ -1,0 +1,78 @@
+name: Historik
+# Hämtar två års äldre lopp (från 2024-03-20) till data/historik/, en månad per fil.
+# Två jobb hämtar varannan månad samtidigt. Varje körning håller på i högst ~5 timmar och
+# startar sedan nästa körning själv tills allt är hämtat. Starta den en gång med "Run workflow".
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: atg-historik
+  cancel-in-progress: false
+jobs:
+  hamta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        del: [0, 1]
+    env:
+      TZ: Europe/Stockholm
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Sparade ATG-sidor från tidigare körningar (hästarnas resultat ändras inte bakåt)
+        uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: historik-raw-${{ matrix.del }}-${{ github.run_id }}
+          restore-keys: historik-raw-${{ matrix.del }}-
+      - name: Git-identitet
+        run: |
+          git config user.name "atg-boten"
+          git config user.email "atg-boten@users.noreply.github.com"
+      - name: Hämta historik (sparar och laddar upp efter varje månad)
+        run: python bot.py historik --timmar 4.6 --del ${{ matrix.del }} --av 2
+      - name: Ladda upp det som inte hann laddas upp
+        if: always()
+        run: |
+          git add data/historik
+          git commit -q -m "Historik (rest)" || exit 0
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase -X theirs origin main && git push -q && exit 0
+            sleep $((RANDOM % 20 + 5))
+          done
+          exit 1
+
+  fortsatt:
+    needs: hamta
+    # bara om hämtningen gick bra – annars stannar kedjan (ingen kraschloop), starta om för hand
+    if: ${{ needs.hamta.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - id: koll
+        run: python bot.py historik --timmar 0
+      - name: Starta nästa körning om något återstår
+        if: ${{ steps.koll.outputs.klar != 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sleep 60
+          gh workflow run historik.yml --ref main -R "${{ github.repository }}"

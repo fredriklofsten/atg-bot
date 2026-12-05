@@ -81,6 +81,7 @@ class Modell:
         self.l2 = config.L2_STRAFF
         self.avstangda = []     # egenskaper som AI-forskaren stängt av
         self.plats_vikt = None  # hur egen platschans blandas med platspotten (lärs i trana)
+        self.tranad_till = None # sista dagen modellen tränats på (för säkerhetsspärren)
 
     def _maskera(self, df):
         if not self.avstangda:
@@ -154,6 +155,7 @@ class Modell:
         rapport = self.utvardera(test)
         # Träna om steg 1 på allt utom testet så att modellen är så färsk som möjligt
         alla = df[df.lopp_id.isin(lopp[:n2])]
+        self.tranad_till = str(alla["datum"].max())[:10]
         Xa, self.medel, self.std = forbered_X(self._maskera(alla))
         self.w1 = anpassa_logit(Xa, alla["vann"].values, _grupper(alla["lopp_id"].values), self.l2)
         rapport["antal_lopp"] = int(len(lopp))
@@ -219,7 +221,8 @@ class Modell:
             "features": FEATURES, "w1": list(self.w1), "w2": list(self.w2),
             "medel": self.medel.to_dict(), "std": self.std.to_dict(), "antal_med": self.antal_med,
             "l2": self.l2, "avstangda": self.avstangda,
-            "plats_vikt": list(self.plats_vikt) if self.plats_vikt is not None else None},
+            "plats_vikt": list(self.plats_vikt) if self.plats_vikt is not None else None,
+            "tranad_till": self.tranad_till},
             indent=1), encoding="utf-8")
 
     @classmethod
@@ -233,6 +236,7 @@ class Modell:
         m.antal_med = d.get("antal_med", {})
         m.l2, m.avstangda = d.get("l2", config.L2_STRAFF), d.get("avstangda", [])
         m.plats_vikt = tuple(d["plats_vikt"]) if d.get("plats_vikt") else None
+        m.tranad_till = d.get("tranad_till")
         return m
 
 

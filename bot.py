@@ -51,27 +51,112 @@ def cmd_samla(a):
     print("Nästa steg: python bot.py trana")
 
 
-def cmd_trana(a):
+HISTORIK_START = "2024-03-20"   # två år före första dagen i dataset.csv
+
+
+def cmd_historik(a):
+    """Hämtar äldre lopp (två år bakåt) en månad i taget till data/historik/ÅÅÅÅ-MM.csv.gz.
+    Körs på GitHub tills allt är hämtat (workflow Historik). Redan hämtade månader hoppas över.
+    Skriver 'klar=true/false' till $GITHUB_OUTPUT."""
+    import os
+    import time
+    from features import rader_for_dagar, spara_dataset
+    t_start = time.time()
+    hist = Path(DATA) / "historik"
+    hist.mkdir(parents=True, exist_ok=True)
     fil = Path(DATA) / "dataset.csv"
-    if not fil.exists():
+    slut = date.fromisoformat(str(pd.read_csv(fil, usecols=["datum"]).datum.min())[:10]) if fil.exists() else date.today()
+    dag, manader = date.fromisoformat(HISTORIK_START), {}
+    while dag < slut:
+        manader.setdefault(dag.strftime("%Y-%m"), []).append(dag.isoformat())
+        dag += timedelta(days=1)
+    kvar = [m for m in manader if not (hist / f"{m}.csv.gz").exists()]
+    print(f"Historik: {len(manader) - len(kvar)} av {len(manader)} månader hämtade.")
+    klient = ATGKlient(DATA)
+    klient.hast_max_timmar = 10 ** 6
+    kvar = [m for i, m in enumerate(kvar) if i % a.av == a.del_]
+    for m in kvar:
+        if time.time() - t_start > a.timmar * 3600:
+            print("Tiden är slut för den här körningen – fortsätter i nästa.")
+            break
+        t0 = time.time()
+        df = pd.DataFrame(rader_for_dagar(manader[m], klient, DATA, visa=False))
+        if not df.empty:
+            df = df.drop_duplicates(["lopp_id", "nr"]).sort_values(["datum", "lopp_id", "nr"])
+        spara_dataset(df, hist / f"{m}.csv.gz")
+        print(f"  {m}: {df['lopp_id'].nunique() if len(df) else 0} lopp ({(time.time() - t0) / 60:.0f} min)", flush=True)
+        _git_spara(f"Historik {m}")
+    klar = all((hist / f"{m}.csv.gz").exists() for m in manader)
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+            f.write(f"klar={'true' if klar else 'false'}\n")
+    print("Hela historiken är hämtad." if klar else "Mer historik återstår.")
+
+
+def _jamfor_modeller(ny, gammal, test, gammal_till):
+    """Säkerhetsspärren: jämför ny och gammal modell på lopp som INGEN av dem tränats på
+    (testloppen efter den gamla modellens sista träningsdag). Returnerar (byt, förklaring, siffror)."""
+    test = test[test["datum"].astype(str) > str(gammal_till)]
+    n = int(test["lopp_id"].nunique())
+    if n < 50:
+        return True, f"bara {n} nya testlopp – för få för att jämföra, den nya modellen används", {"jamforda_lopp": n}
+    y = test["vann"].values == 1
+    lopp = test["lopp_id"].values[y]
+    ny_ll, gl_ll = np.log(ny.p_slutlig(test)[y]), np.log(gammal.p_slutlig(test)[y])
+    diff = pd.Series(ny_ll - gl_ll).groupby(lopp).sum()     # en siffra per lopp (vinnaren)
+    medel, se = float(diff.mean()), float(diff.std(ddof=1) / np.sqrt(len(diff))) if len(diff) > 1 else 0.0
+    siffror = {"jamforda_lopp": n, "loglik_ny": float(ny_ll.mean()), "loglik_gammal": float(gl_ll.mean()),
+               "skillnad": medel, "osakerhet": se}
+    if medel >= 0:
+        return True, f"den nya modellen gissade bättre än den gamla på {n} osedda lopp", siffror
+    if medel > -0.0005 or medel > -se:   # skillnaden är försumbar/slump – ta den färskare modellen
+        return True, f"lika bra som den gamla på {n} osedda lopp – den färskare modellen används", siffror
+    return False, f"den nya modellen gissade sämre än den gamla på {n} osedda lopp – den gamla behålls", siffror
+
+
+def cmd_trana(a):
+    from features import las_dataset
+    from model import rena_lopp
+    df = las_dataset(DATA)
+    if df.empty:
         sys.exit("Ingen data ännu. Kör först: python bot.py samla --dagar 60")
-    df = pd.read_csv(fil, low_memory=False)
     import forskare
+    import json
     inst = forskare.las_installningar()
     m = Modell()
     m.l2, m.avstangda = inst.get("l2", config.L2_STRAFF), inst.get("avstangda", [])
     rapport = m.trana(df)
-    m.spara(MODELL_FIL)
-    import json
     rapport["datum"] = date.today().isoformat()
+    # Säkerhetsspärr: byt bara modell om den nya inte är sämre än den gamla på lopp ingen av dem sett
+    byt, varfor, siffror = True, "ingen tidigare modell", {}
+    gammal = None
+    if Path(MODELL_FIL).exists():
+        try:
+            gammal = Modell.ladda(MODELL_FIL)
+        except SystemExit:
+            varfor = "den gamla modellen har andra egenskaper – den nya används"
+    if gammal is not None and not getattr(a, "utan_sparr", False):
+        if gammal.tranad_till:
+            d = rena_lopp(df)
+            lopp = d["lopp_id"].unique()
+            test = d[d.lopp_id.isin(lopp[int(len(lopp) * 0.8):])].copy()
+            byt, varfor, siffror = _jamfor_modeller(m, gammal, test, gammal.tranad_till)
+        else:
+            varfor = "den gamla modellen saknar träningsdatum – den nya används"
+    print(("BYTER MODELL: " if byt else "BEHÅLLER GAMLA MODELLEN: ") + varfor)
+    rapport["sparr"] = {"bytt": bool(byt), "varfor": varfor, **siffror}
+    hist = Path(DATA) / "rapporthistorik.json"
+    h = json.loads(hist.read_text(encoding="utf-8")) if hist.exists() else []
+    rad = {k: rapport[k] for k in ("datum", "antal_lopp", "testlopp", "loglik_marknad", "loglik_bot", "loglik_fundamental")}
+    rad["bytt"], rad["varfor"] = bool(byt), varfor
+    h = [x for x in h if x.get("datum") != rapport["datum"]] + [rad]
+    hist.write_text(json.dumps(h, ensure_ascii=False, indent=1), encoding="utf-8")
+    if not byt:
+        return
+    m.spara(MODELL_FIL)
     rapport["vikter"] = dict(zip(m.features_namn(), [float(w) for w in m.w1]))
     rapport["blandning"] = [float(m.w2[0]), float(m.w2[1])]
     Path("models/rapport.json").write_text(json.dumps(rapport, ensure_ascii=False, indent=1), encoding="utf-8")
-    hist = Path(DATA) / "rapporthistorik.json"
-    h = json.loads(hist.read_text(encoding="utf-8")) if hist.exists() else []
-    h = [x for x in h if x.get("datum") != rapport["datum"]] + [{k: rapport[k] for k in (
-        "datum", "antal_lopp", "testlopp", "loglik_marknad", "loglik_bot", "loglik_fundamental")}]
-    hist.write_text(json.dumps(h, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"\nModellen sparad i {MODELL_FIL}. Nästa steg: python bot.py tips")
 
 
@@ -518,7 +603,8 @@ def cmd_arena_trana(a):
     if not fil.exists():
         sys.exit("Ingen data ännu. Kör först: python bot.py samla --dagar 60")
     print("Tränar arenans modellvarianter:")
-    arena.trana_varianter(pd.read_csv(fil, low_memory=False))
+    from features import las_dataset
+    arena.trana_varianter(las_dataset(DATA))
 
 
 def cmd_arena(a):
@@ -604,7 +690,7 @@ def main():
     p = argparse.ArgumentParser(description="ATG-bot (pappersspel)")
     sub = p.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("samla"); s.add_argument("--dagar", type=int, default=60); s.set_defaults(f=cmd_samla)
-    s = sub.add_parser("trana"); s.set_defaults(f=cmd_trana)
+    s = sub.add_parser("trana"); s.add_argument("--utan-sparr", dest="utan_sparr", action="store_true"); s.set_defaults(f=cmd_trana)
     s = sub.add_parser("tips")
     s.add_argument("--datum", help="ÅÅÅÅ-MM-DD (standard: idag)")
     s.add_argument("--budget", type=float, default=200, help="max kr per V-system")
@@ -624,6 +710,8 @@ def main():
     s = sub.add_parser("forska"); s.add_argument("steg", choices=["planera", "kor"]); s.set_defaults(f=cmd_forska)
     s = sub.add_parser("kupong-ova"); s.set_defaults(f=cmd_kupong_ova)
     s = sub.add_parser("register"); s.add_argument("--hamta", type=int, default=0); s.set_defaults(f=cmd_register)
+    s = sub.add_parser("historik"); s.add_argument("--timmar", type=float, default=5.0)
+    s.add_argument("--del", dest="del_", type=int, default=0); s.add_argument("--av", type=int, default=1); s.set_defaults(f=cmd_historik)
     s = sub.add_parser("vakt"); s.add_argument("--timmar", type=float, default=4.5); s.set_defaults(f=cmd_vakt)
     a = p.parse_args()
     a.f(a)

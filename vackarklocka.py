@@ -2,7 +2,8 @@
 
 GitHubs eget schema (cron) är opålitligt – ibland startar det timmar för sent, ibland inte alls.
 Därför väcker boten sig själv: när ett pass är klart sover väckarklockan tills det är
-30 minuter kvar till nästa svenska travlopp (på måndagar 2,5 timmar, så att omträningen hinner)
+30 minuter kvar till nästa svenska travlopp (1 timme om dagens omträning inte är gjord, på
+måndagar 2,5 timmar så att AI-forskaren också hinner)
 och startar sedan nästa pass. Är det mer än 5 timmar dit sover den 5 timmar och lämnar över
 till en ny väckarklocka (ett GitHub-jobb får köra högst 6 timmar).
 
@@ -26,7 +27,8 @@ URL = "https://www.atg.se/services/racinginfo/v1/api/calendar/day/{}"
 HEADERS = {"User-Agent": "Mozilla/5.0 (privat ATG-bot for egen analys)", "Accept": "application/json"}
 MAX_SOVA_MIN = 300          # 5 h, under GitHubs gräns på 6 h per jobb
 FORE_MIN = 30               # starta passet 30 min före första loppet
-FORE_MIN_MANDAG = 150       # måndag: omträningen tar tid innan vaktandet börjar
+FORE_MIN_TRANA = 60         # dagens omträning (hämta gårdagens lopp + lär om) är inte gjord än
+FORE_MIN_MANDAG = 150       # måndag: AI-forskaren och arenan tränas också
 EFTER_KRASCH_MIN = 20       # kraschade passet? vänta lite så att det inte blir en kraschloop
 
 
@@ -73,9 +75,13 @@ def main():
         print("Hittade inget kommande lopp (eller ATG svarar inte) – sover 5 h och kollar igen.")
         vakna, vanta = nu + timedelta(minutes=MAX_SOVA_MIN), True
     else:
-        mandag = Path("data/senaste_mandag.txt")
+        def gjort(fil):
+            f = Path(fil)
+            return f.exists() and f.read_text().strip() == nasta.date().isoformat()
         fore = FORE_MIN
-        if nasta.weekday() == 0 and (not mandag.exists() or mandag.read_text().strip() != nasta.date().isoformat()):
+        if not gjort("data/senaste_trana.txt"):
+            fore = FORE_MIN_TRANA
+        if nasta.weekday() == 0 and not gjort("data/senaste_mandag.txt"):
             fore = FORE_MIN_MANDAG
         vakna = nasta - timedelta(minutes=fore)
         vanta = False

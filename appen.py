@@ -1099,18 +1099,23 @@ def sida_utveckling(df, data_dir, rapport, uppdaterad):
     else:
         html += '<div class="figur"><h3>Boten mot oddsen</h3><p class="empty">Fylls i när boten gjort sina första prognoser på riktiga lopp.</p></div>'
 
+    # 2b. Snabbkvittot (huvudmåttet på om boten lär sig)
+    html += _snabbkvitto_html(data_dir)
+
     # 3. Modellens test över tid
     hf = Path(data_dir) / "rapporthistorik.json"
     hist = json.loads(hf.read_text(encoding="utf-8")) if hf.exists() else []
     if hist:
         etik = [h["datum"][5:].replace("-", "/") for h in hist]
         ford = [(math.exp(h["loglik_bot"] - h["loglik_marknad"]) - 1) * 100 for h in hist]
-        tab = "".join(f'<tr><td>{e}</td><td>{h["antal_lopp"]}</td><td>{f:+.2f} %</td></tr>' for e, h, f in zip(etik, hist, ford))
+        tab = "".join(f'<tr><td>{e}</td><td>{h["antal_lopp"]}</td><td>{f:+.2f} %</td>'
+                      f'<td>{"" if "bytt" not in h else ("ny" if h["bytt"] else "🛡️ gamla behölls")}</td></tr>'
+                      for e, h, f in zip(etik, hist, ford))
         html += figur("Försprång mot oddsen vid varje träning",
-                      "Varje måndag tränar boten om och testas på lopp den aldrig sett. Över noll = boten gissar vinnarna "
+                      "Varje dag tränar boten om och testas på lopp den aldrig sett. Över noll = boten gissar vinnarna "
                       "bättre än oddsen, under noll = sämre. +2 % betyder att boten gav vinnarna i snitt 2 % högre chans än oddsen gjorde.",
                       linjediagram(etik, [("Försprång", ford, "--s1", False)], fmt=lambda v: f"{v:+.1f} %", nollinje=0),
-                      f'<table><tr><th>Datum</th><th>Lopp</th><th>Försprång</th></tr>{tab}</table>')
+                      f'<table><tr><th>Datum</th><th>Lopp</th><th>Försprång</th><th>Modell</th></tr>{tab}</table>')
 
     # 4. Vad den tittar på
     if rapport:
@@ -1529,7 +1534,8 @@ def sida_hjalp(uppdaterad):
          "spelen vinner – det viktiga är om pengarna tillbaka blir fler än pengarna in."),
         ("🧠 Hur bestämmer sig boten?", "1) Den räknar ut varje hästs chans. 2) Den jämför med oddset, som visar vad alla "
          "andra spelare tror. 3) Tror boten tydligt mer på hästen än oddset gör, är hästen \"för billig\" och boten spelar. "
-         "4) Efter loppet rättar den sig själv och varje måndag lär den om sig."),
+         "4) Efter loppet rättar den sig själv och varje dag lär den om sig. En säkerhetsspärr ser till att en ny modell "
+         "bara tas i bruk om den inte gissar sämre än den gamla på lopp ingen av dem sett."),
         ("🧠 Varför tror boten olika mot oddsen?", "Oddsen är folkets gissning. Boten tittar på samma saker men väger dem "
          "på sitt eget sätt (se ✓ och ✗ vid varje häst). Ibland ser den något folket missar – där finns vinsten. Ibland "
          "har folket rätt – då förlorar boten."),
@@ -1537,6 +1543,9 @@ def sida_hjalp(uppdaterad):
          "tränats på. Över 0 % = bättre än oddsen. Det är svårt – de flesta modeller hamnar strax under 0."),
         ("📈 Slumpens spelrum (±)", "Med få spel kan resultatet bero på tur. ± visar hur mycket siffran kan svänga bara av "
          "slump. Är en bot +5 % ± 20 % är den inte bevisat bra än."),
+        ("🔎 Snabbkvittot", "Visar om oddsen på hästarna boten gillar sjunker fram till start, jämfört med andra hästar med samma "
+         "odds. Sjunker de har marknaden hållit med boten i sista stund. Mäts på alla hästar i alla lopp, så det syns "
+         "efter några dagar – vinst och förlust tar månader. ± visar hur mycket som kan vara slump."),
         ("📈 Slog boten slutoddset?", "Om oddset sjunker efter att boten spelat har fler spelare satsat på samma häst efteråt. "
          "Då höll marknaden med boten – ett tidigt tecken på att den är smart, innan vinsterna hunnit visa det."),
         ("Vad gör boten?", f"Hela tävlingsdagen vaktar den loppen. Den väcker sig själv: när ett pass "
@@ -1592,6 +1601,54 @@ def sida_hjalp(uppdaterad):
 
 
 # ---------------- Sida: Översikt ----------------
+def _snabbkvitto_html(data_dir, kort=False):
+    """Kortet 'Lär sig boten?' – slutoddsmåttet för alla hästar boten gillar (analys.snabbkvitto)."""
+    try:
+        import analys
+        k = analys.snabbkvitto(data_dir)
+    except Exception as e:
+        print(f"  (snabbkvittot kunde inte räknas: {e})")
+        k = None
+    if not k:
+        return ('<div class="figur"><h3>🔎 Lär sig boten? – snabbkvittot</h3><p class="empty">Fylls i när boten gjort '
+                'prognoser på minst ett par hundra hästar med kända slutodds.</p></div>')
+    pct = (math.exp(k["snitt"]) - 1) * 100
+    fel = (math.exp(2 * k["se"]) - 1) * 100
+    if k["z"] >= 2:
+        dom = (f'✅ <b>Ja, tecken på det.</b> Hästarna boten gillar fick i snitt <b class="up">{pct:+.1f} %</b> lägre '
+               f'odds fram till start än andra hästar med samma odds (± {fel:.1f} % av ren slump).')
+    elif k["z"] <= -2:
+        dom = (f'⚠️ <b>Nej, tvärtom.</b> Hästarna boten gillar fick i snitt <b class="down">{-pct:.1f} %</b> högre odds '
+               f'fram till start än andra hästar med samma odds (± {fel:.1f} % av ren slump).')
+    else:
+        dom = (f'➖ <b>Inte bevisat än.</b> {pct:+.1f} % ± {fel:.1f} % – skillnaden kan vara slump. Det behövs fler lopp.')
+    text = (f'<p class="plain">{dom}</p><p class="note">Mätt på {k["hastar"]} hästar boten trodde mer på än oddsen '
+            f'({escape(k["fran"])} – {escape(k["till"])}). Sjunker oddset efter botens beslut kom fler pengar på hästen i sista '
+            'stund – marknaden höll med boten. Det syns efter några dagar, långt innan vinster och förluster säger något. '
+            'Det bevisar inte vinst: en del av det kommer av att boten själv följer hur oddsen rör sig.</p>')
+    if kort or len(k["veckor"]) < 2:
+        return f'<div class="figur"><h3>🔎 Lär sig boten? – snabbkvittot</h3>{text}</div>'
+    etik = [v["vecka"][5:] for v in k["veckor"]]
+    vals = [(math.exp(v["snitt"]) - 1) * 100 for v in k["veckor"]]
+    return figur("🔎 Lär sig boten? – snabbkvittot vecka för vecka",
+                 "Över noll = oddsen på botens hästar sjönk mer än för andra hästar med samma odds (bra). Stiger linjen lär sig boten.",
+                 linjediagram([f"v{e}" for e in etik], [("Snabbkvitto", vals, "--s1", False)], fmt=lambda v: f"{v:+.1f} %", nollinje=0),
+                 text)
+
+
+def _sparr_html(data_dir):
+    """Senaste omträningen: bytte boten modell eller stoppade säkerhetsspärren den nya?"""
+    hf = Path(data_dir) / "rapporthistorik.json"
+    hist = json.loads(hf.read_text(encoding="utf-8")) if hf.exists() else []
+    sen = [h for h in hist if "bytt" in h]
+    if not sen:
+        return ""
+    h = sen[-1]
+    ikon = "🔄" if h["bytt"] else "🛡️"
+    return (f'<p class="plain" style="margin-top:10px">{ikon} <b>Senaste omträningen ({escape(h["datum"])}):</b> '
+            f'{escape(h["varfor"][:1].upper() + h["varfor"][1:])}. Tränad på {h["antal_lopp"]:,} lopp.</p>').replace(",", " ")
+
+
 def sida_oversikt(df, bank, status, program, nu, uppdaterad):
     rattade = df[df.status.isin(["vunnen", "förlorad"])] if not df.empty else df
     ins = float(rattade.insats.sum()) if len(rattade) else 0.0
@@ -1613,9 +1670,7 @@ def sida_oversikt(df, bank, status, program, nu, uppdaterad):
             nu_text += (f' Nästa lopp: <b>{escape(nasta["bana"])} lopp {nasta["nr"]} kl {str(nasta["start"])[11:16]}</b>. '
                         f'Den bestämmer sig {config.SPELA_FORE_MIN} min före start.')
     else:
-        kl = nu.strftime("%H:%M")
-        nasta_pass = next((t for t in ["09:40", "14:10", "18:40"] if t > kl), None)
-        nu_text = f"😴 <b>Boten vilar.</b> Nästa vaktpass startar {'kl ' + nasta_pass if nasta_pass else 'i morgon kl 09:40'}."
+        nu_text = "😴 <b>Boten vilar.</b> Väckarklockan startar nästa vaktpass 30–60 minuter före nästa lopp."
     if oppna:
         nu_text += f" {oppna} spel väntar på resultat."
     idag = nu.date().isoformat()
@@ -1685,11 +1740,13 @@ def sida_oversikt(df, bank, status, program, nu, uppdaterad):
 {vecka_html}
 {_kurva(df) if not df.empty else ''}
 {favtext}
+{_snabbkvitto_html("data", kort=True)}
+{_sparr_html("data")}
 <div class="figur"><h3>Så tänker boten – i fyra steg</h3><ol class="steg">
 <li><b>Räknar chans:</b> för varje häst räknar boten ut hur stor chans den har att vinna, utifrån form, kusk, spår, tider m.m.</li>
 <li><b>Jämför med oddset:</b> oddset visar vad alla andra spelare tror. Odds 5,00 betyder att folket tror på ungefär 20 %.</li>
 <li><b>Letar fel i oddset:</b> tror boten mer på hästen än oddset gör – minst {config.MIN_OVERVARDE*100:.0f} % mer värt – är hästen för billig. Då spelar den.</li>
-<li><b>Rättar sig själv:</b> efter loppet räknar den vinst och förlust, och varje måndag lär den om sig på veckans lopp.</li>
+<li><b>Rättar sig själv:</b> efter loppet räknar den vinst och förlust, och varje dag lär den om sig på gårdagens lopp. En ny modell tas bara i bruk om den inte gissar sämre än den gamla.</li>
 </ol></div>
 <a class="knapp" href="utveckling.html">Se hela utvecklingen →</a>
 </section>

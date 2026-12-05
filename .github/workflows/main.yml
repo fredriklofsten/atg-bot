@@ -1,7 +1,7 @@
 name: ATG-boten
 on:
   # Boten väcker sig själv: sist i varje körning sover jobbet "vacka" tills det är 30 min kvar
-  # till nästa lopp (måndag 2,5 h för omträningen) och startar sedan nästa körning (vackarklocka.py).
+  # till nästa lopp (1 h före om dagens omträning inte är gjord, måndag 2,5 h) och startar sedan nästa körning (vackarklocka.py).
   # GitHubs eget schema nedan är bara reserv om kedjan någon gång bryts – det startar ofta timmar
   # för sent eller inte alls. Bara en körning åt gången: högst en till står i kö, äldre köade
   # avbryts av GitHub, så det blir aldrig fler än en kedja.
@@ -45,20 +45,26 @@ jobs:
           git pull -q --ff-only origin main
           git config user.name "atg-boten"
           git config user.email "atg-boten@users.noreply.github.com"
-      - name: Måndag förmiddag – lär om och låt AI-forskaren testa veckans idé
-        # Ett fel här får aldrig stoppa vaktandet: steget får misslyckas, och det körs bara en gång per måndag
+      - name: Varje dag – hämta gårdagens lopp och lär om (säkerhetsspärren väljer modell)
+        # Ett fel här får aldrig stoppa vaktandet: steget får misslyckas, och det körs bara en gång per dag
+        continue-on-error: true
+        run: |
+          if [ "$(cat data/senaste_trana.txt 2>/dev/null)" != "$(date +%F)" ]; then
+            date +%F > data/senaste_trana.txt
+            python bot.py veckotraning --tvinga
+          fi
+      - name: Måndag – låt AI-forskaren testa veckans idé och träna arenan
         continue-on-error: true
         run: |
           if [ "$(date +%u)" = "1" ] && [ "$(cat data/senaste_mandag.txt 2>/dev/null)" != "$(date +%F)" ]; then
             date +%F > data/senaste_mandag.txt
-            python bot.py veckotraning
             python bot.py forska planera
             python bot.py forska kor
             python bot.py trana
             python bot.py arena-trana
           fi
       - name: Vakta loppen
-        # max 5,5 h totalt för passet (jobbet stoppas efter 350 min), så måndagens omträning räknas av
+        # max 5,5 h totalt för passet (jobbet stoppas efter 350 min), så omträningen räknas av
         run: |
           TIMMAR=$(python -c "import time,os; print(round(max(0.5, 5.5 - (time.time()-int(os.environ['PASS_START']))/3600), 2))")
           python bot.py vakt --timmar "$TIMMAR"
@@ -105,6 +111,7 @@ jobs:
             vackarklocka.py
             config.py
             data/senaste_mandag.txt
+            data/senaste_trana.txt
           sparse-checkout-cone-mode: false
       - id: klocka
         run: python vackarklocka.py

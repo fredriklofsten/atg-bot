@@ -19,6 +19,7 @@ class ATGKlient:
     def __init__(self, data_dir="data", offline=False):
         self.raw = Path(data_dir) / "raw"
         self.offline = offline
+        self.hast_max_timmar = None   # historiken: använd alltid sparad hästhistorik (äldre lopp ändras inte)
         self.session = requests.Session()
         self.session.headers.update(HEADERS)
 
@@ -72,6 +73,8 @@ class ATGKlient:
     def hast_resultat(self, hast_id, max_timmar=12):
         """Hästens tidigare lopp (datum, placering, km-tid, odds, galopp ...). Hämtas om max 2 ggr/dag."""
         fil = self.raw / "hastar" / f"{hast_id}.json"
+        if self.hast_max_timmar is not None:
+            max_timmar = self.hast_max_timmar
         if fil.exists() and (self.offline or time.time() - fil.stat().st_mtime < max_timmar * 3600):
             return self._las(fil)
         return self._hamta(f"{BAS_URL}/horses/{hast_id}/results", fil) or (self._las(fil) if fil.exists() else None)
