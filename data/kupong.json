@@ -1262,6 +1262,26 @@
     }
    ],
    "slut_tid": "14:24"
+  },
+  "2026-12-07_18_8": {
+   "bana": "Halmstad",
+   "nr": 8,
+   "start": "2026-12-07T14:46:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "2-8-9",
+     "hast": "",
+     "insats": 10,
+     "odds": 113.62,
+     "lagsta_odds": 94.42,
+     "overvarde": 0.324
+    }
+   ],
+   "forhand_tid": "14:31",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
