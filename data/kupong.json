@@ -1293,6 +1293,26 @@
     }
    ],
    "slut_tid": "14:43"
+  },
+  "2026-12-07_12_1": {
+   "bana": "Bollnäs",
+   "nr": 1,
+   "start": "2026-12-07T18:20:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "4-3-5",
+     "hast": "",
+     "insats": 10,
+     "odds": 85.53,
+     "lagsta_odds": 74.67,
+     "overvarde": 0.26
+    }
+   ],
+   "forhand_tid": "18:05",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
