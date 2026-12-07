@@ -91,5 +91,36 @@
   "snitt_forbattring": 0.00039041317244290494,
   "battre_manader": 4,
   "infors": false
+ },
+ {
+  "id": "utan_utrustning",
+  "datum": "2026-12-07",
+  "planerad": "2026-12-07",
+  "text": "Skor och vagn tillför inget (ta bort dem)",
+  "regel": "Införs bara om snittet förbättras med minst 0.002 OCH idén är bättre i minst 4 av de 5 senaste månaderna.",
+  "manader": [
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11",
+   "2026-12"
+  ],
+  "fore": [
+   -1.672864150403155,
+   -1.655609563589804,
+   -1.6662851989645449,
+   -1.7277591545676456,
+   -1.6047980471303382
+  ],
+  "efter": [
+   -1.6756006093722655,
+   -1.6570464365752846,
+   -1.6654330525123302,
+   -1.7286213817467102,
+   -1.6064933867145341
+  ],
+  "snitt_forbattring": -0.0011757504531273888,
+  "battre_manader": 1,
+  "infors": false
  }
 ]

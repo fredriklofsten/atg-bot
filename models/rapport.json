@@ -70,12 +70,12 @@
  "datum": "2026-12-07",
  "sparr": {
   "bytt": true,
-  "varfor": "lika bra som den gamla på 4171 osedda lopp – den färskare modellen används",
+  "varfor": "den nya modellen gissade bättre än den gamla på 4171 osedda lopp",
   "jamforda_lopp": 4171,
   "loglik_ny": -1.6872343435740025,
-  "loglik_gammal": -1.6872270111141268,
-  "skillnad": -7.332459875618667e-06,
-  "osakerhet": 1.3089128453798669e-05
+  "loglik_gammal": -1.6872343435740025,
+  "skillnad": 0.0,
+  "osakerhet": 0.0
  },
  "vikter": {
   "auto": -5.255763626770671e-16,
