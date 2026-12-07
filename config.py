@@ -16,6 +16,11 @@ MIN_OMSATTNING = 50000          # kr i vinnarpoolen innan boten litar på oddsen
 MIN_SANNOLIKHET = 0.04          # ignorera hästar som modellen ger under 4 % chans (för osäkert)
 MAX_KVOT_SPEL = 2.0             # spela aldrig när boten tror mer än 2 gånger marknadens chans. Så stora skillnader
                                 # har i test nästan alltid varit botens misstag, inte värde (träffade långt under väntat)
+MAX_ODDS = {"Vinnare": 20.0, "Plats": 6.0}   # spela aldrig långskott över de här oddsen. Gäller tills boten
+                                # räknat fram egna tak ur alla lopp (data/oddstak.json, görs vid varje omträning).
+                                # Skäl: på 62 000 hästar kom hästar med platsodds 10–20 topp 3 bara i 4 % av fallen
+                                # (oddsen lovade 8 %) – långskott är kraftigt överskattade av alla, även marknaden
+ODDSTAK_KVOT = 0.8              # ett oddsintervall är spelbart om hästarna där träffar minst 80 % av vad oddsen lovar
 FAST_INSATSBAS = True           # True = insatsen räknas på startkassan, aldrig på en kassa som växt av tur.
                                 # Då mäter pappersspelet botens skicklighet och inte hur stor kassan råkat bli
 

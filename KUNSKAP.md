@@ -113,3 +113,10 @@ Kör `python bot.py lardomar` för att se analysen på datorn. I appen finns den
 - Boten spelar bara med låtsaspengar. Den kan inte lägga riktiga spel, och ATG har inget öppet API för att spela.
 - Testa minst 2–3 månader på papper innan du ens överväger riktiga pengar, och bara med pengar du har råd att förlora.
 - Sätt gränser hos ATG (insatsgräns, tidsgräns). Stödlinjen: 020-81 91 00, stodlinjen.se.
+
+## Långskott – lärt av alla lopp (2026-12-08)
+
+- **Långskott är överskattade av alla, även av marknaden.** På 62 000 hästar kom hästar med platsodds 10–20 topp 3 bara i 4 % av fallen fast oddsen lovade 8 % (−50 % tillbaka). Över platsodds 20: 1 % mot utlovade 4 % (−78 %). På Vinnare börjar samma sak vid odds över ca 12.
+- **Därför spelar boten inte Vinnare/Plats över ett oddstak.** Taket räknas om efter varje daglig omträning ur alla lopp (`data/oddstak.json`, `analys.berakna_oddstak`) och används bara åt det försiktiga hållet (aldrig högre än `config.MAX_ODDS`).
+- **Bakgrund:** Plats-spelen gav 1 träff på 53 (alla på platsodds 10–30). Att lära sig det av egna förlorade spel hade tagit månader – i alla lopp syntes det direkt.
+- **AI-forskaren testar nu en idé per dag** (förut en per vecka) och arenans bottar tränas om varje dag i stället för varje måndag.

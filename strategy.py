@@ -12,6 +12,24 @@ import numpy as np
 import config
 
 MAX_KVOT = 4.0   # tak för chans/streck – större skillnader är oftast brus, inte värde
+_ODDSTAK = None
+
+
+def oddstak(typ):
+    """Högsta odds boten spelar på för Vinnare/Plats: inlärt ur alla lopp (data/oddstak.json),
+    annars config.MAX_ODDS. Det lägsta av de två används, så det inlärda kan bara göra boten försiktigare."""
+    global _ODDSTAK
+    if _ODDSTAK is None:
+        import json
+        from pathlib import Path
+        try:
+            _ODDSTAK = json.loads((Path(__file__).parent / "data" / "oddstak.json").read_text(encoding="utf-8")).get("tak", {})
+        except Exception:
+            _ODDSTAK = {}
+    standard = getattr(config, "MAX_ODDS", {}).get(typ)
+    inlart = _ODDSTAK.get(typ)
+    tak = [t for t in (standard, inlart) if t]
+    return min(tak) if tak else None
 
 
 # ---------- sannolikheter för placeringar (Harvilles formel) ----------
@@ -108,6 +126,9 @@ def vinnare_plats(lopp, p, bankrulle, plats_vikt=None):
     for r, pv, pt in zip(lopp, p, pp):
         for typ, chans, odds in (("Vinnare", pv, r.get("odds")), ("Plats", pt, r.get("plats_odds"))):
             if not odds or not math.isfinite(odds) or chans < config.MIN_SANNOLIKHET:
+                continue
+            tak = oddstak(typ)
+            if tak and odds > tak:      # långskott: överskattade av alla, även av marknaden
                 continue
             ev = chans * odds - 1
             if ev >= config.MIN_OVERVARDE:

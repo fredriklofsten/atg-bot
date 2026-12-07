@@ -1,7 +1,7 @@
 name: ATG-boten
 on:
   # Boten väcker sig själv: sist i varje körning sover jobbet "vacka" tills det är 30 min kvar
-  # till nästa lopp (1 h före om dagens omträning inte är gjord, måndag 2,5 h) och startar sedan nästa körning (vackarklocka.py).
+  # till nästa lopp (1 h 15 min före om dagens omträning inte är gjord) och startar sedan nästa körning (vackarklocka.py).
   # GitHubs eget schema nedan är bara reserv om kedjan någon gång bryts – det startar ofta timmar
   # för sent eller inte alls. Bara en körning åt gången: högst en till står i kö, äldre köade
   # avbryts av GitHub, så det blir aldrig fler än en kedja.
@@ -45,23 +45,18 @@ jobs:
           git pull -q --ff-only origin main
           git config user.name "atg-boten"
           git config user.email "atg-boten@users.noreply.github.com"
-      - name: Varje dag – hämta gårdagens lopp och lär om (säkerhetsspärren väljer modell)
+      - name: Varje dag – AI-forskaren, hämta gårdagens lopp, lär om (säkerhetsspärren väljer modell), arenan
         # Ett fel här får aldrig stoppa vaktandet: steget får misslyckas, och det körs bara en gång per dag
         continue-on-error: true
         run: |
           if [ "$(cat data/senaste_trana.txt 2>/dev/null)" != "$(date +%F)" ]; then
             date +%F > data/senaste_trana.txt
+            # AI-forskaren testar en ny idé varje dag (förut bara måndagar), sedan lärs huvudmodellen om
+            # (med forskarens ev. nya inställning), oddstaken räknas om och arenans bottar tränas om
+            python bot.py forska planera || true
+            python bot.py forska kor || true
             python bot.py veckotraning --tvinga
-          fi
-      - name: Måndag – låt AI-forskaren testa veckans idé och träna arenan
-        continue-on-error: true
-        run: |
-          if [ "$(date +%u)" = "1" ] && [ "$(cat data/senaste_mandag.txt 2>/dev/null)" != "$(date +%F)" ]; then
-            date +%F > data/senaste_mandag.txt
-            python bot.py forska planera
-            python bot.py forska kor
-            python bot.py trana
-            python bot.py arena-trana
+            python bot.py arena-trana || true
           fi
       - name: Vakta loppen
         # max 5,5 h totalt för passet (jobbet stoppas efter 350 min), så omträningen räknas av

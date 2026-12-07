@@ -585,6 +585,11 @@ def cmd_veckotraning(a):
         a.dagar = min(45, (date.today() - date.fromisoformat(str(senast)[:10])).days + 1) if senast else 8
         cmd_samla(a)
     cmd_trana(a)
+    try:
+        import analys
+        analys.berakna_oddstak(DATA)
+    except Exception as e:
+        print("Oddstaken gick inte att räkna:", e)
 
 
 def cmd_forska(a):

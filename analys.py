@@ -487,3 +487,48 @@ def snabbkvitto(data_dir="data", min_kvot=1.10):
     return {"hastar": int(len(g)), "snitt": round(float(g.res.mean()), 4), "se": round(se, 4),
             "z": round(float(g.res.mean()) / se, 2) if se else 0.0,
             "fran": str(g.datum.min())[:10], "till": str(g.datum.max())[:10], "veckor": veckor}
+
+
+# ---------- Oddstak: lär av ALLA lopp, inte bara egna spel ----------
+ODDS_GRANSER = {"Vinnare": [1, 2, 3, 5, 8, 12, 20, 40, 1000], "Plats": [1, 1.5, 2, 3, 4, 6, 10, 20, 1000]}
+
+
+def berakna_oddstak(data_dir="data", min_antal=300):
+    """Hur höga odds lönar det sig alls att spela på? Räknas på alla hästar i datasetet
+    (tiotusentals lopp), så boten slipper lära sig det dyrt genom egna förlorade spel.
+    Taket = övre gränsen för det högsta oddsintervallet där alla intervall upp dit träffar minst
+    ODDSTAK_KVOT av vad oddsen lovar. Sparas i data/oddstak.json och används av strategy.py."""
+    fil = Path(data_dir) / "dataset.csv"
+    if not fil.exists():
+        return None
+    d = pd.read_csv(fil, usecols=["antal", "odds", "plats_odds", "placering"])
+    ut = {"datum": pd.Timestamp.today().strftime("%Y-%m-%d"), "tak": {}, "tabell": {}}
+    for typ, kol in (("Vinnare", "odds"), ("Plats", "plats_odds")):
+        x = d[pd.to_numeric(d[kol], errors="coerce") > 1].copy()
+        if typ == "Vinnare":
+            x["traff"] = x.placering == 1
+        else:
+            x["k"] = x.antal.map(config.plats_antal)
+            x = x[x.k > 0]
+            x["traff"] = (x.placering >= 1) & (x.placering <= x.k)
+        gr = ODDS_GRANSER[typ]
+        x["grp"] = pd.cut(x[kol], gr)
+        tabell, tak, ok = [], None, True
+        for (iv, g) in x.groupby("grp", observed=True):
+            if len(g) < min_antal:
+                continue
+            lovat = float((1 / g[kol]).mean())
+            kvot = float(g.traff.mean()) / lovat
+            tabell.append({"fran": float(iv.left), "till": float(iv.right), "antal": int(len(g)),
+                           "traffar": round(float(g.traff.mean()), 4), "oddsen_lovade": round(lovat, 4),
+                           "kvot": round(kvot, 3), "roi": round(float((g.traff * g[kol]).mean() - 1), 3)})
+            if ok and kvot >= config.ODDSTAK_KVOT:
+                tak = float(iv.right)
+            else:
+                ok = False
+        if tak:
+            ut["tak"][typ] = tak
+        ut["tabell"][typ] = tabell
+    (Path(data_dir) / "oddstak.json").write_text(json.dumps(ut, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("Oddstak (räknat på alla lopp):", ut["tak"])
+    return ut

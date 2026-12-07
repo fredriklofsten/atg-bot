@@ -35,7 +35,7 @@ GRUPPER = {
     "vader": list(VADER_FEATURES),
 }
 
-# Idéerna testas i tur och ordning, en per vecka. Varje idé är en ändring mot nuvarande inställningar.
+# Idéerna testas i tur och ordning, en per dag (omtest en gång i veckan när listan är slut). Varje idé är en ändring mot nuvarande inställningar.
 HYPOTESER = [
     {"id": "l2_svagare", "text": "Mindre återhållsam modell (L2 0,3 i stället för 1,0) gissar bättre", "l2": 0.3},
     {"id": "l2_starkare", "text": "Mer återhållsam modell (L2 3,0) gissar bättre", "l2": 3.0},
@@ -72,7 +72,14 @@ def planera():
     gjorda = {d["id"] for d in _dagbok()}
     idag = date.today().isoformat()
     redo = [h for h in HYPOTESER if h.get("tidigast", "") <= idag]
-    kvar = [h for h in redo if h["id"] not in gjorda] or redo   # alla gjorda -> börja om
+    kvar = [h for h in redo if h["id"] not in gjorda]
+    if not kvar:
+        # Alla idéer testade: testa om dem en gång i veckan (måndag) på färskare data – inte varje dag,
+        # för många omtest av samma idé gör att någon till slut "klarar sig" av ren tur.
+        if date.today().weekday() != 0:
+            print("Alla idéer är testade – nästa omtest på måndag.")
+            return None
+        kvar = redo
     h = kvar[0]
     plan = {"datum": date.today().isoformat(), **h, "matt": "snitt-loglik för vinnaren per lopp (botens slutliga chans)",
             "regel": (f"Införs bara om snittet förbättras med minst {KRAV['min_forbattring']} OCH idén är bättre "

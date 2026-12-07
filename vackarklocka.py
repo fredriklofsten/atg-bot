@@ -2,8 +2,8 @@
 
 GitHubs eget schema (cron) är opålitligt – ibland startar det timmar för sent, ibland inte alls.
 Därför väcker boten sig själv: när ett pass är klart sover väckarklockan tills det är
-30 minuter kvar till nästa svenska travlopp (1 timme om dagens omträning inte är gjord, på
-måndagar 2,5 timmar så att AI-forskaren också hinner)
+30 minuter kvar till nästa svenska travlopp (1 h 15 min om dagens omträning – med AI-forskaren
+och arenan – inte är gjord)
 och startar sedan nästa pass. Är det mer än 5 timmar dit sover den 5 timmar och lämnar över
 till en ny väckarklocka (ett GitHub-jobb får köra högst 6 timmar).
 
@@ -27,8 +27,7 @@ URL = "https://www.atg.se/services/racinginfo/v1/api/calendar/day/{}"
 HEADERS = {"User-Agent": "Mozilla/5.0 (privat ATG-bot for egen analys)", "Accept": "application/json"}
 MAX_SOVA_MIN = 300          # 5 h, under GitHubs gräns på 6 h per jobb
 FORE_MIN = 30               # starta passet 30 min före första loppet
-FORE_MIN_TRANA = 60         # dagens omträning (hämta gårdagens lopp + lär om) är inte gjord än
-FORE_MIN_MANDAG = 150       # måndag: AI-forskaren och arenan tränas också
+FORE_MIN_TRANA = 75         # dagens omträning (AI-forskaren, hämta gårdagens lopp, lär om, arenan) är inte gjord än
 EFTER_KRASCH_MIN = 20       # kraschade passet? vänta lite så att det inte blir en kraschloop
 
 
@@ -81,8 +80,6 @@ def main():
         fore = FORE_MIN
         if not gjort("data/senaste_trana.txt"):
             fore = FORE_MIN_TRANA
-        if nasta.weekday() == 0 and not gjort("data/senaste_mandag.txt"):
-            fore = FORE_MIN_MANDAG
         vakna = nasta - timedelta(minutes=fore)
         vanta = False
         if vakna - nu > timedelta(minutes=MAX_SOVA_MIN):
