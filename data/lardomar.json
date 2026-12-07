@@ -1,5 +1,5 @@
 {
- "spel": 2159,
+ "spel": 2163,
  "lardomar": [
   {
    "kalla": "arena:egen",
@@ -116,7 +116,7 @@
    "Marknaden trodde mindre efter spelet": 1
   },
   "arena:slumpen": {
-   "Galopp eller diskad": 136,
+   "Galopp eller diskad": 137,
    "Mitt i fältet": 53,
    "Marknaden trodde mindre efter spelet": 43,
    "Nära (precis utanför)": 36,
@@ -208,10 +208,10 @@
    "andel_battre": 0.733
   },
   "arena:favoriten": {
-   "spel": 325,
-   "snitt": 0.0278,
+   "spel": 326,
+   "snitt": 0.028,
    "se": 0.0059,
-   "andel_battre": 0.603
+   "andel_battre": 0.604
   },
   "arena:flexibel": {
    "spel": 55,
@@ -220,10 +220,10 @@
    "andel_battre": 0.673
   },
   "arena:huvud": {
-   "spel": 135,
-   "snitt": 0.0692,
-   "se": 0.0118,
-   "andel_battre": 0.674
+   "spel": 136,
+   "snitt": 0.0694,
+   "se": 0.0117,
+   "andel_battre": 0.676
   },
   "arena:rad": {
    "spel": 91,
@@ -232,10 +232,10 @@
    "andel_battre": 0.67
   },
   "arena:slumpen": {
-   "spel": 324,
-   "snitt": -0.1117,
+   "spel": 325,
+   "snitt": -0.1118,
    "se": 0.0127,
-   "andel_battre": 0.293
+   "andel_battre": 0.292
   },
   "arena:smarta": {
    "spel": 345,
@@ -244,10 +244,10 @@
    "andel_battre": 0.626
   },
   "arena:stram": {
-   "spel": 137,
-   "snitt": 0.0693,
+   "spel": 138,
+   "snitt": 0.0695,
    "se": 0.0114,
-   "andel_battre": 0.672
+   "andel_battre": 0.674
   }
  },
  "kalibrering": [
