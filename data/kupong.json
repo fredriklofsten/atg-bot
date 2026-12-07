@@ -1428,6 +1428,27 @@
    "beslut": "stryk",
    "slut": [],
    "slut_tid": "20:16"
+  },
+  "2026-12-07_12_7": {
+   "bana": "Bollnäs",
+   "nr": 7,
+   "start": "2026-12-07T20:39:00",
+   "forhand": [],
+   "forhand_tid": null,
+   "svar": null,
+   "beslut": "spela",
+   "slut": [
+    {
+     "form": "Trio",
+     "val": "3-5-7",
+     "hast": "",
+     "insats": 10,
+     "odds": 135.41,
+     "lagsta_odds": 119.5,
+     "overvarde": 0.246
+    }
+   ],
+   "slut_tid": "20:36"
   }
  },
  "budgetnotis": []
