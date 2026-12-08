@@ -122,5 +122,36 @@
   "snitt_forbattring": -0.0011757504531273888,
   "battre_manader": 1,
   "infors": false
+ },
+ {
+  "id": "utan_kusk",
+  "datum": "2026-12-08",
+  "planerad": "2026-12-08",
+  "text": "Kusk- och tränarstatistik tillför inget (ta bort den)",
+  "regel": "Införs bara om snittet förbättras med minst 0.002 OCH idén är bättre i minst 4 av de 5 senaste månaderna.",
+  "manader": [
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11",
+   "2026-12"
+  ],
+  "fore": [
+   -1.672864150403155,
+   -1.655609563589804,
+   -1.6662851989645449,
+   -1.7277591545676456,
+   -1.6047980471303382
+  ],
+  "efter": [
+   -1.6731012413695676,
+   -1.6554796028209098,
+   -1.6659150040386765,
+   -1.7276660247968902,
+   -1.6065141578655149
+  ],
+  "snitt_forbattring": -0.00027198324721426913,
+  "battre_manader": 3,
+  "infors": false
  }
 ]

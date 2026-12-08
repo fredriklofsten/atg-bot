@@ -1,5 +1,5 @@
 {
- "spel": 2283,
+ "spel": 2284,
  "lardomar": [
   {
    "kalla": "arena:egen",
@@ -288,9 +288,9 @@
   },
   {
    "grupp": "30–100 %",
-   "spel": 34,
-   "trodde": 0.4997,
-   "blev": 0.5588
+   "spel": 35,
+   "trodde": 0.503,
+   "blev": 0.5714
   }
  ],
  "senaste_forluster": [
