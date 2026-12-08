@@ -1686,6 +1686,26 @@
    "beslut": "stryk",
    "slut": [],
    "slut_tid": "18:04"
+  },
+  "2026-12-08_8_1": {
+   "bana": "Axevalla",
+   "nr": 1,
+   "start": "2026-12-08T18:20:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "3-9-1",
+     "hast": "",
+     "insats": 10,
+     "odds": 120.4,
+     "lagsta_odds": 106.38,
+     "overvarde": 0.245
+    }
+   ],
+   "forhand_tid": "18:07",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
