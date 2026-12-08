@@ -1,5 +1,5 @@
 {
- "spel": 2358,
+ "spel": 2362,
  "lardomar": [
   {
    "kalla": "arena:egen",
@@ -114,7 +114,7 @@
   "arena:favoriten": {
    "Galopp eller diskad": 95,
    "Nära (precis utanför)": 62,
-   "Mitt i fältet": 55,
+   "Mitt i fältet": 56,
    "Långt efter": 7,
    "En skräll vann": 6,
    "Marknaden trodde mindre efter spelet": 3,
@@ -146,7 +146,7 @@
    "Struken": 1
   },
   "arena:slumpen": {
-   "Galopp eller diskad": 156,
+   "Galopp eller diskad": 157,
    "Mitt i fältet": 55,
    "Marknaden trodde mindre efter spelet": 43,
    "Nära (precis utanför)": 37,
@@ -173,7 +173,7 @@
    "Struken": 1
   },
   "huvud": {
-   "Nära (precis utanför)": 164,
+   "Nära (precis utanför)": 166,
    "Mitt i fältet": 133,
    "Långt efter": 28,
    "Galopp eller diskad": 27,
@@ -205,21 +205,21 @@
    "clv_n": 0
   },
   "Trio": {
-   "faktor": 0.914,
-   "spel": 294,
+   "faktor": 0.911,
+   "spel": 295,
    "traffar": 4,
-   "forvantat": 4.66,
-   "z": -0.31,
-   "roi": 0.0226,
+   "forvantat": 4.68,
+   "z": -0.32,
+   "roi": 0.0191,
    "clv": null,
    "clv_n": 0
   },
   "Trio-pool": {
-   "faktor": 0.901,
-   "spel": 25,
+   "faktor": 0.898,
+   "spel": 26,
    "traffar": 0,
-   "forvantat": 0.33,
-   "z": -0.58,
+   "forvantat": 0.34,
+   "z": -0.59,
    "roi": -1.0,
    "clv": null,
    "clv_n": 0
@@ -239,10 +239,10 @@
    "andel_battre": 0.746
   },
   "arena:favoriten": {
-   "spel": 350,
-   "snitt": 0.0276,
+   "spel": 351,
+   "snitt": 0.028,
    "se": 0.0057,
-   "andel_battre": 0.609
+   "andel_battre": 0.61
   },
   "arena:flexibel": {
    "spel": 63,
@@ -263,10 +263,10 @@
    "andel_battre": 0.683
   },
   "arena:slumpen": {
-   "spel": 350,
-   "snitt": -0.1131,
+   "spel": 351,
+   "snitt": -0.1126,
    "se": 0.012,
-   "andel_battre": 0.289
+   "andel_battre": 0.291
   },
   "arena:smarta": {
    "spel": 374,
@@ -290,9 +290,9 @@
  "kalibrering": [
   {
    "grupp": "0–3 %",
-   "spel": 307,
+   "spel": 309,
    "trodde": 0.0147,
-   "blev": 0.013
+   "blev": 0.0129
   },
   {
    "grupp": "3–7 %",
@@ -321,6 +321,26 @@
  ],
  "senaste_forluster": [
   {
+   "skapad": "2026-12-08T19:27",
+   "typ": "Trio-pool",
+   "val": "6-1-5",
+   "odds": 99.87,
+   "chans": 0.01153,
+   "placering": null,
+   "vinnare": 4,
+   "orsak": "Nära (precis utanför)"
+  },
+  {
+   "skapad": "2026-12-08T19:27",
+   "typ": "Trio",
+   "val": "1-6-7",
+   "odds": 54.61,
+   "chans": 0.02492,
+   "placering": null,
+   "vinnare": 4,
+   "orsak": "Nära (precis utanför)"
+  },
+  {
    "skapad": "2026-12-08T19:02",
    "typ": "Trio",
    "val": "2-4-3",
@@ -332,16 +352,6 @@
   },
   {
    "skapad": "2026-12-08T18:17",
-   "typ": "Trio",
-   "val": "3-1-10",
-   "odds": 118.21,
-   "chans": 0.0125,
-   "placering": null,
-   "vinnare": 3,
-   "orsak": "Nära (precis utanför)"
-  },
-  {
-   "skapad": "2026-12-08T18:17",
    "typ": "Trio-pool",
    "val": "3-5-7",
    "odds": 105.99,
@@ -349,6 +359,16 @@
    "placering": null,
    "vinnare": 3,
    "orsak": "Mitt i fältet"
+  },
+  {
+   "skapad": "2026-12-08T18:17",
+   "typ": "Trio",
+   "val": "3-1-10",
+   "odds": 118.21,
+   "chans": 0.0125,
+   "placering": null,
+   "vinnare": 3,
+   "orsak": "Nära (precis utanför)"
   },
   {
    "skapad": "2026-12-08T14:24",
@@ -419,26 +439,6 @@
    "placering": null,
    "vinnare": 9,
    "orsak": "Mitt i fältet"
-  },
-  {
-   "skapad": "2026-12-07T20:53",
-   "typ": "Trio",
-   "val": "4-10-6",
-   "odds": 101.14,
-   "chans": 0.01151,
-   "placering": null,
-   "vinnare": 4,
-   "orsak": "Nära (precis utanför)"
-  },
-  {
-   "skapad": "2026-12-07T20:36",
-   "typ": "Trio",
-   "val": "3-5-7",
-   "odds": 135.41,
-   "chans": 0.00921,
-   "placering": null,
-   "vinnare": 5,
-   "orsak": "Mitt i fältet"
   }
  ],
  "kalibrering_k": {
@@ -458,17 +458,17 @@
   },
   "Trio": {
    "k": 0.9,
-   "spel": 294,
+   "spel": 295,
    "traffar": 4,
-   "forvantat": 4.66,
-   "forvantat_efter": 4.4
+   "forvantat": 4.68,
+   "forvantat_efter": 4.42
   },
   "Trio-pool": {
    "k": 0.95,
-   "spel": 25,
+   "spel": 26,
    "traffar": 0,
-   "forvantat": 0.33,
-   "forvantat_efter": 0.32
+   "forvantat": 0.34,
+   "forvantat_efter": 0.33
   }
  }
 }
