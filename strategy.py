@@ -168,7 +168,7 @@ def kombinationer(lopp, p, pool, typ, max_antal=5):
 
 
 # ---------- V-spel (V85, V86, V64 ...) ----------
-def bygg_system(avdelningar, budget, radpris, avdrag, vardevikt=1.0, min_kvot=0.6):
+def bygg_system(avdelningar, budget, radpris, avdrag, vardevikt=1.0, min_kvot=0.6, max_kvot=MAX_KVOT, varde_start=False):
     """
     avdelningar: lista av (nr-lista, p-lista, streck-lista[andel 0-1]).
     Väljer hästar så att systemet ryms i budgeten och balanserar
@@ -177,16 +177,23 @@ def bygg_system(avdelningar, budget, radpris, avdrag, vardevikt=1.0, min_kvot=0.
     värdeindex 1.0 = lika "smart" som genomsnittsspelaren. För att gå plus
     i längden krävs ungefär > 1 / (1 - avdrag), t.ex. > 1.54 vid 35 % avdrag.
     vardevikt: 0.3 = jaga träffar, 1 = balanserat, 2 = jaga skrällar/stora vinster.
+    varde_start: True = börja varje avdelning med den häst som ger mest chans gånger värde
+    (bland hästar med minst halva favoritens chans), inte bara med botens favorit.
     """
     val = []
     for nr, p, s in avdelningar:
-        val.append([int(np.argmax(p))])
+        if varde_start:
+            golv = 0.5 * max(p)
+            kand = [i for i in range(len(p)) if p[i] >= golv]
+            val.append([max(kand, key=lambda i: p[i] * min(p[i] / max(s[i], 0.01), max_kvot))])
+        else:
+            val.append([int(np.argmax(p))])
 
     def matt(val):
         trf, vi, rader = 1.0, 1.0, 1
         for (nr, p, s), v in zip(avdelningar, val):
             trf *= sum(p[i] for i in v)
-            vi *= np.mean([min(p[i] / max(s[i], 0.01), MAX_KVOT) for i in v])
+            vi *= np.mean([min(p[i] / max(s[i], 0.01), max_kvot) for i in v])
             rader *= len(v)
         return trf, vi, rader
 

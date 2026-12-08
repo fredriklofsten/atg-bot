@@ -173,6 +173,9 @@ def _visa_system(an, ut):
         ut.append(f"**{namn}** {sy['rader']} rader = {sy['kostnad']:.0f} kr | träffchans alla rätt "
                   f"{sy['traffchans']*100:.3f} % | värdeindex {sy['vardeindex']:.2f}")
         ut.append("    " + sy["val"].replace("/", " / "))
+        for sp in sy.get("vardespikar", []):
+            ut.append(f"    Värdespik avd {sp['avd']}: {sp['nr']} {sp['hast']} – boten {pct(sp['p'])}, "
+                      f"streck {pct(sp['streck'])}")
     ut.append(f"_Värdeindex över ~{an['kravs']:.2f} behövs för att gå plus i längden "
               f"(jackpot och lägre vinstnivåer ej medräknade)._\n")
 
@@ -537,9 +540,11 @@ def cmd_vakt(a):
                 bank = motor.spara_system(kassa, an, bank)
                 kassa.spara()
                 if len(kassa.df) > fore:
-                    sy = an["system"]["Balanserad"]
+                    nya = kassa.df.iloc[fore:]
                     motor.notis(f"{g['typ']} {g['bana']} – system lagt",
-                                f"{sy['val']}  ({sy['kostnad']:.0f} kr, värdeindex {sy['vardeindex']:.2f})")
+                                "\n".join(f"{'Värdeläge: ' if str(r.kommentar).startswith('värdeläge') else ''}"
+                                          f"{r.val}  ({r.insats:.0f} kr, {str(r.kommentar).replace('värdeläge · ', '')})"
+                                          for r in nya.itertuples()))
         kommande = sorted((l for l, m in lopp if m > 0), key=lambda l: l["starttid"])
         status["nasta"] = ({"bana": kommande[0]["bana"], "nr": kommande[0]["nr"], "start": kommande[0]["starttid"]}
                            if kommande else None)

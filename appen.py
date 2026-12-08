@@ -389,6 +389,30 @@ def _lopp_kort(an):
     return f'<div class="card">{huvud}{rader}{spel}<p class="note" style="margin:8px 0 0">Analyserad {an.get("analyserad","")}</p></div>'
 
 
+def _varde_html(an):
+    """Värdeläget: billigt system med spikar som få andra spelat."""
+    vs = an.get("system", {}).get("Värde")
+    if not vs:
+        return ""
+    bra = vs["vardeindex"] >= an["kravs"]
+    spikar = vs.get("vardespikar") or []
+    sp = ("".join(f'<li>Avd {x["avd"]}: <b>{x["nr"]} {escape(x["hast"])}</b> – boten tror {_pc(x["p"])}, '
+                  f'bara {_pc(x["streck"])} har spelat den</li>' for x in spikar)
+          if spikar else "")
+    return (f'<div class="bet" style="margin-top:12px"><p class="plain">💎 <b>Värdeläget</b>: '
+            f'<b>{vs["rader"]:.0f} rader för {kr(vs["kostnad"])}</b></p>'
+            f'<div class="sys">{escape(vs["val"].replace("/", " / "))}</div>'
+            + (f'<p class="note" style="margin:6px 0 2px">Värdespikar (spikar som få andra spelat):</p><ul class="note">{sp}</ul>'
+               if sp else '<p class="note">Inga tydliga värdespikar i den här omgången.</p>')
+            + f'<span class="note">Värdeindex <b class="{"up" if bra else "down"}">{vs["vardeindex"]:.2f}</b> '
+            f'· chans alla rätt {vs["traffchans"]*100:.3f} %. '
+            + ("Pappersspelas, så att facit visar om värdeläget fungerar." if (bra and an["odds_oppna"]) else
+               "Pappersspelas inte – för lite värde eller för tidigt.") + '</span>'
+            + vad("Vad är värdeläget?", "Ett billigt system som bara tar med hästar där boten tror mer än folket. "
+                  "Träffar det får du dela potten med få andra, så vinsten blir stor. Det träffar sällan, så det behövs "
+                  "hundratals omgångar på papper innan facit säger något.") + '</div>')
+
+
 def _system_kort(an):
     tid = str(an["start"])[11:16]
     sy = an["system"]["Balanserad"]
@@ -420,6 +444,7 @@ def _system_kort(an):
             + ''
             f'<p class="note" style="margin-top:10px">Grön stapel = botens chans. Gult streck = hur många som spelat hästen. '
             f'Går den gröna stapeln förbi det gula strecket är hästen <b>understreckad</b> – där finns värdet.</p>'
+            + _varde_html(an) +
             f'{avd}<div class="legend"><span><i></i>Botens chans</span><span><u></u>Streck (vad folket tror)</span></div></div>')
 
 
@@ -980,6 +1005,7 @@ def sida_vecka(vecka, uppdaterad):
                      f'<div class="sys">{escape(sy["val"].replace("/", " / "))}</div>'
                      f'<p class="note">Värdeindex {sy["vardeindex"]:.2f} (behövs ~{an["kravs"]:.2f}). Grön stapel = botens chans, '
                      f'gult streck = andel som spelat hästen. Grönt förbi gult = understreckad.</p>')
+            html += _varde_html(an)
             for a in an["avdelningar"]:
                 topp = a["hastar"][:5]
                 skala = max(max(h["p"] for h in topp), max(h["streck"] for h in topp), 0.01)
@@ -1048,6 +1074,7 @@ def sida_utveckling(df, data_dir, rapport, uppdaterad):
         tab = "".join(f'<tr><td>{escape(TYPNAMN.get(t, t))}</td><td>{x.antal:.0f}</td><td>{x.insats:.0f}</td>'
                       f'<td class="{"up" if x.netto >= 0 else "down"}">{x.netto:+.0f}</td></tr>'
                       for t, x in g.sort_values("netto", ascending=False).iterrows())
+        html += _vardefacit_html(r)
         html += figur("Vilken spelform går bäst?", "Vinst eller förlust i kronor för varje spelform. * = korspool.",
                       stapeldiagram([TYPNAMN.get(t, t).replace(" (korspool)", "*") for t in g.index], list(g.netto),
                                     fmt=lambda v: f"{v:+.0f}"))
@@ -1190,6 +1217,30 @@ def _facit_html(r):
 
 
 # ---------------- Lärdomar från förlorade spel ----------------
+def _vardefacit_html(r):
+    """Ärligt facit för värdeläget jämfört med botens vanliga V-system."""
+    sysr = r[r.typ.isin(config.SYSTEMSPEL)]
+    if sysr.empty:
+        return ""
+    ar_varde = sysr.kommentar.astype(str).str.startswith("värdeläge")
+    rad = ""
+    for namn, d in (("💎 Värdeläget", sysr[ar_varde]), ("Vanliga systemet", sysr[~ar_varde])):
+        if d.empty:
+            rad += f'<tr><td>{namn}</td><td>0</td><td>–</td><td>–</td><td>–</td></tr>'
+            continue
+        ins, ut = d.insats.sum(), d.utbetalning.sum()
+        netto = ut - ins
+        rad += (f'<tr><td>{namn}</td><td>{len(d)}</td><td>{(d.utbetalning > 0).mean()*100:.0f} %</td>'
+                f'<td>{ins:.0f}</td><td class="{"up" if netto >= 0 else "down"}">{netto:+.0f}</td></tr>')
+    n = int(ar_varde.sum())
+    varning = (f"Bara {n} avgjorda värdesystem – under 200 är det mest slump." if n < 200 else
+               "Över 200 avgjorda värdesystem – nu börjar facit säga något.")
+    return (f'<div class="figur"><h3>Värdeläget mot vanliga systemet</h3><p class="note">Billiga system med spikar som få '
+            f'andra spelat, jämfört med botens vanliga V-system. Träff = någon vinst alls (även 5 eller 6 rätt). {varning}</p>'
+            f'<div class="tabwrap"><table class="nw"><tr><th>System</th><th>Spel</th><th>Träff</th><th>Satsat kr</th>'
+            f'<th>Netto kr</th></tr>{rad}</table></div></div>')
+
+
 def _lardomar_html(data_dir):
     import analys
     import arena
@@ -1572,6 +1623,9 @@ def sida_hjalp(uppdaterad):
          "det finns 300 lopp med betyg – då lär sig boten själv hur mycket betyget är värt."),
         ("Streck och spikkandidat", "Streck = hur stor andel av V-spelarna som valt hästen. Har en häst högre chans än streck "
          "är den understreckad, och vinner den delar färre på potten. Spikkandidat = boten ger hästen minst 45 % chans."),
+        ("Värdeläget 💎", "Ett billigt V-system (högst 50 kr) som bara tar med hästar där boten tror mer än streckprocenten. "
+         "Värdespik = en ensam häst i en avdelning som boten ger minst 25 % chans och minst 20 % mer än strecket. Det träffar "
+         "sällan men betalar mycket när det går in. Pappersspelas och får ett eget facit under Utveckling."),
         ("Värdeindex och jackpott", "Hur mycket bättre botens V-system är än genomsnittsspelarens. ATG tar 35 % på V-spel, "
          "så det behövs ungefär 1,5 för att gå plus. På jackpottdagar finns extra pengar i potten och kravet blir lägre."),
         ("Grafen 'Stämmer botens chanser?'", "När boten säger 20 % ska ungefär var femte sådan häst vinna. Ligger prickarna "

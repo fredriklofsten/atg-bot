@@ -89,6 +89,8 @@ def analysera_system(klient, modell, g, budget, rorelse=None, ai=None):
         sy["val"] = "/".join(",".join(str(n) for n in v) for v in sy["avdelningar"])
         sy["avdelningar"] = [[int(n) for n in v] for v in sy["avdelningar"]]
         system[namn] = {k: (float(v) if isinstance(v, (np.floating, np.integer)) else v) for k, v in sy.items()}
+    if getattr(config, "VARDELAGE", False):
+        system["Värde"] = varde_system(avd, visning, min(budget, config.VARDE_BUDGET), radpris, avdrag)
     # Jackpott: pengar från tidigare omgångar läggs ovanpå potten -> lägre krav på värdeindex
     jackpott = float(g.get("jackpotAmount") or (spel.get("pools", {}).get(g["typ"], {}) or {}).get("jackpotAmount") or 0)
     oms = float(((spel.get("pools", {}) or {}).get(g["typ"], {}) or {}).get("turnover") or 0) / 100
@@ -98,6 +100,27 @@ def analysera_system(klient, modell, g, budget, rorelse=None, ai=None):
             "avdrag": avdrag, "kravs": 1 / (1 - avdrag) / jp_faktor, "odds_oppna": odds_oppna,
             "jackpott": jackpott, "omsattning": oms, "jp_faktor": jp_faktor,
             "avdelningar": visning, "system": system}
+
+
+def varde_system(avd, visning, budget, radpris, avdrag):
+    """Värdeläget: billigt system som jagar spikar som få andra spelat.
+    Hästar läggs bara till om botens chans är minst lika stor som streckprocenten,
+    och skillnaden räknas aldrig som större än VARDE_MAX_KVOT (större = oftast botens misstag)."""
+    sy = strategy.bygg_system(avd, budget, radpris, avdrag, vardevikt=config.VARDE_VIKT,
+                              min_kvot=config.VARDE_MIN_KVOT, max_kvot=config.VARDE_MAX_KVOT, varde_start=True)
+    spikar = []
+    for (nr, p, s), v, vis in zip(avd, sy["avdelningar"], visning):
+        if len(v) != 1:
+            continue
+        i = nr.index(v[0])
+        kvot = p[i] / max(s[i], 0.01)
+        if kvot >= config.VARDESPIK_KVOT and p[i] >= config.VARDESPIK_MIN_P:
+            spikar.append({"avd": vis["avd"], "nr": int(v[0]), "hast": vis["hastar"][i]["hast"],
+                           "p": float(p[i]), "streck": float(s[i]), "kvot": float(kvot)})
+    sy["val"] = "/".join(",".join(str(n) for n in v) for v in sy["avdelningar"])
+    sy["avdelningar"] = [[int(n) for n in v] for v in sy["avdelningar"]]
+    sy["vardespikar"] = spikar
+    return {k: (float(v) if isinstance(v, (np.floating, np.integer)) else v) for k, v in sy.items()}
 
 
 def analysera_lopp(klient, modell, l, bank, rorelse=None, ai=None, spel=None, data_dir="data", min_omsattning=None):
@@ -185,15 +208,18 @@ def rorelse_fran_logg(logg_lopp, lopp_id):
 
 
 def spara_system(kassa, analys, bank):
-    """Spara det balanserade systemet om villkoren är uppfyllda."""
-    sy = analys["system"]["Balanserad"]
+    """Spara det balanserade systemet (och värdesystemet) om villkoren är uppfyllda."""
     if config.SYSTEM_BARA_JACKPOTT and not analys.get("jackpott"):
         return bank
-    if (analys["odds_oppna"] and sy["vardeindex"] >= analys["kravs"]
-            and sy["kostnad"] <= bank * config.MAX_SYSTEM_ANDEL):
-        if kassa.lagg(analys["id"], "", analys["typ"], sy["val"], sy["kostnad"], chans=sy["traffchans"],
-                      kommentar=f"värdeindex {sy['vardeindex']:.2f}"):
-            bank -= sy["kostnad"]
+    for namn, etikett in (("Balanserad", ""), ("Värde", "värdeläge · ")):
+        sy = analys["system"].get(namn)
+        if not sy or sy["kostnad"] <= 0:
+            continue
+        if (analys["odds_oppna"] and sy["vardeindex"] >= analys["kravs"]
+                and sy["kostnad"] <= bank * config.MAX_SYSTEM_ANDEL):
+            if kassa.lagg(analys["id"], "", analys["typ"], sy["val"], sy["kostnad"], chans=sy["traffchans"],
+                          kommentar=f"{etikett}värdeindex {sy['vardeindex']:.2f}"):
+                bank -= sy["kostnad"]
     return bank
 
 

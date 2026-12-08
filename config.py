@@ -29,6 +29,14 @@ SPELFONSTER_MIN = 14            # pappersspela lopp som startar inom så många 
 SYSTEM_BUDGET = 200             # kr per V-system i automatläget
 SPELA_FORE_MIN = 3              # vaktläget lägger ALLA spel (lopp och V-system) när det är så här många minuter kvar – sista oddsen = bäst underlag för lärandet
 ODDSLOGG_FRAN_MIN = 30          # börja logga odds varje minut så här långt före start
+# ---- Värdeläget: billigt V-system med spikar som få andra spelat ----
+VARDELAGE = True                # True = bygg och pappersspela även ett billigt värdesystem på varje V-omgång
+VARDE_BUDGET = 50               # kr högst per värdesystem (billigt = få hästar, stor vinst om det går in)
+VARDE_VIKT = 2.5                # hur hårt systemet jagar understreckade hästar (Balanserad = 1, Skrällvänlig = 2)
+VARDE_MIN_KVOT = 1.0            # lägg bara till hästar där botens chans är minst lika stor som streckprocenten
+VARDE_MAX_KVOT = 2.0            # räkna aldrig med mer än 2 gånger streckets chans (större skillnad = oftast botens misstag)
+VARDESPIK_KVOT = 1.2            # en spik räknas som värdespik när boten tror minst 20 % mer än strecket
+VARDESPIK_MIN_P = 0.25          # ... och ger hästen minst 25 % chans (annars är det en skräll, inte en spik)
 SYSTEM_BARA_JACKPOTT = False    # False = pappersspela V-system på alla omgångar (mer data att lära sig av); True = bara jackpott
 KORSPOOL_OVERVARDE = 0.15       # korspool-spel kräver minst +15 % enligt marknadens egna vinnarodds
 MAX_KOMBO_PER_LOPP = 1          # högst så många Trio- (och Tvilling-) spel per lopp. Flera kombinationer i samma lopp
