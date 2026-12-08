@@ -1946,6 +1946,26 @@
     }
    ],
    "slut_tid": "20:53"
+  },
+  "2026-12-08_8_9": {
+   "bana": "Axevalla",
+   "nr": 9,
+   "start": "2026-12-08T21:15:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "6-13-5",
+     "hast": "",
+     "insats": 10,
+     "odds": 149.86,
+     "lagsta_odds": 116.19,
+     "overvarde": 0.419
+    }
+   ],
+   "forhand_tid": "21:08",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
