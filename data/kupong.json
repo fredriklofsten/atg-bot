@@ -2253,6 +2253,37 @@
    ],
    "forhand_tid": "18:24",
    "svar": null,
+   "beslut": "spela",
+   "slut": [
+    {
+     "form": "Trio",
+     "val": "1-2-7",
+     "hast": "",
+     "insats": 10,
+     "odds": 93.97,
+     "lagsta_odds": 72.81,
+     "overvarde": 0.42
+    }
+   ],
+   "slut_tid": "18:36"
+  },
+  "2026-12-09_7_2": {
+   "bana": "Jägersro",
+   "nr": 2,
+   "start": "2026-12-09T18:51:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "2-4-5",
+     "hast": "",
+     "insats": 10,
+     "odds": 124.3,
+     "lagsta_odds": 104.7,
+     "overvarde": 0.306
+    }
+   ],
+   "forhand_tid": "18:36",
+   "svar": null,
    "beslut": null,
    "slut": []
   }
