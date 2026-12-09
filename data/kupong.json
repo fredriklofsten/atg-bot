@@ -2485,6 +2485,26 @@
     }
    ],
    "slut_tid": "20:49"
+  },
+  "2026-12-09_5_9": {
+   "bana": "Solvalla",
+   "nr": 9,
+   "start": "2026-12-09T21:26:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "8-9-1",
+     "hast": "",
+     "insats": 10,
+     "odds": 91.8,
+     "lagsta_odds": 78.96,
+     "overvarde": 0.279
+    }
+   ],
+   "forhand_tid": "21:17",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
