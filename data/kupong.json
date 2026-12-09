@@ -2524,8 +2524,19 @@
    ],
    "forhand_tid": "21:33",
    "svar": null,
-   "beslut": null,
-   "slut": []
+   "beslut": "spela",
+   "slut": [
+    {
+     "form": "Trio",
+     "val": "7-5-2",
+     "hast": "",
+     "insats": 10,
+     "odds": 55.73,
+     "lagsta_odds": 44.17,
+     "overvarde": 0.388
+    }
+   ],
+   "slut_tid": "21:37"
   },
   "2026-12-09_5_10": {
    "bana": "Solvalla",
