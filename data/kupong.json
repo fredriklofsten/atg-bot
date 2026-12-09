@@ -2359,6 +2359,26 @@
    "svar": null,
    "beslut": null,
    "slut": []
+  },
+  "2026-12-09_7_5": {
+   "bana": "Jägersro",
+   "nr": 5,
+   "start": "2026-12-09T20:02:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "7-4-2",
+     "hast": "",
+     "insats": 10,
+     "odds": 38.56,
+     "lagsta_odds": 30.04,
+     "overvarde": 0.412
+    }
+   ],
+   "forhand_tid": "19:47",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
