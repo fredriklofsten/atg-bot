@@ -2038,6 +2038,26 @@
     }
    ],
    "slut_tid": "12:17"
+  },
+  "2026-12-09_15_2": {
+   "bana": "Färjestad",
+   "nr": 2,
+   "start": "2026-12-09T12:42:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "10-8-14",
+     "hast": "",
+     "insats": 10,
+     "odds": 131.16,
+     "lagsta_odds": 105.98,
+     "overvarde": 0.361
+    }
+   ],
+   "forhand_tid": "12:35",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
