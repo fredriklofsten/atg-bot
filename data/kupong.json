@@ -2007,6 +2007,26 @@
    "beslut": "stryk",
    "slut": [],
    "slut_tid": "21:30"
+  },
+  "2026-12-09_15_1": {
+   "bana": "Färjestad",
+   "nr": 1,
+   "start": "2026-12-09T12:20:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "7-4-3",
+     "hast": "",
+     "insats": 10,
+     "odds": 56.58,
+     "lagsta_odds": 49.48,
+     "overvarde": 0.258
+    }
+   ],
+   "forhand_tid": "12:05",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
