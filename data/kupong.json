@@ -2940,6 +2940,26 @@
     }
    ],
    "slut_tid": "21:08"
+  },
+  "2026-12-10_6_10": {
+   "bana": "Åby",
+   "nr": 10,
+   "start": "2026-12-10T21:45:00",
+   "forhand": [
+    {
+     "form": "Vinnare",
+     "val": "12",
+     "hast": "Mellby Nosey",
+     "insats": 30,
+     "odds": 2.63,
+     "lagsta_odds": 2.4,
+     "overvarde": 0.207
+    }
+   ],
+   "forhand_tid": "21:30",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
