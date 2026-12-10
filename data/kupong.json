@@ -2888,6 +2888,26 @@
    "beslut": "stryk",
    "slut": [],
    "slut_tid": "20:18"
+  },
+  "2026-12-10_6_7": {
+   "bana": "Åby",
+   "nr": 7,
+   "start": "2026-12-10T20:42:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "10-3-1",
+     "hast": "",
+     "insats": 10,
+     "odds": 100.42,
+     "lagsta_odds": 88.9,
+     "overvarde": 0.243
+    }
+   ],
+   "forhand_tid": "20:27",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
