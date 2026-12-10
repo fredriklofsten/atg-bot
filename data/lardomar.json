@@ -1,5 +1,5 @@
 {
- "spel": 2611,
+ "spel": 2616,
  "lardomar": [
   {
    "kalla": "arena:egen",
@@ -136,7 +136,7 @@
   "arena:slumpen": {
    "Galopp eller diskad": 174,
    "Mitt i fältet": 58,
-   "Marknaden trodde mindre efter spelet": 47,
+   "Marknaden trodde mindre efter spelet": 48,
    "Nära (precis utanför)": 41,
    "Långt efter": 28,
    "En skräll vann": 3,
@@ -162,7 +162,7 @@
   },
   "huvud": {
    "Nära (precis utanför)": 178,
-   "Mitt i fältet": 138,
+   "Mitt i fältet": 139,
    "Långt efter": 28,
    "Galopp eller diskad": 27,
    "En skräll vann": 22,
@@ -211,16 +211,16 @@
    "andel_battre": 0.367
   },
   "arena:farsk": {
-   "spel": 90,
-   "snitt": 0.0619,
-   "se": 0.0139,
-   "andel_battre": 0.7
+   "spel": 91,
+   "snitt": 0.0622,
+   "se": 0.0137,
+   "andel_battre": 0.703
   },
   "arena:favoriten": {
-   "spel": 383,
-   "snitt": 0.0278,
+   "spel": 384,
+   "snitt": 0.028,
    "se": 0.0055,
-   "andel_battre": 0.606
+   "andel_battre": 0.607
   },
   "arena:flexibel": {
    "spel": 72,
@@ -241,14 +241,14 @@
    "andel_battre": 0.667
   },
   "arena:slumpen": {
-   "spel": 383,
-   "snitt": -0.1126,
+   "spel": 384,
+   "snitt": -0.1131,
    "se": 0.0113,
-   "andel_battre": 0.285
+   "andel_battre": 0.284
   },
   "arena:smarta": {
-   "spel": 406,
-   "snitt": 0.05,
+   "spel": 407,
+   "snitt": 0.0501,
    "se": 0.0075,
    "andel_battre": 0.631
   },
@@ -268,7 +268,7 @@
  "kalibrering": [
   {
    "grupp": "0–3 %",
-   "spel": 329,
+   "spel": 330,
    "trodde": 0.0147,
    "blev": 0.0152
   },
@@ -298,6 +298,16 @@
   }
  ],
  "senaste_forluster": [
+  {
+   "skapad": "2026-12-10T14:24",
+   "typ": "Trio",
+   "val": "3-2-5",
+   "odds": 96.03,
+   "chans": 0.0145,
+   "placering": null,
+   "vinnare": 2,
+   "orsak": "Mitt i fältet"
+  },
   {
    "skapad": "2026-12-10T13:01",
    "typ": "Trio",
@@ -407,16 +417,6 @@
    "placering": null,
    "vinnare": 5,
    "orsak": "Nära (precis utanför)"
-  },
-  {
-   "skapad": "2026-12-09T14:04",
-   "typ": "Trio",
-   "val": "7-11-6",
-   "odds": 126.58,
-   "chans": 0.01057,
-   "placering": null,
-   "vinnare": 6,
-   "orsak": "Mitt i fältet"
   }
  ],
  "kalibrering_k": {
@@ -436,10 +436,10 @@
   },
   "Trio": {
    "k": 0.95,
-   "spel": 308,
+   "spel": 309,
    "traffar": 5,
-   "forvantat": 4.87,
-   "forvantat_efter": 4.73
+   "forvantat": 4.88,
+   "forvantat_efter": 4.74
   },
   "Trio-pool": {
    "k": 0.95,
