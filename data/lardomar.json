@@ -1,5 +1,5 @@
 {
- "spel": 2693,
+ "spel": 2697,
  "lardomar": [
   {
    "kalla": "arena:egen",
@@ -167,7 +167,7 @@
    "Galopp eller diskad": 27,
    "En skräll vann": 23,
    "En avdelning fel": 15,
-   "Flera avdelningar fel": 10,
+   "Flera avdelningar fel": 14,
    "Struken": 1
   }
  },
@@ -268,9 +268,9 @@
  "kalibrering": [
   {
    "grupp": "0–3 %",
-   "spel": 333,
+   "spel": 335,
    "trodde": 0.0147,
-   "blev": 0.015
+   "blev": 0.0149
   },
   {
    "grupp": "3–7 %",
@@ -280,9 +280,9 @@
   },
   {
    "grupp": "7–15 %",
-   "spel": 40,
+   "spel": 41,
    "trodde": 0.0943,
-   "blev": 0.05
+   "blev": 0.0488
   },
   {
    "grupp": "15–30 %",
@@ -292,9 +292,9 @@
   },
   {
    "grupp": "30–100 %",
-   "spel": 38,
-   "trodde": 0.5056,
-   "blev": 0.5789
+   "spel": 39,
+   "trodde": 0.5007,
+   "blev": 0.5641
   }
  ],
  "senaste_forluster": [
@@ -307,6 +307,46 @@
    "placering": null,
    "vinnare": 12,
    "orsak": "En skräll vann"
+  },
+  {
+   "skapad": "2026-12-10T20:18",
+   "typ": "V4",
+   "val": "11,7/10,5/2,13,14,9,1,5/2,1",
+   "odds": null,
+   "chans": 0.09648,
+   "placering": null,
+   "vinnare": null,
+   "orsak": "Flera avdelningar fel"
+  },
+  {
+   "skapad": "2026-12-10T20:18",
+   "typ": "V4",
+   "val": "11,7/10,3,5/11,2,13,14,3,9,1,5/2,1,3,5",
+   "odds": null,
+   "chans": 0.31578,
+   "placering": null,
+   "vinnare": null,
+   "orsak": "Flera avdelningar fel"
+  },
+  {
+   "skapad": "2026-12-10T19:27",
+   "typ": "V64",
+   "val": "1,8/2,6,4,9,5,10/11,7,5,3/10/11,2,13,9/2",
+   "odds": null,
+   "chans": 0.02664,
+   "placering": null,
+   "vinnare": null,
+   "orsak": "Flera avdelningar fel"
+  },
+  {
+   "skapad": "2026-12-10T19:27",
+   "typ": "V64",
+   "val": "1,8/6,5,10/11,5/10,5/11,9/2",
+   "odds": null,
+   "chans": 0.00387,
+   "placering": null,
+   "vinnare": null,
+   "orsak": "Flera avdelningar fel"
   },
   {
    "skapad": "2026-12-10T18:17",
@@ -377,46 +417,6 @@
    "placering": null,
    "vinnare": 5,
    "orsak": "Nära (precis utanför)"
-  },
-  {
-   "skapad": "2026-12-09T21:00",
-   "typ": "Trio-pool",
-   "val": "7-3-4",
-   "odds": 117.53,
-   "chans": 0.01009,
-   "placering": null,
-   "vinnare": 4,
-   "orsak": "Nära (precis utanför)"
-  },
-  {
-   "skapad": "2026-12-09T20:49",
-   "typ": "Trio",
-   "val": "2-6-5",
-   "odds": 66.44,
-   "chans": 0.02225,
-   "placering": null,
-   "vinnare": 7,
-   "orsak": "Mitt i fältet"
-  },
-  {
-   "skapad": "2026-12-09T20:27",
-   "typ": "V86",
-   "val": "7/7/2/4,3/6,8,11/8,2,5/5,7,8/5,6,2",
-   "odds": null,
-   "chans": 0.00382,
-   "placering": null,
-   "vinnare": null,
-   "orsak": "Flera avdelningar fel"
-  },
-  {
-   "skapad": "2026-12-09T20:27",
-   "typ": "V86",
-   "val": "7/7,6/2/4,7,3/6,12,5,1,10,8,3,11/8/5,7,8/5,10,6,7,2",
-   "odds": null,
-   "chans": 0.03618,
-   "placering": null,
-   "vinnare": null,
-   "orsak": "Flera avdelningar fel"
   }
  ],
  "kalibrering_k": {
