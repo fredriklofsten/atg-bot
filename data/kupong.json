@@ -2958,8 +2958,28 @@
    ],
    "forhand_tid": "21:30",
    "svar": null,
-   "beslut": null,
-   "slut": []
+   "beslut": "spela",
+   "slut": [
+    {
+     "form": "Trio",
+     "val": "12-6-1",
+     "hast": "",
+     "insats": 10,
+     "odds": 94.82,
+     "lagsta_odds": 76.94,
+     "overvarde": 0.356
+    },
+    {
+     "form": "Vinnare",
+     "val": "12",
+     "hast": "Mellby Nosey",
+     "insats": 30,
+     "odds": 2.7,
+     "lagsta_odds": 2.45,
+     "overvarde": 0.211
+    }
+   ],
+   "slut_tid": "21:45"
   }
  },
  "budgetnotis": []
