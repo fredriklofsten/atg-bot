@@ -2919,6 +2919,27 @@
     }
    ],
    "slut_tid": "20:49"
+  },
+  "2026-12-10_6_8": {
+   "bana": "Åby",
+   "nr": 8,
+   "start": "2026-12-10T21:11:00",
+   "forhand": [],
+   "forhand_tid": null,
+   "svar": null,
+   "beslut": "spela",
+   "slut": [
+    {
+     "form": "Trio",
+     "val": "2-11-14",
+     "hast": "",
+     "insats": 10,
+     "odds": 119.13,
+     "lagsta_odds": 108.73,
+     "overvarde": 0.205
+    }
+   ],
+   "slut_tid": "21:08"
   }
  },
  "budgetnotis": []
