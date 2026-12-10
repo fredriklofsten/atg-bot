@@ -184,5 +184,36 @@
   "snitt_forbattring": -1.5672273156841498e-05,
   "battre_manader": 3,
   "infors": false
+ },
+ {
+  "id": "utan_spar",
+  "datum": "2026-12-10",
+  "planerad": "2026-12-10",
+  "text": "Spåren tillför inget utöver oddsen (ta bort dem)",
+  "regel": "Införs bara om snittet förbättras med minst 0.002 OCH idén är bättre i minst 4 av de 5 senaste månaderna.",
+  "manader": [
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11",
+   "2026-12"
+  ],
+  "fore": [
+   -1.672864150403155,
+   -1.6556095635908115,
+   -1.666285198964331,
+   -1.7277591545677784,
+   -1.576529793442588
+  ],
+  "efter": [
+   -1.6751073664713407,
+   -1.6557416634253228,
+   -1.6666027926068852,
+   -1.7290349646263559,
+   -1.577623637403671
+  ],
+  "snitt_forbattring": -0.0010125127129823497,
+  "battre_manader": 0,
+  "infors": false
  }
 ]
