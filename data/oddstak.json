@@ -1,5 +1,5 @@
 {
- "datum": "2026-12-10",
+ "datum": "2026-12-11",
  "tak": {
   "Vinnare": 12.0,
   "Plats": 6.0
@@ -9,118 +9,118 @@
    {
     "fran": 1.0,
     "till": 2.0,
-    "antal": 1937,
-    "traffar": 0.5503,
-    "oddsen_lovade": 0.6116,
+    "antal": 1940,
+    "traffar": 0.5505,
+    "oddsen_lovade": 0.6117,
     "kvot": 0.9,
     "roi": -0.104
    },
    {
     "fran": 2.0,
     "till": 3.0,
-    "antal": 3361,
-    "traffar": 0.3746,
+    "antal": 3374,
+    "traffar": 0.3743,
     "oddsen_lovade": 0.4028,
-    "kvot": 0.93,
-    "roi": -0.067
+    "kvot": 0.929,
+    "roi": -0.068
    },
    {
     "fran": 3.0,
     "till": 5.0,
-    "antal": 6163,
-    "traffar": 0.2176,
+    "antal": 6184,
+    "traffar": 0.2172,
     "oddsen_lovade": 0.2573,
-    "kvot": 0.846,
-    "roi": -0.153
+    "kvot": 0.844,
+    "roi": -0.154
    },
    {
     "fran": 5.0,
     "till": 8.0,
-    "antal": 6784,
-    "traffar": 0.14,
+    "antal": 6804,
+    "traffar": 0.1402,
     "oddsen_lovade": 0.1582,
-    "kvot": 0.885,
-    "roi": -0.117
+    "kvot": 0.886,
+    "roi": -0.115
    },
    {
     "fran": 8.0,
     "till": 12.0,
-    "antal": 6296,
-    "traffar": 0.0861,
+    "antal": 6317,
+    "traffar": 0.0864,
     "oddsen_lovade": 0.1026,
-    "kvot": 0.839,
-    "roi": -0.16
+    "kvot": 0.842,
+    "roi": -0.157
    },
    {
     "fran": 12.0,
     "till": 20.0,
-    "antal": 7790,
+    "antal": 7810,
     "traffar": 0.0506,
     "oddsen_lovade": 0.0652,
     "kvot": 0.775,
-    "roi": -0.226
+    "roi": -0.227
    },
    {
     "fran": 20.0,
     "till": 40.0,
-    "antal": 11469,
-    "traffar": 0.0253,
+    "antal": 11493,
+    "traffar": 0.0252,
     "oddsen_lovade": 0.0358,
-    "kvot": 0.706,
-    "roi": -0.295
+    "kvot": 0.704,
+    "roi": -0.296
    },
    {
     "fran": 40.0,
     "till": 1000.0,
-    "antal": 19325,
+    "antal": 19374,
     "traffar": 0.0075,
     "oddsen_lovade": 0.0146,
-    "kvot": 0.515,
-    "roi": -0.536
+    "kvot": 0.517,
+    "roi": -0.535
    }
   ],
   "Plats": [
    {
     "fran": 1.0,
     "till": 1.5,
-    "antal": 6312,
-    "traffar": 0.6847,
-    "oddsen_lovade": 0.7748,
+    "antal": 6334,
+    "traffar": 0.6846,
+    "oddsen_lovade": 0.7747,
     "kvot": 0.884,
     "roi": -0.117
    },
    {
     "fran": 1.5,
     "till": 2.0,
-    "antal": 9091,
-    "traffar": 0.4948,
+    "antal": 9125,
+    "traffar": 0.4944,
     "oddsen_lovade": 0.5759,
-    "kvot": 0.859,
-    "roi": -0.141
+    "kvot": 0.858,
+    "roi": -0.142
    },
    {
     "fran": 2.0,
     "till": 3.0,
-    "antal": 11394,
-    "traffar": 0.3357,
+    "antal": 11423,
+    "traffar": 0.336,
     "oddsen_lovade": 0.4129,
-    "kvot": 0.813,
-    "roi": -0.189
+    "kvot": 0.814,
+    "roi": -0.188
    },
    {
     "fran": 3.0,
     "till": 4.0,
-    "antal": 6923,
+    "antal": 6938,
     "traffar": 0.2469,
-    "oddsen_lovade": 0.2898,
+    "oddsen_lovade": 0.2899,
     "kvot": 0.852,
     "roi": -0.148
    },
    {
     "fran": 4.0,
     "till": 6.0,
-    "antal": 9166,
-    "traffar": 0.1703,
+    "antal": 9191,
+    "traffar": 0.1704,
     "oddsen_lovade": 0.2063,
     "kvot": 0.826,
     "roi": -0.176
@@ -128,29 +128,29 @@
    {
     "fran": 6.0,
     "till": 10.0,
-    "antal": 10227,
-    "traffar": 0.0947,
+    "antal": 10253,
+    "traffar": 0.0948,
     "oddsen_lovade": 0.1314,
     "kvot": 0.721,
-    "roi": -0.282
+    "roi": -0.281
    },
    {
     "fran": 10.0,
     "till": 20.0,
-    "antal": 8563,
-    "traffar": 0.0389,
+    "antal": 8580,
+    "traffar": 0.0388,
     "oddsen_lovade": 0.0763,
-    "kvot": 0.509,
-    "roi": -0.507
+    "kvot": 0.508,
+    "roi": -0.508
    },
    {
     "fran": 20.0,
     "till": 1000.0,
-    "antal": 1263,
+    "antal": 1265,
     "traffar": 0.0095,
     "oddsen_lovade": 0.0418,
     "kvot": 0.227,
-    "roi": -0.785
+    "roi": -0.786
    }
   ]
  }
