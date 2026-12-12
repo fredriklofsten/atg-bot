@@ -3365,6 +3365,26 @@
     }
    ],
    "slut_tid": "13:27"
+  },
+  "2026-12-12_33_2": {
+   "bana": "Östersund",
+   "nr": 2,
+   "start": "2026-12-12T13:52:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "3-9-10",
+     "hast": "",
+     "insats": 10,
+     "odds": 137.67,
+     "lagsta_odds": 112.32,
+     "overvarde": 0.348
+    }
+   ],
+   "forhand_tid": "13:37",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
