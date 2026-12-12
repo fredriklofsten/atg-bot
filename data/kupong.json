@@ -3417,6 +3417,26 @@
    "beslut": "stryk",
    "slut": [],
    "slut_tid": "14:33"
+  },
+  "2026-12-12_33_5": {
+   "bana": "Östersund",
+   "nr": 5,
+   "start": "2026-12-12T15:00:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "10-8-4",
+     "hast": "",
+     "insats": 10,
+     "odds": 145.56,
+     "lagsta_odds": 108.89,
+     "overvarde": 0.47
+    }
+   ],
+   "forhand_tid": "14:45",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
