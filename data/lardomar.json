@@ -1,5 +1,5 @@
 {
- "spel": 2845,
+ "spel": 2847,
  "lardomar": [
   {
    "kalla": "arena:egen",
@@ -167,8 +167,8 @@
    "Långt efter": 28,
    "Galopp eller diskad": 28,
    "En skräll vann": 23,
+   "Flera avdelningar fel": 16,
    "En avdelning fel": 16,
-   "Flera avdelningar fel": 14,
    "Struken": 1
   }
  },
@@ -200,6 +200,16 @@
    "forvantat": 0.48,
    "z": -0.7,
    "roi": -1.0,
+   "clv": null,
+   "clv_n": 0
+  },
+  "V4": {
+   "faktor": 0.843,
+   "spel": 21,
+   "traffar": 6,
+   "forvantat": 7.67,
+   "z": -0.88,
+   "roi": -0.6475,
    "clv": null,
    "clv_n": 0
   }
@@ -275,9 +285,9 @@
   },
   {
    "grupp": "3–7 %",
-   "spel": 31,
-   "trodde": 0.0465,
-   "blev": 0.0323
+   "spel": 32,
+   "trodde": 0.0467,
+   "blev": 0.0312
   },
   {
    "grupp": "7–15 %",
@@ -287,9 +297,9 @@
   },
   {
    "grupp": "15–30 %",
-   "spel": 13,
-   "trodde": 0.2186,
-   "blev": 0.3077
+   "spel": 14,
+   "trodde": 0.2201,
+   "blev": 0.2857
   },
   {
    "grupp": "30–100 %",
@@ -321,6 +331,16 @@
   },
   {
    "skapad": "2026-12-12T13:27",
+   "typ": "V4",
+   "val": "7,8,11/3,10/12,3,2/2,8",
+   "odds": null,
+   "chans": 0.05245,
+   "placering": null,
+   "vinnare": null,
+   "orsak": "Flera avdelningar fel"
+  },
+  {
+   "skapad": "2026-12-12T13:27",
    "typ": "Trio",
    "val": "11-7-8",
    "odds": 123.51,
@@ -328,6 +348,16 @@
    "placering": null,
    "vinnare": 7,
    "orsak": "Nära (precis utanför)"
+  },
+  {
+   "skapad": "2026-12-12T13:27",
+   "typ": "V4",
+   "val": "7,8,11/3,10/12,9,7,5,3,2/2,5,9,8,4",
+   "odds": null,
+   "chans": 0.24025,
+   "placering": null,
+   "vinnare": null,
+   "orsak": "Flera avdelningar fel"
   },
   {
    "skapad": "2026-12-11T20:54",
@@ -398,26 +428,6 @@
    "placering": null,
    "vinnare": 3,
    "orsak": "Mitt i fältet"
-  },
-  {
-   "skapad": "2026-12-11T13:26",
-   "typ": "Trio",
-   "val": "7-8-1",
-   "odds": 138.69,
-   "chans": 0.00976,
-   "placering": null,
-   "vinnare": 7,
-   "orsak": "Mitt i fältet"
-  },
-  {
-   "skapad": "2026-12-11T12:42",
-   "typ": "Trio",
-   "val": "8-5-12",
-   "odds": 143.74,
-   "chans": 0.01052,
-   "placering": null,
-   "vinnare": 12,
-   "orsak": "Nära (precis utanför)"
   }
  ],
  "kalibrering_k": {
