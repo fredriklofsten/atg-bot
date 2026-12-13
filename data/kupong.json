@@ -3695,6 +3695,26 @@
    "beslut": "stryk",
    "slut": [],
    "slut_tid": "16:34"
+  },
+  "2026-12-13_14_9": {
+   "bana": "Eskilstuna",
+   "nr": 9,
+   "start": "2026-12-13T16:57:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "4-5-2",
+     "hast": "",
+     "insats": 10,
+     "odds": 109.71,
+     "lagsta_odds": 99.46,
+     "overvarde": 0.213
+    }
+   ],
+   "forhand_tid": "16:50",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
