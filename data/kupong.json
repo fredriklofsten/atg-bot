@@ -3674,6 +3674,26 @@
     }
    ],
    "slut_tid": "16:14"
+  },
+  "2026-12-13_14_8": {
+   "bana": "Eskilstuna",
+   "nr": 8,
+   "start": "2026-12-13T16:37:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "5-7-4",
+     "hast": "",
+     "insats": 10,
+     "odds": 83.56,
+     "lagsta_odds": 66.96,
+     "overvarde": 0.373
+    }
+   ],
+   "forhand_tid": "16:22",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
