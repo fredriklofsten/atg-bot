@@ -275,6 +275,9 @@ def notis(titel, text, prio="default", knappar=None, klick=None, taggar=("horse"
     """Skickar en notis till appen ntfy om NTFY_AMNE är satt (gratis, ingen inloggning).
     knappar: ntfy-actions, t.ex. [{"action": "view", "label": "Öppna", "url": "..."}] (max 3).
     klick: adress som öppnas när man trycker på själva notisen."""
+    import config
+    if not getattr(config, "NOTISER_PA", True):
+        return False
     amne = os.environ.get("NTFY_AMNE")
     if not amne:
         return False
