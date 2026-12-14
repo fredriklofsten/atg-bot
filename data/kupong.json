@@ -3861,6 +3861,26 @@
     }
    ],
    "slut_tid": "13:44"
+  },
+  "2026-12-14_32_6": {
+   "bana": "Örebro",
+   "nr": 6,
+   "start": "2026-12-14T14:07:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "7-11-6",
+     "hast": "",
+     "insats": 10,
+     "odds": 118.07,
+     "lagsta_odds": 89.46,
+     "overvarde": 0.452
+    }
+   ],
+   "forhand_tid": "14:00",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
