@@ -1,5 +1,5 @@
 {
- "spel": 3028,
+ "spel": 3038,
  "lardomar": [
   {
    "kalla": "arena:egen",
@@ -119,7 +119,7 @@
    "text": "Arenans bot 'egen' överskattar sina chanser för speltyp × oddsnivå = Vinnare · 3–7 %: 6 träffar på 116 spel, men den räknade med 15.1."
   }
  ],
- "testade_grupper": 141,
+ "testade_grupper": 143,
  "orsaker": {
   "arena:egen": {
    "Galopp eller diskad": 190,
@@ -205,9 +205,9 @@
    "Mitt i fältet": 154,
    "Långt efter": 28,
    "Galopp eller diskad": 28,
+   "En avdelning fel": 25,
    "En skräll vann": 23,
-   "Flera avdelningar fel": 20,
-   "En avdelning fel": 19,
+   "Flera avdelningar fel": 21,
    "Struken": 1
   }
  },
@@ -249,16 +249,6 @@
    "forvantat": 0.48,
    "z": -0.7,
    "roi": -1.0,
-   "clv": null,
-   "clv_n": 0
-  },
-  "V4": {
-   "faktor": 0.946,
-   "spel": 25,
-   "traffar": 8,
-   "forvantat": 8.63,
-   "z": -0.3,
-   "roi": -0.6407,
    "clv": null,
    "clv_n": 0
   }
@@ -334,27 +324,27 @@
   },
   {
    "grupp": "3–7 %",
-   "spel": 32,
-   "trodde": 0.0467,
-   "blev": 0.0312
+   "spel": 33,
+   "trodde": 0.0473,
+   "blev": 0.0303
   },
   {
    "grupp": "7–15 %",
-   "spel": 43,
-   "trodde": 0.0939,
-   "blev": 0.0465
+   "spel": 45,
+   "trodde": 0.0957,
+   "blev": 0.0444
   },
   {
    "grupp": "15–30 %",
-   "spel": 16,
-   "trodde": 0.2182,
-   "blev": 0.3125
+   "spel": 19,
+   "trodde": 0.221,
+   "blev": 0.3158
   },
   {
    "grupp": "30–100 %",
-   "spel": 44,
-   "trodde": 0.5004,
-   "blev": 0.5682
+   "spel": 48,
+   "trodde": 0.5116,
+   "blev": 0.5625
   }
  ],
  "senaste_forluster": [
@@ -429,6 +419,26 @@
    "orsak": "Mitt i fältet"
   },
   {
+   "skapad": "2026-12-13T16:34",
+   "typ": "V3",
+   "val": "5,10/4,2,9/11,9,4,15,3,13,5,7",
+   "odds": null,
+   "chans": 0.19588,
+   "placering": null,
+   "vinnare": null,
+   "orsak": "En avdelning fel"
+  },
+  {
+   "skapad": "2026-12-13T16:14",
+   "typ": "Trio",
+   "val": "5-7-2",
+   "odds": 137.01,
+   "chans": 0.0106,
+   "placering": null,
+   "vinnare": 2,
+   "orsak": "Mitt i fältet"
+  },
+  {
    "skapad": "2026-12-13T16:14",
    "typ": "V4",
    "val": "2,5,7/5/4,2,5,9,11/6,15,5",
@@ -449,16 +459,6 @@
    "orsak": "En avdelning fel"
   },
   {
-   "skapad": "2026-12-13T16:14",
-   "typ": "Trio",
-   "val": "5-7-2",
-   "odds": 137.01,
-   "chans": 0.0106,
-   "placering": null,
-   "vinnare": 2,
-   "orsak": "Mitt i fältet"
-  },
-  {
    "skapad": "2026-12-13T15:32",
    "typ": "Trio",
    "val": "5-1-8",
@@ -467,16 +467,6 @@
    "placering": null,
    "vinnare": 4,
    "orsak": "Nära (precis utanför)"
-  },
-  {
-   "skapad": "2026-12-13T14:58",
-   "typ": "GS75",
-   "val": "6,8/1/5,8/7/5,10,9/4,9/9,5",
-   "odds": null,
-   "chans": 0.00074,
-   "placering": null,
-   "vinnare": null,
-   "orsak": "Flera avdelningar fel"
   }
  ],
  "kalibrering_k": {
