@@ -4110,6 +4110,35 @@
     }
    ],
    "slut_tid": "21:30"
+  },
+  "2026-12-15_27_1": {
+   "bana": "Umåker",
+   "nr": 1,
+   "start": "2026-12-15T12:20:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "1-5-7",
+     "hast": "",
+     "insats": 10,
+     "odds": 77.93,
+     "lagsta_odds": 61.01,
+     "overvarde": 0.405
+    },
+    {
+     "form": "Trio",
+     "val": "1-7-4",
+     "hast": "",
+     "insats": 10,
+     "odds": 107.62,
+     "lagsta_odds": 98.24,
+     "overvarde": 0.205
+    }
+   ],
+   "forhand_tid": "12:05",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
