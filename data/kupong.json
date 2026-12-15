@@ -4161,6 +4161,35 @@
    "beslut": "stryk",
    "slut": [],
    "slut_tid": "12:39"
+  },
+  "2026-12-15_27_5": {
+   "bana": "Umåker",
+   "nr": 5,
+   "start": "2026-12-15T13:47:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "2-3-6",
+     "hast": "",
+     "insats": 10,
+     "odds": 74.16,
+     "lagsta_odds": 55.57,
+     "overvarde": 0.468
+    },
+    {
+     "form": "Trio",
+     "val": "3-5-6",
+     "hast": "",
+     "insats": 10,
+     "odds": 33.51,
+     "lagsta_odds": 28.66,
+     "overvarde": 0.286
+    }
+   ],
+   "forhand_tid": "13:40",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
