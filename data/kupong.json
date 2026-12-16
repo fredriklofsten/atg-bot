@@ -4305,6 +4305,26 @@
     }
    ],
    "slut_tid": "13:23"
+  },
+  "2026-12-16_8_5": {
+   "bana": "Axevalla",
+   "nr": 5,
+   "start": "2026-12-16T13:47:00",
+   "forhand": [
+    {
+     "form": "Vinnare",
+     "val": "5",
+     "hast": "Waitinonasunnyday",
+     "insats": 15,
+     "odds": 4.33,
+     "lagsta_odds": 3.93,
+     "overvarde": 0.213
+    }
+   ],
+   "forhand_tid": "13:32",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
