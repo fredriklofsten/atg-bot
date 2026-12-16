@@ -1,5 +1,5 @@
 {
- "spel": 3202,
+ "spel": 3212,
  "lardomar": [
   {
    "kalla": "arena:egen",
@@ -189,7 +189,7 @@
   "arena:slumpen": {
    "Galopp eller diskad": 215,
    "Mitt i fältet": 62,
-   "Marknaden trodde mindre efter spelet": 53,
+   "Marknaden trodde mindre efter spelet": 54,
    "Nära (precis utanför)": 44,
    "Långt efter": 34,
    "En skräll vann": 5,
@@ -214,8 +214,8 @@
    "Struken": 2
   },
   "huvud": {
-   "Nära (precis utanför)": 195,
-   "Mitt i fältet": 156,
+   "Nära (precis utanför)": 196,
+   "Mitt i fältet": 157,
    "Långt efter": 30,
    "Galopp eller diskad": 28,
    "En avdelning fel": 27,
@@ -246,12 +246,12 @@
    "clv_n": 0
   },
   "Trio": {
-   "faktor": 0.96,
-   "spel": 340,
+   "faktor": 0.957,
+   "spel": 342,
    "traffar": 5,
-   "forvantat": 5.33,
-   "z": -0.14,
-   "roi": 0.1018,
+   "forvantat": 5.36,
+   "z": -0.16,
+   "roi": 0.0954,
    "clv": null,
    "clv_n": 0
   },
@@ -284,40 +284,40 @@
    "andel_battre": 0.372
   },
   "arena:farsk": {
-   "spel": 153,
-   "snitt": 0.0503,
+   "spel": 154,
+   "snitt": 0.0499,
    "se": 0.0103,
-   "andel_battre": 0.667
+   "andel_battre": 0.662
   },
   "arena:favoriten": {
-   "spel": 455,
-   "snitt": 0.0307,
+   "spel": 456,
+   "snitt": 0.0306,
    "se": 0.0051,
-   "andel_battre": 0.613
+   "andel_battre": 0.612
   },
   "arena:flexibel": {
-   "spel": 92,
-   "snitt": 0.0599,
-   "se": 0.0134,
-   "andel_battre": 0.63
+   "spel": 93,
+   "snitt": 0.0591,
+   "se": 0.0133,
+   "andel_battre": 0.624
   },
   "arena:huvud": {
-   "spel": 225,
-   "snitt": 0.0597,
-   "se": 0.0086,
-   "andel_battre": 0.667
+   "spel": 226,
+   "snitt": 0.0594,
+   "se": 0.0085,
+   "andel_battre": 0.664
   },
   "arena:rad": {
-   "spel": 174,
-   "snitt": 0.0512,
+   "spel": 175,
+   "snitt": 0.0509,
    "se": 0.0091,
-   "andel_battre": 0.661
+   "andel_battre": 0.657
   },
   "arena:slumpen": {
-   "spel": 453,
-   "snitt": -0.1064,
+   "spel": 454,
+   "snitt": -0.1066,
    "se": 0.0103,
-   "andel_battre": 0.296
+   "andel_battre": 0.295
   },
   "arena:smarta": {
    "spel": 470,
@@ -326,24 +326,24 @@
    "andel_battre": 0.626
   },
   "arena:stram": {
-   "spel": 225,
-   "snitt": 0.0607,
+   "spel": 226,
+   "snitt": 0.0603,
    "se": 0.0084,
-   "andel_battre": 0.667
+   "andel_battre": 0.664
   },
   "huvud": {
-   "spel": 15,
-   "snitt": 0.0655,
-   "se": 0.0378,
-   "andel_battre": 0.733
+   "spel": 16,
+   "snitt": 0.0607,
+   "se": 0.0357,
+   "andel_battre": 0.688
   }
  },
  "kalibrering": [
   {
    "grupp": "0–3 %",
-   "spel": 372,
+   "spel": 374,
    "trodde": 0.0146,
-   "blev": 0.0161
+   "blev": 0.016
   },
   {
    "grupp": "3–7 %",
@@ -365,9 +365,9 @@
   },
   {
    "grupp": "30–100 %",
-   "spel": 49,
-   "trodde": 0.5126,
-   "blev": 0.5714
+   "spel": 50,
+   "trodde": 0.5113,
+   "blev": 0.58
   }
  ],
  "senaste_forluster": [
@@ -509,10 +509,10 @@
   },
   "Trio": {
    "k": 0.9,
-   "spel": 340,
+   "spel": 342,
    "traffar": 5,
-   "forvantat": 5.33,
-   "forvantat_efter": 5.03
+   "forvantat": 5.36,
+   "forvantat_efter": 5.06
   },
   "Trio-pool": {
    "k": 0.95,
