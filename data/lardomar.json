@@ -1,18 +1,18 @@
 {
- "spel": 3434,
+ "spel": 3445,
  "lardomar": [
   {
    "kalla": "arena:egen",
    "rubrik": "Speltyp",
    "grupp": "Vinnare",
-   "spel": 440,
+   "spel": 441,
    "traffar": 39,
-   "forvantat": 74.31,
-   "z": -4.9,
-   "roi": 0.0858,
-   "clv": -0.0375,
-   "clv_n": 439,
-   "text": "Arenans bot 'egen' överskattar sina chanser för speltyp = Vinnare: 39 träffar på 440 spel, men den räknade med 74.3."
+   "forvantat": 74.55,
+   "z": -4.93,
+   "roi": 0.0834,
+   "clv": -0.0374,
+   "clv_n": 440,
+   "text": "Arenans bot 'egen' överskattar sina chanser för speltyp = Vinnare: 39 träffar på 441 spel, men den räknade med 74.5."
   },
   {
    "kalla": "arena:egen",
@@ -31,14 +31,14 @@
    "kalla": "arena:egen",
    "rubrik": "Oddsrörelse före spelet",
    "grupp": "uppspelad",
-   "spel": 227,
+   "spel": 228,
    "traffar": 6,
-   "forvantat": 24.25,
-   "z": -4.07,
-   "roi": -0.1229,
-   "clv": -0.0958,
-   "clv_n": 226,
-   "text": "Arenans bot 'egen' överskattar sina chanser för oddsrörelse före spelet = uppspelad: 6 träffar på 227 spel, men den räknade med 24.2."
+   "forvantat": 24.49,
+   "z": -4.11,
+   "roi": -0.1267,
+   "clv": -0.0954,
+   "clv_n": 227,
+   "text": "Arenans bot 'egen' överskattar sina chanser för oddsrörelse före spelet = uppspelad: 6 träffar på 228 spel, men den räknade med 24.5."
   },
   {
    "kalla": "arena:egen",
@@ -122,20 +122,20 @@
    "kalla": "arena:egen",
    "rubrik": "Startmetod",
    "grupp": "volt",
-   "spel": 152,
+   "spel": 153,
    "traffar": 14,
-   "forvantat": 25.49,
-   "z": -2.74,
-   "roi": -0.0026,
-   "clv": -0.058,
-   "clv_n": 152,
-   "text": "Arenans bot 'egen' överskattar sina chanser för startmetod = volt: 14 träffar på 152 spel, men den räknade med 25.5."
+   "forvantat": 25.73,
+   "z": -2.78,
+   "roi": -0.0092,
+   "clv": -0.0576,
+   "clv_n": 153,
+   "text": "Arenans bot 'egen' överskattar sina chanser för startmetod = volt: 14 träffar på 153 spel, men den räknade med 25.7."
   }
  ],
  "testade_grupper": 148,
  "orsaker": {
   "arena:egen": {
-   "Galopp eller diskad": 211,
+   "Galopp eller diskad": 212,
    "Mitt i fältet": 80,
    "Nära (precis utanför)": 47,
    "Marknaden trodde mindre efter spelet": 32,
@@ -145,7 +145,7 @@
   },
   "arena:farsk": {
    "Galopp eller diskad": 66,
-   "Mitt i fältet": 28,
+   "Mitt i fältet": 29,
    "Nära (precis utanför)": 27,
    "Långt efter": 5,
    "En skräll vann": 4,
@@ -155,7 +155,7 @@
   "arena:favoriten": {
    "Galopp eller diskad": 133,
    "Nära (precis utanför)": 79,
-   "Mitt i fältet": 75,
+   "Mitt i fältet": 76,
    "Långt efter": 10,
    "En skräll vann": 7,
    "Marknaden trodde mindre efter spelet": 3,
@@ -164,13 +164,13 @@
   "arena:flexibel": {
    "Galopp eller diskad": 24,
    "Nära (precis utanför)": 18,
-   "Mitt i fältet": 15,
+   "Mitt i fältet": 16,
    "Långt efter": 5,
    "En skräll vann": 2
   },
   "arena:huvud": {
    "Galopp eller diskad": 75,
-   "Mitt i fältet": 36,
+   "Mitt i fältet": 37,
    "Nära (precis utanför)": 31,
    "Långt efter": 7,
    "En skräll vann": 4,
@@ -179,8 +179,8 @@
   },
   "arena:rad": {
    "Galopp eller diskad": 62,
+   "Mitt i fältet": 26,
    "Nära (precis utanför)": 25,
-   "Mitt i fältet": 25,
    "Långt efter": 7,
    "En skräll vann": 3,
    "Marknaden trodde mindre efter spelet": 2,
@@ -197,7 +197,7 @@
   },
   "arena:smarta": {
    "Galopp eller diskad": 163,
-   "Mitt i fältet": 98,
+   "Mitt i fältet": 99,
    "Nära (precis utanför)": 78,
    "Långt efter": 18,
    "Marknaden trodde mindre efter spelet": 9,
@@ -206,7 +206,7 @@
   },
   "arena:stram": {
    "Galopp eller diskad": 73,
-   "Mitt i fältet": 37,
+   "Mitt i fältet": 38,
    "Nära (precis utanför)": 31,
    "Långt efter": 7,
    "En skräll vann": 4,
@@ -214,8 +214,8 @@
    "Struken": 2
   },
   "huvud": {
-   "Nära (precis utanför)": 205,
-   "Mitt i fältet": 163,
+   "Nära (precis utanför)": 206,
+   "Mitt i fältet": 164,
    "Långt efter": 31,
    "En avdelning fel": 29,
    "Galopp eller diskad": 28,
@@ -246,21 +246,21 @@
    "clv_n": 0
   },
   "Trio": {
-   "faktor": 0.936,
-   "spel": 357,
+   "faktor": 0.935,
+   "spel": 358,
    "traffar": 5,
-   "forvantat": 5.55,
-   "z": -0.23,
-   "roi": 0.0493,
+   "forvantat": 5.56,
+   "z": -0.24,
+   "roi": 0.0464,
    "clv": null,
    "clv_n": 0
   },
   "Trio-pool": {
-   "faktor": 0.852,
-   "spel": 38,
+   "faktor": 0.85,
+   "spel": 39,
    "traffar": 0,
-   "forvantat": 0.52,
-   "z": -0.73,
+   "forvantat": 0.53,
+   "z": -0.74,
    "roi": -1.0,
    "clv": null,
    "clv_n": 0
@@ -268,58 +268,58 @@
  },
  "clv": {
   "arena:egen": {
-   "spel": 439,
-   "snitt": -0.0375,
+   "spel": 440,
+   "snitt": -0.0374,
    "se": 0.0102,
-   "andel_battre": 0.367
+   "andel_battre": 0.366
   },
   "arena:farsk": {
-   "spel": 189,
-   "snitt": 0.0489,
+   "spel": 190,
+   "snitt": 0.0485,
    "se": 0.0094,
-   "andel_battre": 0.661
+   "andel_battre": 0.658
   },
   "arena:favoriten": {
-   "spel": 482,
-   "snitt": 0.0312,
+   "spel": 483,
+   "snitt": 0.0311,
    "se": 0.0049,
-   "andel_battre": 0.62
+   "andel_battre": 0.619
   },
   "arena:flexibel": {
-   "spel": 102,
-   "snitt": 0.0591,
-   "se": 0.0124,
-   "andel_battre": 0.637
+   "spel": 103,
+   "snitt": 0.0584,
+   "se": 0.0123,
+   "andel_battre": 0.631
   },
   "arena:huvud": {
-   "spel": 243,
-   "snitt": 0.0589,
+   "spel": 244,
+   "snitt": 0.0585,
    "se": 0.008,
-   "andel_battre": 0.671
+   "andel_battre": 0.668
   },
   "arena:rad": {
-   "spel": 194,
-   "snitt": 0.0509,
-   "se": 0.0084,
-   "andel_battre": 0.665
+   "spel": 195,
+   "snitt": 0.0506,
+   "se": 0.0083,
+   "andel_battre": 0.662
   },
   "arena:slumpen": {
-   "spel": 480,
-   "snitt": -0.1077,
+   "spel": 481,
+   "snitt": -0.1072,
    "se": 0.0099,
-   "andel_battre": 0.292
+   "andel_battre": 0.293
   },
   "arena:smarta": {
-   "spel": 496,
-   "snitt": 0.0484,
+   "spel": 497,
+   "snitt": 0.0482,
    "se": 0.0065,
-   "andel_battre": 0.629
+   "andel_battre": 0.628
   },
   "arena:stram": {
-   "spel": 243,
-   "snitt": 0.0597,
+   "spel": 244,
+   "snitt": 0.0594,
    "se": 0.0079,
-   "andel_battre": 0.671
+   "andel_battre": 0.668
   },
   "huvud": {
    "spel": 17,
@@ -331,7 +331,7 @@
  "kalibrering": [
   {
    "grupp": "0–3 %",
-   "spel": 391,
+   "spel": 393,
    "trodde": 0.0145,
    "blev": 0.0153
   },
@@ -361,6 +361,26 @@
   }
  ],
  "senaste_forluster": [
+  {
+   "skapad": "2026-12-17T18:39",
+   "typ": "Trio-pool",
+   "val": "4-7-2",
+   "odds": 84.17,
+   "chans": 0.0152,
+   "placering": null,
+   "vinnare": 2,
+   "orsak": "Mitt i fältet"
+  },
+  {
+   "skapad": "2026-12-17T18:39",
+   "typ": "Trio",
+   "val": "2-7-3",
+   "odds": 70.43,
+   "chans": 0.01942,
+   "placering": null,
+   "vinnare": 2,
+   "orsak": "Nära (precis utanför)"
+  },
   {
    "skapad": "2026-12-17T18:17",
    "typ": "Trio",
@@ -414,16 +434,6 @@
   {
    "skapad": "2026-12-16T21:00",
    "typ": "V3",
-   "val": "6/7,6/8,3,6",
-   "odds": null,
-   "chans": 0.15377,
-   "placering": null,
-   "vinnare": null,
-   "orsak": "Flera avdelningar fel"
-  },
-  {
-   "skapad": "2026-12-16T21:00",
-   "typ": "V3",
    "val": "6/7,6,2,4/8,7,10,1,4,3,2,6,9",
    "odds": null,
    "chans": 0.42999,
@@ -440,6 +450,16 @@
    "placering": null,
    "vinnare": 7,
    "orsak": "Mitt i fältet"
+  },
+  {
+   "skapad": "2026-12-16T21:00",
+   "typ": "V3",
+   "val": "6/7,6/8,3,6",
+   "odds": null,
+   "chans": 0.15377,
+   "placering": null,
+   "vinnare": null,
+   "orsak": "Flera avdelningar fel"
   },
   {
    "skapad": "2026-12-16T19:48",
@@ -460,26 +480,6 @@
    "placering": null,
    "vinnare": 6,
    "orsak": "Nära (precis utanför)"
-  },
-  {
-   "skapad": "2026-12-16T19:24",
-   "typ": "Trio",
-   "val": "1-8-4",
-   "odds": 52.17,
-   "chans": 0.02671,
-   "placering": null,
-   "vinnare": 4,
-   "orsak": "Nära (precis utanför)"
-  },
-  {
-   "skapad": "2026-12-16T18:12",
-   "typ": "Trio",
-   "val": "3-10-6",
-   "odds": 112.65,
-   "chans": 0.01111,
-   "placering": null,
-   "vinnare": 10,
-   "orsak": "Nära (precis utanför)"
   }
  ],
  "kalibrering_k": {
@@ -499,17 +499,17 @@
   },
   "Trio": {
    "k": 0.9,
-   "spel": 357,
+   "spel": 358,
    "traffar": 5,
-   "forvantat": 5.55,
-   "forvantat_efter": 5.24
+   "forvantat": 5.56,
+   "forvantat_efter": 5.26
   },
   "Trio-pool": {
    "k": 0.95,
-   "spel": 38,
+   "spel": 39,
    "traffar": 0,
-   "forvantat": 0.52,
-   "forvantat_efter": 0.51
+   "forvantat": 0.53,
+   "forvantat_efter": 0.52
   }
  }
 }
