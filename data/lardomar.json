@@ -1,5 +1,5 @@
 {
- "spel": 3433,
+ "spel": 3434,
  "lardomar": [
   {
    "kalla": "arena:egen",
@@ -216,7 +216,7 @@
   "huvud": {
    "Nära (precis utanför)": 205,
    "Mitt i fältet": 163,
-   "Långt efter": 30,
+   "Långt efter": 31,
    "En avdelning fel": 29,
    "Galopp eller diskad": 28,
    "En skräll vann": 25,
@@ -246,12 +246,12 @@
    "clv_n": 0
   },
   "Trio": {
-   "faktor": 0.937,
-   "spel": 356,
+   "faktor": 0.936,
+   "spel": 357,
    "traffar": 5,
-   "forvantat": 5.54,
+   "forvantat": 5.55,
    "z": -0.23,
-   "roi": 0.0523,
+   "roi": 0.0493,
    "clv": null,
    "clv_n": 0
   },
@@ -331,9 +331,9 @@
  "kalibrering": [
   {
    "grupp": "0–3 %",
-   "spel": 390,
+   "spel": 391,
    "trodde": 0.0145,
-   "blev": 0.0154
+   "blev": 0.0153
   },
   {
    "grupp": "3–7 %",
@@ -499,10 +499,10 @@
   },
   "Trio": {
    "k": 0.9,
-   "spel": 356,
+   "spel": 357,
    "traffar": 5,
-   "forvantat": 5.54,
-   "forvantat_efter": 5.23
+   "forvantat": 5.55,
+   "forvantat_efter": 5.24
   },
   "Trio-pool": {
    "k": 0.95,
