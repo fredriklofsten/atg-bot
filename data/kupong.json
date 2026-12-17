@@ -4708,6 +4708,26 @@
    "beslut": "stryk",
    "slut": [],
    "slut_tid": "19:31"
+  },
+  "2026-12-17_9_6": {
+   "bana": "Bergsåker",
+   "nr": 6,
+   "start": "2026-12-17T19:52:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "6-8-10",
+     "hast": "",
+     "insats": 10,
+     "odds": 112.62,
+     "lagsta_odds": 97.66,
+     "overvarde": 0.268
+    }
+   ],
+   "forhand_tid": "19:37",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
