@@ -5312,6 +5312,26 @@
    "beslut": "stryk",
    "slut": [],
    "slut_tid": "21:12"
+  },
+  "2026-12-18_19_10": {
+   "bana": "Kalmar",
+   "nr": 10,
+   "start": "2026-12-18T21:33:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "3-11-10",
+     "hast": "",
+     "insats": 10,
+     "odds": 113.58,
+     "lagsta_odds": 104.01,
+     "overvarde": 0.201
+    }
+   ],
+   "forhand_tid": "21:24",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
