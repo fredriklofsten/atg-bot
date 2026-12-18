@@ -4926,6 +4926,26 @@
    "beslut": "stryk",
    "slut": [],
    "slut_tid": "14:28"
+  },
+  "2026-12-18_23_8": {
+   "bana": "Romme",
+   "nr": 8,
+   "start": "2026-12-18T14:49:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "5-1-12",
+     "hast": "",
+     "insats": 10,
+     "odds": 115.12,
+     "lagsta_odds": 85.84,
+     "overvarde": 0.475
+    }
+   ],
+   "forhand_tid": "14:35",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []

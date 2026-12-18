@@ -1,5 +1,5 @@
 {
- "spel": 3562,
+ "spel": 3563,
  "lardomar": [
   {
    "kalla": "arena:egen",
@@ -214,7 +214,7 @@
    "Struken": 2
   },
   "huvud": {
-   "Nära (precis utanför)": 212,
+   "Nära (precis utanför)": 213,
    "Mitt i fältet": 166,
    "En avdelning fel": 32,
    "Långt efter": 31,
@@ -246,12 +246,12 @@
    "clv_n": 0
   },
   "Trio": {
-   "faktor": 0.924,
-   "spel": 365,
+   "faktor": 0.922,
+   "spel": 366,
    "traffar": 5,
-   "forvantat": 5.66,
-   "z": -0.28,
-   "roi": 0.0263,
+   "forvantat": 5.68,
+   "z": -0.29,
+   "roi": 0.0235,
    "clv": null,
    "clv_n": 0
   },
@@ -341,9 +341,9 @@
  "kalibrering": [
   {
    "grupp": "0–3 %",
-   "spel": 401,
-   "trodde": 0.0144,
-   "blev": 0.015
+   "spel": 402,
+   "trodde": 0.0145,
+   "blev": 0.0149
   },
   {
    "grupp": "3–7 %",
@@ -423,6 +423,16 @@
   },
   {
    "skapad": "2026-12-17T20:53",
+   "typ": "Trio",
+   "val": "11-7-6",
+   "odds": 90.69,
+   "chans": 0.01608,
+   "placering": null,
+   "vinnare": 8,
+   "orsak": "Mitt i fältet"
+  },
+  {
+   "skapad": "2026-12-17T20:53",
    "typ": "V3",
    "val": "11/4,1,12,3/3,6,2",
    "odds": null,
@@ -440,16 +450,6 @@
    "placering": null,
    "vinnare": null,
    "orsak": "En avdelning fel"
-  },
-  {
-   "skapad": "2026-12-17T20:53",
-   "typ": "Trio",
-   "val": "11-7-6",
-   "odds": 90.69,
-   "chans": 0.01608,
-   "placering": null,
-   "vinnare": 8,
-   "orsak": "Mitt i fältet"
   },
   {
    "skapad": "2026-12-17T20:11",
@@ -509,10 +509,10 @@
   },
   "Trio": {
    "k": 0.9,
-   "spel": 365,
+   "spel": 366,
    "traffar": 5,
-   "forvantat": 5.66,
-   "forvantat_efter": 5.34
+   "forvantat": 5.68,
+   "forvantat_efter": 5.36
   },
   "Trio-pool": {
    "k": 0.95,
