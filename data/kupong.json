@@ -4996,8 +4996,9 @@
    ],
    "forhand_tid": "18:35",
    "svar": null,
-   "beslut": null,
-   "slut": []
+   "beslut": "stryk",
+   "slut": [],
+   "slut_tid": "18:39"
   },
   "2026-12-18_11_2": {
    "bana": "Boden",
