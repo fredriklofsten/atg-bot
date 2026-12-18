@@ -4881,8 +4881,9 @@
    ],
    "forhand_tid": "12:53",
    "svar": null,
-   "beslut": null,
-   "slut": []
+   "beslut": "stryk",
+   "slut": [],
+   "slut_tid": "13:05"
   }
  },
  "budgetnotis": []
