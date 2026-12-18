@@ -5163,8 +5163,19 @@
    ],
    "forhand_tid": "20:05",
    "svar": null,
-   "beslut": null,
-   "slut": []
+   "beslut": "spela",
+   "slut": [
+    {
+     "form": "Trio",
+     "val": "2-8-3",
+     "hast": "",
+     "insats": 10,
+     "odds": 65.3,
+     "lagsta_odds": 49.4,
+     "overvarde": 0.454
+    }
+   ],
+   "slut_tid": "20:11"
   },
   "2026-12-18_11_6": {
    "bana": "Boden",
