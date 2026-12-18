@@ -1,5 +1,5 @@
 {
- "spel": 3548,
+ "spel": 3549,
  "lardomar": [
   {
    "kalla": "arena:egen",
@@ -332,10 +332,10 @@
    "andel_battre": 0.672
   },
   "huvud": {
-   "spel": 17,
-   "snitt": 0.057,
-   "se": 0.0338,
-   "andel_battre": 0.647
+   "spel": 18,
+   "snitt": 0.0502,
+   "se": 0.0325,
+   "andel_battre": 0.611
   }
  },
  "kalibrering": [
@@ -365,9 +365,9 @@
   },
   {
    "grupp": "30–100 %",
-   "spel": 54,
-   "trodde": 0.5041,
-   "blev": 0.5556
+   "spel": 55,
+   "trodde": 0.5018,
+   "blev": 0.5636
   }
  ],
  "senaste_forluster": [
