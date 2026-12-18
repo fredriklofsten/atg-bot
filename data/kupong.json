@@ -5040,6 +5040,26 @@
    "svar": null,
    "beslut": null,
    "slut": []
+  },
+  "2026-12-18_11_3": {
+   "bana": "Boden",
+   "nr": 3,
+   "start": "2026-12-18T19:15:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "3-5-8",
+     "hast": "",
+     "insats": 10,
+     "odds": 131.76,
+     "lagsta_odds": 101.18,
+     "overvarde": 0.432
+    }
+   ],
+   "forhand_tid": "19:00",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
