@@ -1,20 +1,20 @@
 {
  "stram": {
-  "antal_lopp": 21071,
-  "testlopp": 4215,
-  "loglik_marknad": -1.6935420744307685,
-  "loglik_bot": -1.6855415289832747
+  "antal_lopp": 21082,
+  "testlopp": 4217,
+  "loglik_marknad": -1.6927112073024027,
+  "loglik_bot": -1.6846250135770124
  },
  "flexibel": {
-  "antal_lopp": 21071,
-  "testlopp": 4215,
-  "loglik_marknad": -1.6935420744307685,
-  "loglik_bot": -1.6855253110420516
+  "antal_lopp": 21082,
+  "testlopp": 4217,
+  "loglik_marknad": -1.6927112073024027,
+  "loglik_bot": -1.6846134492885683
  },
  "farsk": {
-  "antal_lopp": 1490,
-  "testlopp": 298,
-  "loglik_marknad": -1.630242193272059,
-  "loglik_bot": -1.6108950700579705
+  "antal_lopp": 1483,
+  "testlopp": 297,
+  "loglik_marknad": -1.6318656714847648,
+  "loglik_bot": -1.6096676641443808
  }
 }
