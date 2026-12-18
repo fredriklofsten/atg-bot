@@ -5072,6 +5072,26 @@
    "beslut": "stryk",
    "slut": [],
    "slut_tid": "19:12"
+  },
+  "2026-12-18_11_4": {
+   "bana": "Boden",
+   "nr": 4,
+   "start": "2026-12-18T19:38:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "3-6-2",
+     "hast": "",
+     "insats": 10,
+     "odds": 38.46,
+     "lagsta_odds": 31.49,
+     "overvarde": 0.344
+    }
+   ],
+   "forhand_tid": "19:23",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
