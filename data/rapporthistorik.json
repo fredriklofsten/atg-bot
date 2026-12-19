@@ -170,5 +170,15 @@
   "loglik_fundamental": -1.8768150964917403,
   "bytt": true,
   "varfor": "den nya modellen gissade bättre än den gamla på 4217 osedda lopp"
+ },
+ {
+  "datum": "2026-12-19",
+  "antal_lopp": 21110,
+  "testlopp": 4222,
+  "loglik_marknad": -1.6913108803861827,
+  "loglik_bot": -1.6828604313466442,
+  "loglik_fundamental": -1.8755637312973246,
+  "bytt": true,
+  "varfor": "den nya modellen gissade bättre än den gamla på 4222 osedda lopp"
  }
 ]
