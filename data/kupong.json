@@ -5466,6 +5466,26 @@
     }
    ],
    "slut_tid": "12:28"
+  },
+  "2026-12-19_22_7": {
+   "bana": "Mantorp",
+   "nr": 7,
+   "start": "2026-12-19T13:20:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "3-9-4",
+     "hast": "",
+     "insats": 10,
+     "odds": 99.99,
+     "lagsta_odds": 79.88,
+     "overvarde": 0.377
+    }
+   ],
+   "forhand_tid": "13:12",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
