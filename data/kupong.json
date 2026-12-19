@@ -5569,6 +5569,26 @@
    "beslut": "stryk",
    "slut": [],
    "slut_tid": "14:34"
+  },
+  "2026-12-19_18_6": {
+   "bana": "Halmstad",
+   "nr": 6,
+   "start": "2026-12-19T15:22:00",
+   "forhand": [
+    {
+     "form": "Vinnare",
+     "val": "5",
+     "hast": "Mellby Nosey",
+     "insats": 10,
+     "odds": 5.56,
+     "lagsta_odds": 5.05,
+     "overvarde": 0.211
+    }
+   ],
+   "forhand_tid": "15:08",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
