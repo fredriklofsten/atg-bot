@@ -125,6 +125,7 @@ def cmd_trana(a):
     inst = forskare.las_installningar()
     m = Modell()
     m.l2, m.avstangda = inst.get("l2", config.L2_STRAFF), inst.get("avstangda", [])
+    m.anvand_trad = bool(getattr(config, "TRADMODELL", False))
     rapport = m.trana(df)
     rapport["datum"] = date.today().isoformat()
     # Säkerhetsspärr: byt bara modell om den nya inte är sämre än den gamla på lopp ingen av dem sett
@@ -155,7 +156,15 @@ def cmd_trana(a):
         return
     m.spara(MODELL_FIL)
     rapport["vikter"] = dict(zip(m.features_namn(), [float(w) for w in m.w1]))
-    rapport["blandning"] = [float(m.w2[0]), float(m.w2[1])]
+    if m.trad is not None:
+        # Trädmodellen har inga vikter: visa i stället hur mycket varje egenskap flyttar chansen i snitt
+        # (SHAP på de senaste loppen), med tecken efter om högre värde drar upp eller ner.
+        from model import rena_lopp as _rena
+        d = _rena(df)
+        d = d[d.lopp_id.isin(d["lopp_id"].unique()[-3000:])]
+        bidrag = m.forklara_snitt(d)
+        rapport["vikter"] = bidrag
+    rapport["blandning"] = [float(x) for x in m.w2]
     Path("models/rapport.json").write_text(json.dumps(rapport, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"\nModellen sparad i {MODELL_FIL}. Nästa steg: python bot.py tips")
 

@@ -88,4 +88,11 @@ def plats_antal(antal_startande: int) -> int:
 
 # ---- Teknik ----
 PAUS_MELLAN_ANROP = 0.6         # sekunder mellan anrop till ATG – var snäll mot deras server
+# ---- Trädmodellen (LightGBM) i huvudmodellen ----
+TRADMODELL = True               # av: huvudmodellen blir den raka modellen igen
+TRAD_BETA = (1.0, 0.6, 0.4)     # hur mycket segern, andraplatsen och tredjeplatsen väger när trädet lär sig
+TRAD_MAX_OMGANGAR = 3000        # tak; valideringen stoppar oftast långt tidigare
+TRAD_PARAM = dict(learning_rate=0.03, num_leaves=15, min_data_in_leaf=200, feature_fraction=0.6,
+                  bagging_fraction=0.8, bagging_freq=1, lambda_l2=10.0, num_threads=2, seed=1)
+
 L2_STRAFF = 1.0                 # hur hårt modellen hålls tillbaka från att överanpassa
