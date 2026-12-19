@@ -5487,6 +5487,26 @@
    "beslut": "stryk",
    "slut": [],
    "slut_tid": "13:18"
+  },
+  "2026-12-19_22_8": {
+   "bana": "Mantorp",
+   "nr": 8,
+   "start": "2026-12-19T13:39:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "2-3-7",
+     "hast": "",
+     "insats": 10,
+     "odds": 97.86,
+     "lagsta_odds": 74.98,
+     "overvarde": 0.436
+    }
+   ],
+   "forhand_tid": "13:28",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
