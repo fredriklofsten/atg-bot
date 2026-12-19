@@ -5641,6 +5641,26 @@
     }
    ],
    "slut_tid": "16:25"
+  },
+  "2026-12-19_18_11": {
+   "bana": "Halmstad",
+   "nr": 11,
+   "start": "2026-12-19T17:13:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "1-15-10",
+     "hast": "",
+     "insats": 10,
+     "odds": 142.13,
+     "lagsta_odds": 110.28,
+     "overvarde": 0.418
+    }
+   ],
+   "forhand_tid": "17:06",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
