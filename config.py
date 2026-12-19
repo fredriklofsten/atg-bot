@@ -67,8 +67,10 @@ AVDRAG = {
 }   # OBS: boten använder hellre ATG:s egen siffra (returnToPlayer) när den finns
 
 # ---- Radpris för systemspel (kr per rad) KONTROLLERA ----
+# Radpriser enligt ATG (kontrollerat 2026-12-19). V3 = 10 kr och V4 = 2 kr per rad –
+# ATG:s utdelning gäller per sådan rad, så fel radpris här ger fel vinst i pappersspelen.
 RADPRIS = {"V85": 0.5, "V86": 0.25, "V64": 1.0, "V65": 1.0, "GS75": 1.0, "V75": 0.5,
-           "V5": 0.5, "V4": 1.0, "V3": 1.0, "dd": 5.0, "ld": 5.0}
+           "V5": 1.0, "V4": 2.0, "V3": 10.0, "dd": 5.0, "ld": 5.0}
 
 # ---- Vilka spel boten samlar data från och ger tips på ----
 SYSTEMSPEL = ["V85", "V86", "V64", "V65", "GS75", "V75", "V5", "V4", "V3", "dd", "ld"]
