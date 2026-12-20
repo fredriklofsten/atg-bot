@@ -1,31 +1,31 @@
 {
- "spel": 3911,
+ "spel": 3920,
  "lardomar": [
   {
    "kalla": "arena:egen",
    "rubrik": "Speltyp",
    "grupp": "Vinnare",
-   "spel": 492,
+   "spel": 493,
    "traffar": 44,
-   "forvantat": 83.2,
-   "z": -5.14,
-   "roi": 0.1408,
-   "clv": -0.0406,
-   "clv_n": 491,
-   "text": "Arenans bot 'egen' överskattar sina chanser för speltyp = Vinnare: 44 träffar på 492 spel, men den räknade med 83.2."
+   "forvantat": 83.26,
+   "z": -5.15,
+   "roi": 0.1385,
+   "clv": -0.0403,
+   "clv_n": 492,
+   "text": "Arenans bot 'egen' överskattar sina chanser för speltyp = Vinnare: 44 träffar på 493 spel, men den räknade med 83.3."
   },
   {
    "kalla": "arena:egen",
    "rubrik": "Hur mycket boten trodde mer än marknaden",
    "grupp": "tror extremt mycket mer (>2,5×)",
-   "spel": 302,
+   "spel": 303,
    "traffar": 16,
-   "forvantat": 41.68,
-   "z": -4.53,
-   "roi": 0.1419,
-   "clv": -0.0683,
-   "clv_n": 302,
-   "text": "Arenans bot 'egen' överskattar sina chanser för hur mycket boten trodde mer än marknaden = tror extremt mycket mer (>2,5×): 16 träffar på 302 spel, men den räknade med 41.7."
+   "forvantat": 41.74,
+   "z": -4.54,
+   "roi": 0.1381,
+   "clv": -0.0677,
+   "clv_n": 303,
+   "text": "Arenans bot 'egen' överskattar sina chanser för hur mycket boten trodde mer än marknaden = tror extremt mycket mer (>2,5×): 16 träffar på 303 spel, men den räknade med 41.7."
   },
   {
    "kalla": "arena:egen",
@@ -44,14 +44,14 @@
    "kalla": "arena:egen",
    "rubrik": "Oddsrörelse före spelet",
    "grupp": "uppspelad",
-   "spel": 255,
+   "spel": 256,
    "traffar": 9,
-   "forvantat": 27.21,
-   "z": -3.85,
-   "roi": 0.0131,
-   "clv": -0.0988,
-   "clv_n": 254,
-   "text": "Arenans bot 'egen' överskattar sina chanser för oddsrörelse före spelet = uppspelad: 9 träffar på 255 spel, men den räknade med 27.2."
+   "forvantat": 27.27,
+   "z": -3.86,
+   "roi": 0.0091,
+   "clv": -0.0979,
+   "clv_n": 255,
+   "text": "Arenans bot 'egen' överskattar sina chanser för oddsrörelse före spelet = uppspelad: 9 träffar på 256 spel, men den räknade med 27.3."
   },
   {
    "kalla": "arena:egen",
@@ -70,14 +70,14 @@
    "kalla": "arena:egen",
    "rubrik": "Antal startande",
    "grupp": "13+",
-   "spel": 56,
+   "spel": 57,
    "traffar": 1,
-   "forvantat": 9.49,
+   "forvantat": 9.54,
    "z": -3.31,
-   "roi": -0.3932,
-   "clv": -0.0366,
-   "clv_n": 56,
-   "text": "Arenans bot 'egen' överskattar sina chanser för antal startande = 13+: 1 träffar på 56 spel, men den räknade med 9.5."
+   "roi": -0.4039,
+   "clv": -0.0338,
+   "clv_n": 57,
+   "text": "Arenans bot 'egen' överskattar sina chanser för antal startande = 13+: 1 träffar på 57 spel, men den räknade med 9.5."
   },
   {
    "kalla": "arena:egen",
@@ -122,14 +122,14 @@
    "kalla": "arena:egen",
    "rubrik": "Startmetod",
    "grupp": "volt",
-   "spel": 175,
+   "spel": 176,
    "traffar": 17,
-   "forvantat": 29.44,
-   "z": -2.76,
-   "roi": -0.051,
-   "clv": -0.07,
-   "clv_n": 175,
-   "text": "Arenans bot 'egen' överskattar sina chanser för startmetod = volt: 17 träffar på 175 spel, men den räknade med 29.4."
+   "forvantat": 29.49,
+   "z": -2.77,
+   "roi": -0.0564,
+   "clv": -0.0689,
+   "clv_n": 176,
+   "text": "Arenans bot 'egen' överskattar sina chanser för startmetod = volt: 17 träffar på 176 spel, men den räknade med 29.5."
   },
   {
    "kalla": "arena:egen",
@@ -161,7 +161,7 @@
  "testade_grupper": 153,
  "orsaker": {
   "arena:egen": {
-   "Galopp eller diskad": 239,
+   "Galopp eller diskad": 240,
    "Mitt i fältet": 87,
    "Nära (precis utanför)": 53,
    "Marknaden trodde mindre efter spelet": 36,
@@ -213,7 +213,7 @@
    "Struken": 2
   },
   "arena:slumpen": {
-   "Galopp eller diskad": 264,
+   "Galopp eller diskad": 265,
    "Mitt i fältet": 76,
    "Marknaden trodde mindre efter spelet": 63,
    "Nära (precis utanför)": 51,
@@ -222,7 +222,7 @@
    "Struken": 3
   },
   "arena:smarta": {
-   "Galopp eller diskad": 181,
+   "Galopp eller diskad": 182,
    "Mitt i fältet": 105,
    "Nära (precis utanför)": 89,
    "Långt efter": 19,
@@ -294,58 +294,58 @@
  },
  "clv": {
   "arena:egen": {
-   "spel": 491,
-   "snitt": -0.0406,
+   "spel": 492,
+   "snitt": -0.0403,
    "se": 0.0097,
-   "andel_battre": 0.363
+   "andel_battre": 0.364
   },
   "arena:farsk": {
-   "spel": 256,
-   "snitt": 0.0478,
-   "se": 0.009,
-   "andel_battre": 0.633
+   "spel": 257,
+   "snitt": 0.0477,
+   "se": 0.0089,
+   "andel_battre": 0.634
   },
   "arena:favoriten": {
-   "spel": 540,
-   "snitt": 0.0339,
+   "spel": 541,
+   "snitt": 0.0338,
    "se": 0.0048,
-   "andel_battre": 0.62
+   "andel_battre": 0.621
   },
   "arena:flexibel": {
-   "spel": 121,
-   "snitt": 0.0646,
+   "spel": 122,
+   "snitt": 0.0641,
    "se": 0.0115,
-   "andel_battre": 0.636
+   "andel_battre": 0.639
   },
   "arena:huvud": {
-   "spel": 283,
-   "snitt": 0.0617,
+   "spel": 284,
+   "snitt": 0.0615,
    "se": 0.0076,
-   "andel_battre": 0.661
+   "andel_battre": 0.662
   },
   "arena:rad": {
-   "spel": 243,
-   "snitt": 0.0568,
+   "spel": 244,
+   "snitt": 0.0566,
    "se": 0.0077,
-   "andel_battre": 0.65
+   "andel_battre": 0.652
   },
   "arena:slumpen": {
-   "spel": 538,
-   "snitt": -0.1047,
+   "spel": 539,
+   "snitt": -0.1052,
    "se": 0.0096,
-   "andel_battre": 0.303
+   "andel_battre": 0.302
   },
   "arena:smarta": {
-   "spel": 547,
-   "snitt": 0.0492,
+   "spel": 548,
+   "snitt": 0.0489,
    "se": 0.0062,
-   "andel_battre": 0.629
+   "andel_battre": 0.628
   },
   "arena:stram": {
-   "spel": 282,
-   "snitt": 0.0619,
+   "spel": 283,
+   "snitt": 0.0617,
    "se": 0.0075,
-   "andel_battre": 0.66
+   "andel_battre": 0.661
   },
   "huvud": {
    "spel": 20,
