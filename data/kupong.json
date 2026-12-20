@@ -5701,8 +5701,19 @@
    ],
    "forhand_tid": "13:30",
    "svar": null,
-   "beslut": null,
-   "slut": []
+   "beslut": "spela",
+   "slut": [
+    {
+     "form": "Trio",
+     "val": "6-12-10",
+     "hast": "",
+     "insats": 10,
+     "odds": 119.26,
+     "lagsta_odds": 106.69,
+     "overvarde": 0.23
+    }
+   ],
+   "slut_tid": "13:42"
   }
  },
  "budgetnotis": []
