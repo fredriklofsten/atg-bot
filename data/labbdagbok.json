@@ -277,5 +277,36 @@
   "snitt_forbattring": -8.40709184615207e-06,
   "battre_manader": 2,
   "infors": false
+ },
+ {
+  "id": "l2_svagare",
+  "datum": "2026-12-21",
+  "planerad": "2026-12-21",
+  "text": "Mindre återhållsam modell (L2 0,3 i stället för 1,0) gissar bättre",
+  "regel": "Införs bara om snittet förbättras med minst 0.002 OCH idén är bättre i minst 4 av de 5 senaste månaderna.",
+  "manader": [
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11",
+   "2026-12"
+  ],
+  "fore": [
+   -1.672864150403155,
+   -1.655609563589804,
+   -1.6662851989645449,
+   -1.7277591545676456,
+   -1.61241506416455
+  ],
+  "efter": [
+   -1.672902098209851,
+   -1.6555538817692188,
+   -1.6663130056681261,
+   -1.727843472416792,
+   -1.6124077140182294
+  ],
+  "snitt_forbattring": -1.7408078503544645e-05,
+  "battre_manader": 2,
+  "infors": false
  }
 ]
