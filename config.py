@@ -24,6 +24,10 @@ ODDSTAK_KVOT = 0.8              # ett oddsintervall är spelbart om hästarna d�
 FAST_INSATSBAS = True           # True = insatsen räknas på startkassan, aldrig på en kassa som växt av tur.
                                 # Då mäter pappersspelet botens skicklighet och inte hur stor kassan råkat bli
 
+SPELBANK = 10000                # låtsaskronor som insatserna får räknas på när FAST_INSATSBAS är på. Pappersspelet ska aldrig
+                                # stanna för att kassan är under noll (hände 19–21 dec 2026) – då slutar boten samla facit.
+                                # Den riktiga kassan i appen påverkas inte: hela förlusten syns
+
 # ---- Automatläget (GitHub) ----
 SPELFONSTER_MIN = 14            # pappersspela lopp som startar inom så många minuter
 SYSTEM_BUDGET = 200             # kr per V-system i automatläget

@@ -199,8 +199,8 @@ def cmd_tips(a):
     if not kal:
         sys.exit(f"Kunde inte hämta ATG:s kalender för {datum}.")
     kassa = Papperskassa(DATA)
-    bank = kassa.bankrulle()
-    ut = [f"# ATG-botens förslag {datum}", f"Bankrulle (låtsas): {bank:.0f} kr", ""]
+    bank = kassa.spelbank()
+    ut = [f"# ATG-botens förslag {datum}", f"Bankrulle (låtsas): {kassa.bankrulle():.0f} kr", ""]
 
     if a.typ in ("alla", "system"):
         for g in spel_i_kalender(kal, config.SYSTEMSPEL):
@@ -265,7 +265,7 @@ def cmd_automat(a):
     if status.get("datum") != idag:
         status = {"datum": idag, "lopp": {}, "system": {}}
     kal = klient.kalender(idag)
-    bank = kassa.bankrulle()
+    bank = kassa.spelbank()
     for l in lopp_i_kalender(kal):
         m = motor.minuter_kvar(l["starttid"])
         if l["status"] == "results" or m is None or not (0 < m <= 45):
@@ -418,7 +418,7 @@ def cmd_vakt(a):
         if not lopp and not vspel:
             print("Inga fler lopp idag.")
             break
-        bank = kassa.bankrulle()
+        bank = kassa.spelbank()
         rorelse_alla, ai_alla = las_loggar(DATA)
         if t0 - t_svar > 55:   # dina knapptryck i notiserna (Godkänn / Nej / Lagt)
             if kup.las_svar():

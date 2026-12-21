@@ -55,6 +55,11 @@ class Papperskassa:
         return float(config.BANKRULLE_START + (rattade.utbetalning.sum() - rattade.insats.sum())
                      - d[d.status == "öppen"].insats.sum())
 
+    def spelbank(self):
+        """Vad insatserna räknas på. Med fast insats är den alltid lika stor, så att pappersspelet
+        fortsätter samla facit även när kassan är under noll. bankrulle() är fortfarande det ärliga saldot."""
+        return float(config.SPELBANK) if config.FAST_INSATSBAS else self.bankrulle()
+
     def forlust_senaste_veckan(self):
         d = self.df[self.df.status != "öppen"]
         if d.empty:
