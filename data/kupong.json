@@ -6389,6 +6389,26 @@
    "beslut": "stryk",
    "slut": [],
    "slut_tid": "14:44"
+  },
+  "2026-12-22_7_1": {
+   "bana": "Jägersro",
+   "nr": 1,
+   "start": "2026-12-22T18:20:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "7-8-6",
+     "hast": "",
+     "insats": 10,
+     "odds": 95.91,
+     "lagsta_odds": 86.73,
+     "overvarde": 0.216
+    }
+   ],
+   "forhand_tid": "18:09",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
