@@ -6297,6 +6297,26 @@
     }
    ],
    "slut_tid": "13:45"
+  },
+  "2026-12-22_9_6": {
+   "bana": "Bergsåker",
+   "nr": 6,
+   "start": "2026-12-22T14:07:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "9-10-6",
+     "hast": "",
+     "insats": 10,
+     "odds": 136.66,
+     "lagsta_odds": 100.66,
+     "overvarde": 0.493
+    }
+   ],
+   "forhand_tid": "13:53",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
