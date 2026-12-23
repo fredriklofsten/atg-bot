@@ -6845,6 +6845,26 @@
     }
    ],
    "slut_tid": "18:27"
+  },
+  "2026-12-23_12_3": {
+   "bana": "Bollnäs",
+   "nr": 3,
+   "start": "2026-12-23T19:14:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "6-5-12",
+     "hast": "",
+     "insats": 10,
+     "odds": 77.55,
+     "lagsta_odds": 58.97,
+     "overvarde": 0.446
+    }
+   ],
+   "forhand_tid": "19:01",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
