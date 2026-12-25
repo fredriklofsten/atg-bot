@@ -1,5 +1,5 @@
 {
- "spel": 4441,
+ "spel": 4442,
  "lardomar": [
   {
    "kalla": "arena:egen",
@@ -266,7 +266,7 @@
    "Struken": 2
   },
   "huvud": {
-   "Nära (precis utanför)": 233,
+   "Nära (precis utanför)": 234,
    "Mitt i fältet": 184,
    "En avdelning fel": 42,
    "Långt efter": 33,
@@ -298,12 +298,12 @@
    "clv_n": 0
   },
   "Trio": {
-   "faktor": 0.974,
-   "spel": 403,
+   "faktor": 0.972,
+   "spel": 404,
    "traffar": 6,
-   "forvantat": 6.24,
+   "forvantat": 6.26,
    "z": -0.1,
-   "roi": 0.2204,
+   "roi": 0.2174,
    "clv": null,
    "clv_n": 0
   },
@@ -383,7 +383,7 @@
  "kalibrering": [
   {
    "grupp": "0–3 %",
-   "spel": 449,
+   "spel": 450,
    "trodde": 0.0144,
    "blev": 0.02
   },
@@ -413,6 +413,16 @@
   }
  ],
  "senaste_forluster": [
+  {
+   "skapad": "2026-12-25T13:49",
+   "typ": "Trio",
+   "val": "9-2-3",
+   "odds": 108.33,
+   "chans": 0.01328,
+   "placering": null,
+   "vinnare": 2,
+   "orsak": "Nära (precis utanför)"
+  },
   {
    "skapad": "2026-12-24T11:12",
    "typ": "Trio",
@@ -505,26 +515,6 @@
   },
   {
    "skapad": "2026-12-23T21:10",
-   "typ": "V5",
-   "val": "11/9,6/5,15,9,11/7,3,14,6,2,15/7",
-   "odds": null,
-   "chans": 0.03401,
-   "placering": null,
-   "vinnare": null,
-   "orsak": "Flera avdelningar fel"
-  },
-  {
-   "skapad": "2026-12-23T21:10",
-   "typ": "V5",
-   "val": "11/9,5,6/5,8,15,1,9,11/7,5,3,11,14,8,6,2,15,13,4/7",
-   "odds": null,
-   "chans": 0.12549,
-   "placering": null,
-   "vinnare": null,
-   "orsak": "Flera avdelningar fel"
-  },
-  {
-   "skapad": "2026-12-23T21:10",
    "typ": "Trio",
    "val": "13-11-5",
    "odds": 87.52,
@@ -532,6 +522,16 @@
    "placering": null,
    "vinnare": 13,
    "orsak": "Mitt i fältet"
+  },
+  {
+   "skapad": "2026-12-23T21:10",
+   "typ": "V5",
+   "val": "11/9,6/5,15,9,11/7,3,14,6,2,15/7",
+   "odds": null,
+   "chans": 0.03401,
+   "placering": null,
+   "vinnare": null,
+   "orsak": "Flera avdelningar fel"
   }
  ],
  "kalibrering_k": {
@@ -551,10 +551,10 @@
   },
   "Trio": {
    "k": 0.9,
-   "spel": 403,
+   "spel": 404,
    "traffar": 6,
-   "forvantat": 6.24,
-   "forvantat_efter": 5.9
+   "forvantat": 6.26,
+   "forvantat_efter": 5.91
   },
   "Trio-pool": {
    "k": 1.0,
