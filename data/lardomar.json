@@ -1,5 +1,5 @@
 {
- "spel": 4606,
+ "spel": 4610,
  "lardomar": [
   {
    "kalla": "arena:egen",
@@ -307,8 +307,8 @@
   "huvud": {
    "Nära (precis utanför)": 238,
    "Mitt i fältet": 185,
-   "En avdelning fel": 42,
-   "Flera avdelningar fel": 39,
+   "En avdelning fel": 43,
+   "Flera avdelningar fel": 41,
    "Långt efter": 33,
    "Galopp eller diskad": 31,
    "En skräll vann": 29,
@@ -422,9 +422,9 @@
  "kalibrering": [
   {
    "grupp": "0–3 %",
-   "spel": 458,
+   "spel": 461,
    "trodde": 0.0143,
-   "blev": 0.0197
+   "blev": 0.0217
   },
   {
    "grupp": "3–7 %",
@@ -434,9 +434,9 @@
   },
   {
    "grupp": "7–15 %",
-   "spel": 51,
-   "trodde": 0.0983,
-   "blev": 0.0392
+   "spel": 52,
+   "trodde": 0.0984,
+   "blev": 0.0385
   },
   {
    "grupp": "15–30 %",
@@ -452,6 +452,36 @@
   }
  ],
  "senaste_forluster": [
+  {
+   "skapad": "2026-12-26T15:43",
+   "typ": "V5",
+   "val": "13/9,14,15,13,4,8/7,3/3/1,5,9,7",
+   "odds": null,
+   "chans": 0.01555,
+   "placering": null,
+   "vinnare": null,
+   "orsak": "Flera avdelningar fel"
+  },
+  {
+   "skapad": "2026-12-26T15:43",
+   "typ": "V5",
+   "val": "13/9,10,14,15,1,13,4,5,8/5,7,11/3/4,1,3,10,5,9,7",
+   "odds": null,
+   "chans": 0.10248,
+   "placering": null,
+   "vinnare": null,
+   "orsak": "En avdelning fel"
+  },
+  {
+   "skapad": "2026-12-26T14:57",
+   "typ": "V75",
+   "val": "12,4/1/13,4,9,7/9,14,1,13,4,8/7,3/3/5",
+   "odds": null,
+   "chans": 0.00155,
+   "placering": null,
+   "vinnare": null,
+   "orsak": "Flera avdelningar fel"
+  },
   {
    "skapad": "2026-12-26T14:57",
    "typ": "Trio",
@@ -534,40 +564,10 @@
   },
   {
    "skapad": "2026-12-25T16:43",
-   "typ": "Trio",
-   "val": "6-9-4",
-   "odds": 104.72,
-   "chans": 0.01327,
-   "placering": null,
-   "vinnare": 6,
-   "orsak": "Nära (precis utanför)"
-  },
-  {
-   "skapad": "2026-12-25T16:43",
-   "typ": "V5",
-   "val": "9,4,6/2,6,10/5,13,14,10,1/1,3/14,15",
-   "odds": null,
-   "chans": 0.07231,
-   "placering": null,
-   "vinnare": null,
-   "orsak": "Flera avdelningar fel"
-  },
-  {
-   "skapad": "2026-12-25T16:43",
    "typ": "V5",
    "val": "9,4/2/5,10/1,2,11,3/14,3,15",
    "odds": null,
    "chans": 0.01665,
-   "placering": null,
-   "vinnare": null,
-   "orsak": "Flera avdelningar fel"
-  },
-  {
-   "skapad": "2026-12-25T15:57",
-   "typ": "V75",
-   "val": "11/13,15,1,9/9,4/2,10/5,13,14,1,10,11/1,11/14,15",
-   "odds": null,
-   "chans": 0.00961,
    "placering": null,
    "vinnare": null,
    "orsak": "Flera avdelningar fel"
