@@ -7286,6 +7286,26 @@
    "beslut": "stryk",
    "slut": [],
    "slut_tid": "13:27"
+  },
+  "2026-12-26_5_4": {
+   "bana": "Solvalla",
+   "nr": 4,
+   "start": "2026-12-26T14:36:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "4-6-1",
+     "hast": "",
+     "insats": 10,
+     "odds": 111.48,
+     "lagsta_odds": 84.52,
+     "overvarde": 0.451
+    }
+   ],
+   "forhand_tid": "14:21",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
