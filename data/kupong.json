@@ -7411,6 +7411,26 @@
     }
    ],
    "slut_tid": "13:49"
+  },
+  "2026-12-27_32_3": {
+   "bana": "Örebro",
+   "nr": 3,
+   "start": "2026-12-27T14:14:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "10-12-1",
+     "hast": "",
+     "insats": 10,
+     "odds": 138.16,
+     "lagsta_odds": 113.28,
+     "overvarde": 0.342
+    }
+   ],
+   "forhand_tid": "13:59",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
