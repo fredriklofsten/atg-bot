@@ -7700,8 +7700,9 @@
    ],
    "forhand_tid": "12:29",
    "svar": null,
-   "beslut": null,
-   "slut": []
+   "beslut": "stryk",
+   "slut": [],
+   "slut_tid": "12:39"
   }
  },
  "budgetnotis": []
