@@ -7755,6 +7755,26 @@
     }
    ],
    "slut_tid": "13:23"
+  },
+  "2026-12-29_23_5": {
+   "bana": "Romme",
+   "nr": 5,
+   "start": "2026-12-29T13:47:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "12-7-6",
+     "hast": "",
+     "insats": 10,
+     "odds": 131.23,
+     "lagsta_odds": 103.0,
+     "overvarde": 0.402
+    }
+   ],
+   "forhand_tid": "13:34",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
