@@ -1,5 +1,5 @@
 {
- "spel": 4850,
+ "spel": 4854,
  "lardomar": [
   {
    "kalla": "arena:egen",
@@ -235,7 +235,7 @@
    "Struken": 2
   },
   "arena:farsk": {
-   "Galopp eller diskad": 140,
+   "Galopp eller diskad": 141,
    "Mitt i fältet": 71,
    "Nära (precis utanför)": 53,
    "Långt efter": 10,
@@ -278,7 +278,7 @@
    "Struken": 2
   },
   "arena:slumpen": {
-   "Galopp eller diskad": 337,
+   "Galopp eller diskad": 338,
    "Mitt i fältet": 93,
    "Marknaden trodde mindre efter spelet": 68,
    "Nära (precis utanför)": 59,
@@ -306,7 +306,7 @@
   },
   "huvud": {
    "Nära (precis utanför)": 251,
-   "Mitt i fältet": 189,
+   "Mitt i fältet": 190,
    "Flera avdelningar fel": 47,
    "En avdelning fel": 44,
    "Långt efter": 35,
@@ -365,14 +365,14 @@
    "andel_battre": 0.373
   },
   "arena:farsk": {
-   "spel": 394,
-   "snitt": 0.0449,
+   "spel": 395,
+   "snitt": 0.0446,
    "se": 0.0069,
-   "andel_battre": 0.624
+   "andel_battre": 0.623
   },
   "arena:favoriten": {
-   "spel": 655,
-   "snitt": 0.0341,
+   "spel": 656,
+   "snitt": 0.0342,
    "se": 0.0042,
    "andel_battre": 0.631
   },
@@ -395,8 +395,8 @@
    "andel_battre": 0.658
   },
   "arena:slumpen": {
-   "spel": 653,
-   "snitt": -0.1076,
+   "spel": 654,
+   "snitt": -0.1077,
    "se": 0.0085,
    "andel_battre": 0.294
   },
@@ -422,7 +422,7 @@
  "kalibrering": [
   {
    "grupp": "0–3 %",
-   "spel": 483,
+   "spel": 484,
    "trodde": 0.0142,
    "blev": 0.0207
   },
@@ -452,6 +452,16 @@
   }
  ],
  "senaste_forluster": [
+  {
+   "skapad": "2026-12-30T12:17",
+   "typ": "Trio-pool",
+   "val": "8-2-7",
+   "odds": 110.64,
+   "chans": 0.01255,
+   "placering": null,
+   "vinnare": 2,
+   "orsak": "Mitt i fältet"
+  },
   {
    "skapad": "2026-12-29T15:02",
    "typ": "Trio",
@@ -561,16 +571,6 @@
    "placering": null,
    "vinnare": 6,
    "orsak": "Nära (precis utanför)"
-  },
-  {
-   "skapad": "2026-12-27T17:14",
-   "typ": "Trio",
-   "val": "2-10-3",
-   "odds": 106.97,
-   "chans": 0.01038,
-   "placering": null,
-   "vinnare": 2,
-   "orsak": "Nära (precis utanför)"
   }
  ],
  "kalibrering_k": {
@@ -597,10 +597,10 @@
   },
   "Trio-pool": {
    "k": 1.0,
-   "spel": 50,
+   "spel": 51,
    "traffar": 1,
-   "forvantat": 0.67,
-   "forvantat_efter": 0.67
+   "forvantat": 0.68,
+   "forvantat_efter": 0.68
   },
   "Vinnare": {
    "k": 1.0,
