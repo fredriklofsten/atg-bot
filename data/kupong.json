@@ -8108,6 +8108,26 @@
     }
    ],
    "slut_tid": "14:43"
+  },
+  "2026-12-30_11_4": {
+   "bana": "Boden",
+   "nr": 4,
+   "start": "2026-12-30T15:45:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "5-7-4",
+     "hast": "",
+     "insats": 10,
+     "odds": 83.35,
+     "lagsta_odds": 66.68,
+     "overvarde": 0.375
+    }
+   ],
+   "forhand_tid": "15:30",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
