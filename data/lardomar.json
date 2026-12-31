@@ -1,5 +1,5 @@
 {
- "spel": 5010,
+ "spel": 5011,
  "lardomar": [
   {
    "kalla": "arena:egen",
@@ -293,7 +293,7 @@
   },
   "huvud": {
    "Nära (precis utanför)": 255,
-   "Mitt i fältet": 194,
+   "Mitt i fältet": 195,
    "Flera avdelningar fel": 48,
    "En avdelning fel": 44,
    "Långt efter": 35,
@@ -399,7 +399,7 @@
  "kalibrering": [
   {
    "grupp": "0–3 %",
-   "spel": 495,
+   "spel": 496,
    "trodde": 0.0142,
    "blev": 0.0242
   },
@@ -429,6 +429,16 @@
   }
  ],
  "senaste_forluster": [
+  {
+   "skapad": "2026-12-31T15:43",
+   "typ": "Trio",
+   "val": "3-12-9",
+   "odds": 108.12,
+   "chans": 0.0104,
+   "placering": null,
+   "vinnare": 9,
+   "orsak": "Mitt i fältet"
+  },
   {
    "skapad": "2026-12-31T15:19",
    "typ": "Trio",
@@ -538,16 +548,6 @@
    "placering": null,
    "vinnare": 2,
    "orsak": "Mitt i fältet"
-  },
-  {
-   "skapad": "2026-12-29T15:02",
-   "typ": "Trio",
-   "val": "3-12-7",
-   "odds": 66.65,
-   "chans": 0.02098,
-   "placering": null,
-   "vinnare": 7,
-   "orsak": "Nära (precis utanför)"
   }
  ],
  "kalibrering_k": {
@@ -567,10 +567,10 @@
   },
   "Trio": {
    "k": 1.0,
-   "spel": 433,
+   "spel": 434,
    "traffar": 8,
-   "forvantat": 6.69,
-   "forvantat_efter": 6.69
+   "forvantat": 6.7,
+   "forvantat_efter": 6.7
   },
   "Trio-pool": {
    "k": 1.0,
