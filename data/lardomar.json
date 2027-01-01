@@ -1,5 +1,5 @@
 {
- "spel": 5117,
+ "spel": 5118,
  "lardomar": [
   {
    "kalla": "arena:egen",
@@ -306,7 +306,7 @@
   },
   "huvud": {
    "Nära (precis utanför)": 259,
-   "Mitt i fältet": 197,
+   "Mitt i fältet": 198,
    "Flera avdelningar fel": 53,
    "En avdelning fel": 45,
    "Långt efter": 36,
@@ -422,7 +422,7 @@
  "kalibrering": [
   {
    "grupp": "0–3 %",
-   "spel": 508,
+   "spel": 509,
    "trodde": 0.0141,
    "blev": 0.0236
   },
@@ -453,6 +453,16 @@
  ],
  "senaste_forluster": [
   {
+   "skapad": "2027-01-01T16:46",
+   "typ": "Trio",
+   "val": "10-3-2",
+   "odds": 156.32,
+   "chans": 0.01009,
+   "placering": null,
+   "vinnare": 3,
+   "orsak": "Mitt i fältet"
+  },
+  {
    "skapad": "2027-01-01T16:26",
    "typ": "Trio",
    "val": "3-2-5",
@@ -464,20 +474,20 @@
   },
   {
    "skapad": "2027-01-01T16:04",
-   "typ": "Trio",
-   "val": "5-10-11",
-   "odds": 117.67,
-   "chans": 0.01014,
+   "typ": "Trio-pool",
+   "val": "10-5-7",
+   "odds": 120.54,
+   "chans": 0.01069,
    "placering": null,
    "vinnare": 10,
    "orsak": "Mitt i fältet"
   },
   {
    "skapad": "2027-01-01T16:04",
-   "typ": "Trio-pool",
-   "val": "10-5-7",
-   "odds": 120.54,
-   "chans": 0.01069,
+   "typ": "Trio",
+   "val": "5-10-11",
+   "odds": 117.67,
+   "chans": 0.01014,
    "placering": null,
    "vinnare": 10,
    "orsak": "Mitt i fältet"
@@ -561,16 +571,6 @@
    "placering": null,
    "vinnare": 11,
    "orsak": "Galopp eller diskad"
-  },
-  {
-   "skapad": "2026-12-31T15:43",
-   "typ": "V5",
-   "val": "3/12,11/2,4,11,1/2,7,11,1,10,6/1",
-   "odds": null,
-   "chans": 0.00596,
-   "placering": null,
-   "vinnare": null,
-   "orsak": "Flera avdelningar fel"
   }
  ],
  "kalibrering_k": {
@@ -590,10 +590,10 @@
   },
   "Trio": {
    "k": 1.0,
-   "spel": 440,
+   "spel": 441,
    "traffar": 8,
-   "forvantat": 6.78,
-   "forvantat_efter": 6.78
+   "forvantat": 6.79,
+   "forvantat_efter": 6.79
   },
   "Trio-pool": {
    "k": 1.0,
