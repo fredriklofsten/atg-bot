@@ -8388,6 +8388,27 @@
    "beslut": "stryk",
    "slut": [],
    "slut_tid": "16:27"
+  },
+  "2027-01-01_19_1": {
+   "bana": "Kalmar",
+   "nr": 1,
+   "start": "2027-01-01T13:45:00",
+   "forhand": [],
+   "forhand_tid": null,
+   "svar": null,
+   "beslut": "spela",
+   "slut": [
+    {
+     "form": "Trio",
+     "val": "3-15-8",
+     "hast": "",
+     "insats": 10,
+     "odds": 127.62,
+     "lagsta_odds": 105.77,
+     "overvarde": 0.327
+    }
+   ],
+   "slut_tid": "13:43"
   }
  },
  "budgetnotis": []
