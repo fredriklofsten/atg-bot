@@ -8440,6 +8440,26 @@
     }
    ],
    "slut_tid": "14:58"
+  },
+  "2027-01-01_19_5": {
+   "bana": "Kalmar",
+   "nr": 5,
+   "start": "2027-01-01T15:22:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "7-5-9",
+     "hast": "",
+     "insats": 10,
+     "odds": 98.52,
+     "lagsta_odds": 80.01,
+     "overvarde": 0.355
+    }
+   ],
+   "forhand_tid": "15:10",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
