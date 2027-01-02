@@ -8637,6 +8637,35 @@
    "beslut": "stryk",
    "slut": [],
    "slut_tid": "14:57"
+  },
+  "2027-01-02_23_7": {
+   "bana": "Romme",
+   "nr": 7,
+   "start": "2027-01-02T15:46:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "5-2-8",
+     "hast": "",
+     "insats": 10,
+     "odds": 55.71,
+     "lagsta_odds": 39.7,
+     "overvarde": 0.544
+    },
+    {
+     "form": "Trio",
+     "val": "2-9-5",
+     "hast": "",
+     "insats": 10,
+     "odds": 115.59,
+     "lagsta_odds": 87.81,
+     "overvarde": 0.448
+    }
+   ],
+   "forhand_tid": "15:31",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
