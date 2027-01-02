@@ -8729,6 +8729,26 @@
     }
    ],
    "slut_tid": "16:51"
+  },
+  "2027-01-02_23_12": {
+   "bana": "Romme",
+   "nr": 12,
+   "start": "2027-01-02T17:38:00",
+   "forhand": [
+    {
+     "form": "Trio",
+     "val": "8-10-2",
+     "hast": "",
+     "insats": 10,
+     "odds": 89.7,
+     "lagsta_odds": 62.97,
+     "overvarde": 0.567
+    }
+   ],
+   "forhand_tid": "17:25",
+   "svar": null,
+   "beslut": null,
+   "slut": []
   }
  },
  "budgetnotis": []
