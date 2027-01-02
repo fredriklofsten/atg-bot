@@ -1,31 +1,31 @@
 {
- "spel": 5160,
+ "spel": 5171,
  "lardomar": [
   {
    "kalla": "arena:egen",
    "rubrik": "Speltyp",
    "grupp": "Vinnare",
-   "spel": 629,
+   "spel": 630,
    "traffar": 53,
-   "forvantat": 104.66,
-   "z": -5.98,
-   "roi": 0.1548,
-   "clv": -0.0372,
-   "clv_n": 627,
-   "text": "Arenans bot 'egen' överskattar sina chanser för speltyp = Vinnare: 53 träffar på 629 spel, men den räknade med 104.7."
+   "forvantat": 105.21,
+   "z": -6.03,
+   "roi": 0.153,
+   "clv": -0.037,
+   "clv_n": 628,
+   "text": "Arenans bot 'egen' överskattar sina chanser för speltyp = Vinnare: 53 träffar på 630 spel, men den räknade med 105.2."
   },
   {
    "kalla": "arena:egen",
    "rubrik": "Startmetod",
    "grupp": "auto",
-   "spel": 410,
+   "spel": 411,
    "traffar": 32,
-   "forvantat": 68.45,
-   "z": -5.2,
-   "roi": 0.2806,
-   "clv": -0.0277,
-   "clv_n": 409,
-   "text": "Arenans bot 'egen' överskattar sina chanser för startmetod = auto: 32 träffar på 410 spel, men den räknade med 68.5."
+   "forvantat": 68.99,
+   "z": -5.27,
+   "roi": 0.2774,
+   "clv": -0.0276,
+   "clv_n": 410,
+   "text": "Arenans bot 'egen' överskattar sina chanser för startmetod = auto: 32 träffar på 411 spel, men den räknade med 69.0."
   },
   {
    "kalla": "arena:egen",
@@ -44,14 +44,27 @@
    "kalla": "arena:egen",
    "rubrik": "Antal startande",
    "grupp": "9–12",
-   "spel": 477,
+   "spel": 478,
    "traffar": 45,
-   "forvantat": 78.65,
-   "z": -4.48,
-   "roi": 0.3017,
-   "clv": -0.0409,
-   "clv_n": 476,
-   "text": "Arenans bot 'egen' överskattar sina chanser för antal startande = 9–12: 45 träffar på 477 spel, men den räknade med 78.7."
+   "forvantat": 79.2,
+   "z": -4.54,
+   "roi": 0.299,
+   "clv": -0.0407,
+   "clv_n": 477,
+   "text": "Arenans bot 'egen' överskattar sina chanser för antal startande = 9–12: 45 träffar på 478 spel, men den räknade med 79.2."
+  },
+  {
+   "kalla": "arena:egen",
+   "rubrik": "Oddsrörelse före spelet",
+   "grupp": "stilla",
+   "spel": 232,
+   "traffar": 24,
+   "forvantat": 47.22,
+   "z": -4.04,
+   "roi": 0.0519,
+   "clv": -0.0028,
+   "clv_n": 231,
+   "text": "Arenans bot 'egen' överskattar sina chanser för oddsrörelse före spelet = stilla: 24 träffar på 232 spel, men den räknade med 47.2."
   },
   {
    "kalla": "arena:egen",
@@ -65,19 +78,6 @@
    "clv": -0.0984,
    "clv_n": 309,
    "text": "Arenans bot 'egen' överskattar sina chanser för oddsrörelse före spelet = uppspelad: 12 träffar på 310 spel, men den räknade med 32.7."
-  },
-  {
-   "kalla": "arena:egen",
-   "rubrik": "Oddsrörelse före spelet",
-   "grupp": "stilla",
-   "spel": 231,
-   "traffar": 24,
-   "forvantat": 46.67,
-   "z": -3.96,
-   "roi": 0.0565,
-   "clv": -0.003,
-   "clv_n": 230,
-   "text": "Arenans bot 'egen' överskattar sina chanser för oddsrörelse före spelet = stilla: 24 träffar på 231 spel, men den räknade med 46.7."
   },
   {
    "kalla": "arena:egen",
@@ -185,6 +185,19 @@
   },
   {
    "kalla": "arena:egen",
+   "rubrik": "Hur mycket boten trodde mer än marknaden",
+   "grupp": "tror mycket mer (1,75–2,5×)",
+   "spel": 194,
+   "traffar": 24,
+   "forvantat": 37.61,
+   "z": -2.7,
+   "roi": 0.4244,
+   "clv": -0.0085,
+   "clv_n": 194,
+   "text": "Arenans bot 'egen' överskattar sina chanser för hur mycket boten trodde mer än marknaden = tror mycket mer (1,75–2,5×): 24 träffar på 194 spel, men den räknade med 37.6."
+  },
+  {
+   "kalla": "arena:egen",
    "rubrik": "Antal startande",
    "grupp": "≤ 8",
    "spel": 68,
@@ -197,36 +210,23 @@
    "text": "Arenans bot 'egen' överskattar sina chanser för antal startande = ≤ 8: 5 träffar på 68 spel, men den räknade med 12.7."
   },
   {
-   "kalla": "arena:egen",
-   "rubrik": "Hur mycket boten trodde mer än marknaden",
-   "grupp": "tror mycket mer (1,75–2,5×)",
-   "spel": 193,
-   "traffar": 24,
-   "forvantat": 37.06,
-   "z": -2.6,
-   "roi": 0.4318,
-   "clv": -0.0088,
-   "clv_n": 193,
-   "text": "Arenans bot 'egen' överskattar sina chanser för hur mycket boten trodde mer än marknaden = tror mycket mer (1,75–2,5×): 24 träffar på 193 spel, men den räknade med 37.1."
-  },
-  {
    "kalla": "arena:favoriten",
    "rubrik": "Oddsrörelse före spelet",
    "grupp": "stilla",
-   "spel": 424,
+   "spel": 425,
    "traffar": 178,
-   "forvantat": 152.93,
-   "z": 2.6,
-   "roi": -0.063,
+   "forvantat": 153.16,
+   "z": 2.58,
+   "roi": -0.0652,
    "clv": 0.0347,
-   "clv_n": 424,
-   "text": "Arenans bot 'favoriten' underskattar sina chanser för oddsrörelse före spelet = stilla: 178 träffar på 424 spel, den räknade bara med 152.9."
+   "clv_n": 425,
+   "text": "Arenans bot 'favoriten' underskattar sina chanser för oddsrörelse före spelet = stilla: 178 träffar på 425 spel, den räknade bara med 153.2."
   }
  ],
  "testade_grupper": 160,
  "orsaker": {
   "arena:egen": {
-   "Galopp eller diskad": 312,
+   "Galopp eller diskad": 313,
    "Mitt i fältet": 110,
    "Nära (precis utanför)": 66,
    "Marknaden trodde mindre efter spelet": 43,
@@ -235,7 +235,7 @@
    "Struken": 2
   },
   "arena:farsk": {
-   "Galopp eller diskad": 151,
+   "Galopp eller diskad": 153,
    "Mitt i fältet": 76,
    "Nära (precis utanför)": 56,
    "Långt efter": 11,
@@ -244,7 +244,7 @@
    "Struken": 2
   },
   "arena:favoriten": {
-   "Galopp eller diskad": 194,
+   "Galopp eller diskad": 195,
    "Nära (precis utanför)": 104,
    "Mitt i fältet": 97,
    "Långt efter": 13,
@@ -260,7 +260,7 @@
    "En skräll vann": 2
   },
   "arena:huvud": {
-   "Galopp eller diskad": 118,
+   "Galopp eller diskad": 120,
    "Mitt i fältet": 58,
    "Nära (precis utanför)": 48,
    "Långt efter": 12,
@@ -269,7 +269,7 @@
    "Struken": 2
   },
   "arena:rad": {
-   "Galopp eller diskad": 112,
+   "Galopp eller diskad": 113,
    "Mitt i fältet": 53,
    "Nära (precis utanför)": 45,
    "Långt efter": 12,
@@ -281,13 +281,13 @@
    "Galopp eller diskad": 361,
    "Mitt i fältet": 97,
    "Marknaden trodde mindre efter spelet": 70,
-   "Nära (precis utanför)": 61,
+   "Nära (precis utanför)": 62,
    "Långt efter": 43,
    "En skräll vann": 7,
    "Struken": 3
   },
   "arena:smarta": {
-   "Galopp eller diskad": 244,
+   "Galopp eller diskad": 245,
    "Mitt i fältet": 122,
    "Nära (precis utanför)": 111,
    "Långt efter": 23,
@@ -296,7 +296,7 @@
    "Struken": 4
   },
   "arena:stram": {
-   "Galopp eller diskad": 115,
+   "Galopp eller diskad": 116,
    "Mitt i fältet": 59,
    "Nära (precis utanför)": 48,
    "Långt efter": 11,
@@ -310,7 +310,7 @@
    "Flera avdelningar fel": 55,
    "En avdelning fel": 49,
    "Långt efter": 37,
-   "Galopp eller diskad": 33,
+   "Galopp eller diskad": 34,
    "En skräll vann": 31,
    "Struken": 1
   }
@@ -347,31 +347,31 @@
    "clv_n": 0
   },
   "Vinnare": {
-   "faktor": 0.974,
-   "spel": 28,
+   "faktor": 0.954,
+   "spel": 29,
    "traffar": 11,
-   "forvantat": 11.38,
-   "z": -0.15,
-   "roi": 0.6506,
-   "clv": 0.0632,
-   "clv_n": 28
+   "forvantat": 11.68,
+   "z": -0.26,
+   "roi": 0.6384,
+   "clv": 0.0625,
+   "clv_n": 29
   }
  },
  "clv": {
   "arena:egen": {
-   "spel": 627,
-   "snitt": -0.0372,
+   "spel": 628,
+   "snitt": -0.037,
    "se": 0.0084,
-   "andel_battre": 0.372
+   "andel_battre": 0.373
   },
   "arena:farsk": {
-   "spel": 432,
-   "snitt": 0.046,
+   "spel": 434,
+   "snitt": 0.0458,
    "se": 0.0065,
-   "andel_battre": 0.637
+   "andel_battre": 0.636
   },
   "arena:favoriten": {
-   "spel": 693,
+   "spel": 694,
    "snitt": 0.0348,
    "se": 0.0041,
    "andel_battre": 0.635
@@ -383,40 +383,40 @@
    "andel_battre": 0.682
   },
   "arena:huvud": {
-   "spel": 386,
-   "snitt": 0.0568,
+   "spel": 388,
+   "snitt": 0.0565,
    "se": 0.0065,
-   "andel_battre": 0.658
+   "andel_battre": 0.657
   },
   "arena:rad": {
-   "spel": 358,
+   "spel": 359,
    "snitt": 0.0589,
    "se": 0.0064,
-   "andel_battre": 0.668
+   "andel_battre": 0.669
   },
   "arena:slumpen": {
-   "spel": 691,
-   "snitt": -0.1098,
+   "spel": 692,
+   "snitt": -0.1097,
    "se": 0.0082,
    "andel_battre": 0.289
   },
   "arena:smarta": {
-   "spel": 691,
-   "snitt": 0.0519,
+   "spel": 692,
+   "snitt": 0.052,
    "se": 0.0053,
    "andel_battre": 0.637
   },
   "arena:stram": {
-   "spel": 382,
-   "snitt": 0.0622,
-   "se": 0.0064,
+   "spel": 383,
+   "snitt": 0.0621,
+   "se": 0.0063,
    "andel_battre": 0.681
   },
   "huvud": {
-   "spel": 28,
-   "snitt": 0.0632,
-   "se": 0.024,
-   "andel_battre": 0.643
+   "spel": 29,
+   "snitt": 0.0625,
+   "se": 0.0232,
+   "andel_battre": 0.655
   }
  },
  "kalibrering": [
@@ -446,12 +446,22 @@
   },
   {
    "grupp": "30–100 %",
-   "spel": 70,
-   "trodde": 0.4957,
-   "blev": 0.5143
+   "spel": 71,
+   "trodde": 0.4931,
+   "blev": 0.507
   }
  ],
  "senaste_forluster": [
+  {
+   "skapad": "2027-01-02T14:57",
+   "typ": "Vinnare",
+   "val": "1",
+   "odds": 3.78,
+   "chans": 0.30489,
+   "placering": null,
+   "vinnare": 2,
+   "orsak": "Galopp eller diskad"
+  },
   {
    "skapad": "2027-01-02T14:33",
    "typ": "Trio",
@@ -514,16 +524,6 @@
   },
   {
    "skapad": "2027-01-01T16:26",
-   "typ": "Trio",
-   "val": "3-2-5",
-   "odds": 70.38,
-   "chans": 0.01563,
-   "placering": null,
-   "vinnare": 5,
-   "orsak": "Nära (precis utanför)"
-  },
-  {
-   "skapad": "2027-01-01T16:26",
    "typ": "V3",
    "val": "5,3/10/11,1",
    "odds": null,
@@ -531,6 +531,16 @@
    "placering": null,
    "vinnare": null,
    "orsak": "En avdelning fel"
+  },
+  {
+   "skapad": "2027-01-01T16:26",
+   "typ": "Trio",
+   "val": "3-2-5",
+   "odds": 70.38,
+   "chans": 0.01563,
+   "placering": null,
+   "vinnare": 5,
+   "orsak": "Nära (precis utanför)"
   },
   {
    "skapad": "2027-01-01T16:04",
@@ -561,16 +571,6 @@
    "placering": null,
    "vinnare": 10,
    "orsak": "Mitt i fältet"
-  },
-  {
-   "skapad": "2027-01-01T15:42",
-   "typ": "Trio-pool",
-   "val": "5-1-3",
-   "odds": 114.09,
-   "chans": 0.012,
-   "placering": null,
-   "vinnare": 5,
-   "orsak": "Nära (precis utanför)"
   }
  ],
  "kalibrering_k": {
@@ -604,10 +604,10 @@
   },
   "Vinnare": {
    "k": 0.95,
-   "spel": 28,
+   "spel": 29,
    "traffar": 11,
-   "forvantat": 11.38,
-   "forvantat_efter": 11.21
+   "forvantat": 11.68,
+   "forvantat_efter": 11.51
   }
  }
 }
